@@ -1,0 +1,48 @@
+\appendiceC{Command-line Reference}{App:cli}
+
+The system is run from \texttt{src/app.py}, which has sub-commands, and the training script \texttt{src/train.py} can also be called directly with the training options. Table~\ref{tab:app-cli} lists the sub-commands, and Table~\ref{tab:app-train} the options of \texttt{train}. The descriptions follow the argument parser of \texttt{app.py}. All commands take \texttt{--client-id}, which defaults to \texttt{default}, except where noted.
+
+\begin{table}[!htb]
+\caption[Sub-commands of the command-line interface]{Sub-commands of \texttt{app.py}.}
+\label{tab:app-cli}
+\centering
+\small
+\begin{tabularx}{\textwidth}{l Y}
+\hline
+Sub-command & Purpose and options \\
+\hline
+\texttt{init-db} & Create the database and optionally load a data file. Options: \texttt{--data-file}, \texttt{--client-id}. \\
+\texttt{train} & Train the models for one client (Table~\ref{tab:app-train}). \\
+\texttt{predict} & Predict for claims in a file. Options: \texttt{--input} (required), \texttt{--output}, \texttt{--save-db}, \texttt{--client-id}, \texttt{--conformal} (return prediction sets), \texttt{--significance} (default 0.1). \\
+\texttt{stats} & Show database statistics for a client. \\
+\texttt{list-clients} & List the clients that have trained models. \\
+\texttt{federated-train} & Run federated rounds across clients. Options: \texttt{--clients} (comma-separated, required), \texttt{--rounds}, \texttt{--local-epochs}, \texttt{--client-fraction}, \texttt{--fedprox-mu}, \texttt{--epsilon} (switches the noise option on), \texttt{--delta}, \texttt{--dp-max-norm}, \texttt{--retrain-classifiers}. \\
+\texttt{fl-experiment} & Compare isolated baselines with federated training. Options: \texttt{--clients} (required), \texttt{--rounds} (default 10), \texttt{--local-epochs} (default 5), \texttt{--ablation} (sweep over $\mu$ and $\varepsilon$), \texttt{--output-dir} (default \texttt{experiments}). \\
+\hline
+\end{tabularx}
+\uomnote{Source: \texttt{src/app.py}. The common option \texttt{--log-file} names the log file. \texttt{fl-experiment} was not run for this dissertation.}
+\end{table}
+
+\begin{table}[!htb]
+\caption[Options of the train command]{Options of the \texttt{train} sub-command.}
+\label{tab:app-train}
+\centering
+\small
+\begin{tabularx}{\textwidth}{l Y}
+\hline
+Option & Effect \\
+\hline
+\texttt{--data-file} & Path to an Excel or CSV file to load into the database. \\
+\texttt{--skip-data-load} & Use the data already in the database. \\
+\texttt{--client-id} & Client whose data and model folders are used. \\
+\texttt{--skip-embedding} & Load the saved embedding model of the client instead of training one (used after federation). \\
+\texttt{--contrastive} & Pretrain the embedding with the supervised contrastive loss. \\
+\texttt{--text-embeddings} & Add text features from the denial reason. \\
+\texttt{--use-moe} & Also train the soft mixture of experts. \\
+\texttt{--use-multiprocessing}, \texttt{--n-jobs} & Parallel training of cluster classifiers. \\
+\hline
+\end{tabularx}
+\uomnote{Source: \texttt{src/app.py} and \texttt{src/train.py}.}
+\end{table}
+
+A typical sequence for the experiments in this dissertation was to load a client's data with \texttt{init-db} (or the generator script), train it with \texttt{train}, run \texttt{federated-train} over the three hospital clients, and then call \texttt{train} again for each client with \texttt{--skip-data-load --skip-embedding} so that the classifiers are rebuilt on the embedding saved after federation. The environment variable \texttt{CLASS\_WEIGHT\_MODE} selects class weighting. A Streamlit application (\texttt{streamlit\_app.py}, started with \texttt{run\_streamlit.bat}) provides pages for the dashboard, data management, model training, predictions, analytics, reporting and settings. I did not evaluate the application beyond starting it, and it is not part of the results.

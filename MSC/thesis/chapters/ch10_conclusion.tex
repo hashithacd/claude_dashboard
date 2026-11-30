@@ -1,0 +1,24 @@
+\chapter{Conclusion and future work}
+\label{ch:conclusion}
+
+\section{Conclusion}
+\label{sec:conc-summary}
+
+I started from the proposal's idea of predicting denials with embeddings, carrier clustering, cluster-specific classifiers and an ensemble, and I extended it in two ways: a three-stage cascade as a design, and a federated shared representation across provider datasets. What I implemented and ran is a single-stage system for a 16-class recorded denial category, with a federated dense trunk over client-specific embeddings, on three synthetic hospital clients of 120,000, 80,000 and 50,000 claims.
+
+The results are modest and I report them as they are. After federation, accuracy was 0.906, 0.899 and 0.929 for the three clients, which is 1.9 to 2.6 percentage points above the majority-class rate, and macro-F1 was 0.112 to 0.118. Most denial categories were never predicted correctly, and the best F1 among them was 0.37. The 1.00 score on the paid class comes from inputs that are known only after adjudication. Federated-trunk embeddings and locally trained embeddings gave results too close to separate, from one run each. The conformal sets undercovered slightly (0.879 to 0.899 against 0.90). The study therefore shows that the pipeline runs end to end across isolated clients and that a federated trunk can be trained and combined with local classifiers. It does not show that federation helps, that the model foresees denials at submission, or anything about real payers, revenue or denial reduction.
+
+\section{Future work}
+\label{sec:conc-future}
+
+The order in which I would do the remaining work follows from the limitations.
+
+\begin{itemize}[nosep]
+\item Fix the task and the cutoff, drop the post-adjudication inputs, and use grouped, time-ordered splits with every fitted step inside the training partition. This should come before any further model work, because it changes every number in this dissertation.
+\item Implement the cascade of Chapter~\ref{ch:method}, with the binary stage evaluated on the synthetic clients, and the reason and action stages on the real extract once its provenance and permissions are settled.
+\item Complete a federated run, log a validation measure per round, repeat over seeds with confidence intervals, and run the \texttt{fl-experiment} comparison with pooled, local-only and federated arms and an ablation over the proximal weight. Compare with a neuron-matching variant and with a federated tree baseline.
+\item Define the protected unit of the privacy mechanism, add accounting across rounds, and report a privacy--utility curve with the total budget, or drop the claim.
+\item Calibrate the conformal sets on data not used to fit the combiner, and report coverage by client, payer and class.
+\item Test the optional components (contrastive pretraining, mixture of experts, text features for the action stage) against a single tuned classifier of the same capacity.
+\item Replace or supplement the synthetic clients with real multi-hospital data, if access and approval can be obtained.
+\end{itemize}

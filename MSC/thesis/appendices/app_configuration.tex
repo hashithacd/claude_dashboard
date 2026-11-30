@@ -1,0 +1,67 @@
+\appendiceC{Configuration Tables}{App:config}
+
+The tables give the settings in \texttt{src/config/config.py} that apply to the runs in Chapter~\ref{ch:results}. Settings of components that were not run (text features, mixture of experts, contrastive pretraining) are given for completeness and are marked.
+
+\begin{table}[!htb]
+\caption[Preprocessing and embedding settings]{Preprocessing, embedding and clustering settings.}
+\label{tab:app-prep}
+\centering
+\begin{tabularx}{\textwidth}{l Y}
+\hline
+Setting & Value \\
+\hline
+Test share / validation share & 0.2 / 0.1 (stratified random split) \\
+Random state & 42 \\
+Categorical features & subscriber\_id, payer\_id, carrier\_name, provider\_id, procedure\_code, diagnosis\_code, place\_of\_service, subscriber\_gender, subscriber\_state \\
+Numerical features & claim\_amount, allowed\_amount, subscriber\_age, service\_duration, units, days\_to\_process \\
+Derived features & days\_to\_submission, service\_month, service\_day\_of\_week, allowed\_ratio, paid\_ratio, denied\_amount, claim\_complexity \\
+Target & denial\_category \\
+Embedding dimension per feature & 50 \\
+Minimum value frequency / maximum vocabulary & 5 / 10,000 \\
+Embedding learning rate, batch size, epochs & 0.001, 256, 50 (early stopping, patience 5) \\
+Dense layers of the network & 256, 128, 64 (dropout 0.3 after the first two), softmax output \\
+Clustering algorithm, number of clusters & k-means, 5 \\
+Clustering features & total\_claims, avg\_claim\_amount, denial\_rate \\
+\hline
+\end{tabularx}
+\uomnote{Source: \texttt{src/config/config.py}. The network dimensions are from \texttt{src/embedding/embedding\_network.py}.}
+\end{table}
+
+\begin{table}[!htb]
+\caption[Classifier and ensemble settings]{Classifier, ensemble and conformal settings.}
+\label{tab:app-clf}
+\centering
+\begin{tabularx}{\textwidth}{l Y}
+\hline
+Component & Setting \\
+\hline
+Random forest (XGBoost) & 100 trees, maximum depth 20, minimum samples per split 10, minimum per leaf 5 \\
+Gradient boosting (LightGBM) & 100 estimators, learning rate 0.1, maximum depth 10, minimum samples per split 10, minimum per leaf 5 \\
+Neural network & hidden layers 128, 64, 32; ReLU; dropout 0.3; learning rate 0.001; batch size 128; up to 100 epochs, early stopping patience 10 \\
+Ensemble & stacking with a logistic-regression combiner, fitted on the validation split \\
+Class weighting & none in the main runs; environment variable \texttt{CLASS\_WEIGHT\_MODE} with the values none, sqrt, balanced \\
+Conformal prediction & $\alpha = 0.1$; calibration on 15\% of the validation split \\
+Anomaly detector & per-feature mean and spread, threshold 0.05 \\
+\hline
+\end{tabularx}
+\uomnote{Source: \texttt{src/config/config.py}, \texttt{src/models/classification/denial\_classifier.py}.}
+\end{table}
+
+\begin{table}[!htb]
+\caption[Federation and extension settings]{Federation settings and settings of the optional extensions.}
+\label{tab:app-fed}
+\centering
+\begin{tabularx}{\textwidth}{l Y}
+\hline
+Component & Setting \\
+\hline
+Federation rounds, local epochs, client fraction & 10, 5, 1.0 (run reported: 5 planned, 2, 1.0) \\
+Proximal weight $\mu$ & 0.01 \\
+Noise option & off; $\varepsilon = 1.0$, $\delta = 10^{-5}$, clipping norm 1.0 (not run) \\
+Contrastive pretraining (not run to completion) & temperature 0.07; projection dimension 128; 30 pretraining and 20 fine-tuning epochs; learning rate 0.001; batch size 256; patience 5 \\
+Text features (not run) & off; 64 output dimensions; maximum length 128 tokens; fallback TF-IDF with 1,000 features and 64 SVD components \\
+Mixture of experts (not run) & 5 experts; gate hidden dimension 64; 20 gate-initialisation epochs; 15 joint iterations; XGBoost experts with 100 estimators and maximum depth 10; minimum expert weight 0.05 \\
+\hline
+\end{tabularx}
+\uomnote{Source: \texttt{src/config/config.py} and the header of \texttt{src/fed\_full.out}.}
+\end{table}

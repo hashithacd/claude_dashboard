@@ -1,0 +1,29 @@
+\chapter{Research objectives}
+\label{ch:objectives}
+
+The proposal listed three objectives. I keep all three, reworded to fit the three-stage cascade, and add a fourth for the federated extension. The wording of the proposal is kept where it still applies.
+
+\section{Develop a hybrid denial prediction model}
+\label{sec:obj-hybrid}
+
+The first objective is to combine traditional data mining techniques and feature embedding networks into a hybrid predictor, so that patterns in historical client data that one approach misses can be picked up by the other. In the redesign this objective is split over the three stages: a binary denial predictor, a multi-class reason-code predictor for denied claims, and a remedial-action predictor conditioned on the reason. Data mining is used to find associations between claim features and outcomes, and embedding networks are used to represent sparse categorical features such as payer, procedure and diagnosis codes.
+
+\section{Segment with cluster analysis and classify within segments}
+\label{sec:obj-cluster}
+
+The second objective is to segment historical data into carrier-specific groups by cluster analysis, and to train classification models within each group that account for the group's characteristics. This remains as in the proposal. Whether carrier-specific models beat a single model of the same family is to be tested and not assumed.
+
+\section{Integrate an ensemble and validate it}
+\label{sec:obj-ensemble}
+
+The third objective is to build an ensemble that integrates the predictions of the carrier-specific models and to validate it with standard metrics, precision, recall and F1 score. For stages with many classes and unequal class sizes I will report per-class results and class supports as well as averages, so that a high average dominated by large classes is visible as such. Validation uses time-ordered splits, with preprocessing fitted on training data only.
+
+\section{Learn a shared representation across providers without pooling raw claims}
+\label{sec:obj-fl}
+
+The fourth objective, new relative to the proposal, is to examine a federated shared representation for stages one and two across provider datasets that differ from each other, while keeping the stage-three remedial-action model and all raw data local. The aim is to compare it with training on each provider alone under the same splits. It is a feasibility study on one real extract and three synthetic datasets, and its results will not be presented as evidence about real hospitals.
+
+\section{Supporting objectives}
+\label{sec:obj-support}
+
+Two supporting aims run through the work. One is a claim-variance detection component that flags unusual changes in claims data, as in the proposal. The other is to document the design so that each extension, namely prediction sets with a coverage target and a privacy mechanism on shared updates, is clearly marked as proposed or implemented and as validated or not.

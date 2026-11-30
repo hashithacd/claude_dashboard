@@ -1,0 +1,19 @@
+\appendiceC{Process Flow Diagrams}{App:flow}
+
+Figures~\ref{fig:app-arch} and~\ref{fig:app-flow} are the architecture diagram and the process flow chart that I drew for the proposal. They show the proposed method before the changes described in Chapters~\ref{ch:method} to~\ref{ch:ext}, that is, without the three-stage cascade, the federated trunk, the conformal sets and the other extensions. I keep them because the implemented single-stage pipeline of Chapter~\ref{ch:results} still follows their order: data loading, preprocessing, embedding, carrier clustering, cluster-specific classifiers, ensemble and anomaly detection. \todo{redraw both diagrams for the cascade and the federated round once the redesigned code is fixed}
+
+\begin{uomfigure}[!htb]
+\caption[Architecture diagram from the proposal]{Architecture diagram from the proposal.}
+\label{fig:app-arch}
+\includegraphics[width=0.9\textwidth]{./images/architecture.png}
+\uomnote{Source: \texttt{architecture.PNG} of the project proposal. It does not show the federated or the cascade parts.}
+\end{uomfigure}
+
+\begin{uomfigure}[!htb]
+\caption[Process flow chart from the proposal]{Process flow chart from the proposal.}
+\label{fig:app-flow}
+\includegraphics[width=0.9\textwidth]{./images/flow-chart.pdf}
+\uomnote{Source: \texttt{flow-chart-Page-2.pdf} of the project proposal, shown as drawn for the proposal.}
+\end{uomfigure}
+
+The order of the steps of the implemented training script (\texttt{src/train.py}) is: initialise the database, load or skip loading the data, preprocess and split, train the embedding network or load an existing one, cluster carriers, train the cluster classifiers, build and fit the stacked ensembles, fit the anomaly detector, evaluate on the test set and per cluster, and calibrate and evaluate the conformal predictor. The optional contrastive pretraining replaces the embedding step, and the optional mixture of experts runs after the cluster classifiers. The federated round of Chapter~\ref{ch:fl} sits outside this script: it loads a client's saved embedding model, trains it for a few epochs with the proximal term, and returns the trunk update, after which the classifiers are retrained with the \texttt{--skip-embedding} option so that the saved embedding is kept.

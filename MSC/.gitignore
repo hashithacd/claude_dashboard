@@ -1,0 +1,12 @@
+.venv/
+src/.venv/
+__pycache__/
+*.pyc
+src/data/
+src/logs/
+thesis_template/.git/
+*.aux
+*.log
+*.out
+*.toc
+thesis_template/

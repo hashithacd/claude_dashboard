@@ -1,0 +1,132 @@
+%% Draft (examiners' copy). For the final version use: \documentclass[12pt,twoside]{uomthesis}
+\documentclass[12pt,UoMdraft]{uomthesis}
+
+
+\usepackage{packages/lgrind}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{tabularx}
+%\renewcommand\tabularxcolumn[1]{m{#1}}% for vertical centering text in X column
+\newcolumntype{Y}{>{\centering\arraybackslash}X} % centred tabularx column; add custom column types here
+\usepackage{multirow}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{tikz}
+% \usetikzlibrary{fadings} % uncomment if you need TikZ fading effects
+\usepackage[linesnumbered,ruled,vlined]{algorithm2e}
+\usepackage{makecell}
+\usepackage{placeins}
+\usepackage{xcolor}
+
+% Red-highlight policy: anything assumed, missing or needing the author's check is shown in red.
+\newcommand{\redtext}[1]{\textcolor{red}{#1}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+% Update the following variables. Doing so will auto-generate the first three pages:
+% 1. Cover Page
+% 2. Title Page
+% 3. Declaration Page
+% TODO: the title below is the proposal title plus a federated-learning extension; confirm the final title.
+\title{Leveraging Machine Learning and Data Mining Approach for Enhanced Denial Category Prediction in US Healthcare Claims Processing with a Federated Learning Approach}
+% TODO: registration name must be confirmed against the university registration documents.
+\student{239151N}{\redtext{D. G. B. M. H. Dasanayaka}}
+% TODO: confirm the official degree name.
+\degree{\redtext{Master's in Data Science and AI}}
+\department{Department of Computer Science \& Engineering}
+\type{Dissertation}
+% TODO: Senate submission month and year.
+\degreemonth{\redtext{Month}}
+\degreeyear{\redtext{Year}}
+\faculty{Faculty of Engineering}
+\keywords{Healthcare claims, Denial prediction, Federated learning, Representation learning, Cluster analysis}
+\supervisorName{Dr Buddhika Karunarathne}
+
+
+\maketitle
+% Red notes for the author (remove when resolved).
+\noindent\redtext{[Author checks: (1) title wording, (2) registered name, (3) official degree name, (4) submission month and year on the cover pages.]}
+
+
+\unNumChapter{Dedication}
+\todo{write the dedication (optional)}
+
+\unNumChapter{Acknowledgement}
+\todo{write the acknowledgement: thanks to Dr Buddhika Karunarathne and others, help received on data access and any funding; none has been confirmed}
+
+
+\begin{abstractpage}
+Healthcare providers in the United States lose revenue when insurance claims are denied, and most of the effort to recover it is spent after the denial has happened. This dissertation studies denial prediction as a three-stage cascade over claim data: whether a claim will be denied, which denial reason code it will receive if it is denied, and which remedial action category suits that reason for a given provider. Inputs are restricted to fields known when the claim is submitted, preprocessing is fitted on training data only, and evaluation uses time-ordered splits. The design keeps the proposal's carrier clustering, cluster-specific classifiers, ensemble, claim-variance detection and learnt embeddings. It adds a federated shared representation so that provider datasets that cannot be pooled can still contribute to stages one and two, while stage three stays local. Conformal prediction sets and a privacy mechanism on shared updates are proposed as optional extensions. One de-identified extract prepared by the author and three synthetic provider datasets are used. \redtext{Methodology, experiments and results are being redesigned and are pending; this abstract will be completed with the final method, the evaluation outcome for each stage and the recommendations once the experiments are done.}
+\end{abstractpage}
+
+
+% This prints the Table of Contents. Do not change this block.
+\begin{ToC}
+    \makeatletter
+        \@starttoc{toc}
+    \makeatother
+\end{ToC}
+
+% This prints the List of Figures, if there is at least one figure in your document, set up according to the given guidelines.
+\iffigures
+    \begin{LoF}
+        \makeatletter
+            \@starttoc{lof}
+        \makeatother
+    \end{LoF}
+\fi
+
+
+% This prints the List of Tables, if there is at least one table in your document, set up according to the given guidelines.
+\iftables
+    \begin{LoT}
+    \makeatletter
+        \@starttoc{lot}
+    \makeatother
+    \end{LoT}
+\fi
+
+% This prints the List of Abbreviations, if there is at least one abbreviation in your document, set up according to the given guidelines.
+\ifabbrs
+    \printacronyms
+\fi
+
+% This prints the List of Appendices, if there is at least one appendix in your document, set up according to the given guidelines.
+\ifappens
+    \begin{LoAp}
+    \makeatletter
+        \@starttoc{apc} % Print List of Appendices
+    \makeatother
+    \end{LoAp}
+\fi
+
+% This marks the start of your chapters
+\startContent
+
+\input{chapters/ch01_introduction}
+\input{chapters/ch02_research_problem}
+\input{chapters/ch03_objectives}
+\input{chapters/ch04_literature_review}
+\input{chapters/ch05_methodology}
+\input{chapters/ch06_federated}
+\input{chapters/ch07_extensions}
+\input{chapters/ch08_experiments_results}
+\input{chapters/ch09_discussion}
+\input{chapters/ch10_conclusion}
+
+
+\begin{references}
+    \bibliography{references} % argument is your bibliography database(s)
+\end{references}
+
+
+\begin{appendices}
+\input{appendices/app_process_flow}
+\input{appendices/app_configuration}
+\input{appendices/app_cli}
+\input{appendices/app_schema}
+\end{appendices}
+
+\end{document}

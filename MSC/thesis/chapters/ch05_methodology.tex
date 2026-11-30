@@ -1,0 +1,166 @@
+\chapter{Methodology and system design}
+\label{ch:method}
+
+This chapter formulates the problem and describes the proposed design. Everything in it is a design: I have not validated it, and I give no performance figures for it. The model development is being redesigned, so the chapter does not describe the earlier training code or its results. Items that are still open are shown in red.
+
+\section{Overview of the cascade}
+\label{sec:method-overview}
+
+The system answers three questions about a claim, one after another. Table~\ref{tab:stages} summarises them. Stage~1 predicts whether the claim will be denied. Stage~2 is applied to claims that are denied, and predicts the denial reason code, based on the claim adjustment reason codes and remark codes returned by the insurer. Stage~3 takes the reason and recommends a remedial action category, for example correct and resubmit, appeal or write off. The stages differ in who determines the outcome. Stages 1 and 2 are determined by the insurer's adjudication of the claim, so a model learnt on one provider's data may be useful to another provider. Stage 3 is determined by the provider's own practice and so is learnt for each client from that client's history.
+
+\begin{table}[!htb]
+\caption[The three stages of the proposed cascade]{The three stages of the proposed cascade.}
+\label{tab:stages}
+\centering
+\begin{tabularx}{\textwidth}{l Y Y Y}
+\hline
+ & Stage 1 & Stage 2 & Stage 3 \\
+\hline
+Question & Will the claim be denied? & Which reason code will it get? & Which remedial action is recommended? \\
+Target type & Binary & Multi-class (CARC/RARC based) & Multi-class (action category) \\
+Applied to & All claims & Claims predicted or known to be denied & Claims with a reason \\
+Determined by & Insurer & Insurer & Provider practice \\
+Training scope & Federated representation, proposed & Federated representation, proposed & Client-specific, local \\
+\hline
+\end{tabularx}
+\uomnote{CARC: claim adjustment reason code; RARC: remittance advice remark code. The federated scope is a proposal (Section~\ref{sec:design-fl}) and has not been validated.}
+\end{table}
+
+\section{Problem formulation}
+\label{sec:method-formulation}
+
+\subsection{Claims, labels and the paid or denied rule}
+\label{sec:method-label}
+
+Let a claim $c$ have a feature vector $\mathbf{x}_c$ that is available when the claim is submitted, a recorded payment amount $p_c \ge 0$ where one exists, and a set $A_c$ of adjustment codes, each written as a group and a number such as PR1. I define the stage-1 label $y^{(1)}_c \in \{0,1\}$, with $1$ meaning denied, by a rule on the outcome fields:
+\begin{equation}
+y^{(1)}_c =
+\begin{cases}
+0 & \text{if } p_c > 0 \ \text{ or } \ A_c \cap \mathcal{P} \neq \emptyset,\\
+1 & \text{otherwise,}
+\end{cases}
+\label{eq:label-rule}
+\end{equation}
+where $\mathcal{P}$ is the set of adjustment codes that mean patient responsibility. In other words, a claim is paid if a payment amount greater than zero exists or if the adjustment is patient responsibility, and is denied otherwise. The code set is $\mathcal{P} = \{\text{PR1}, \text{PR2}, \text{PR3}, \text{PR100}\}$. \redtext{Open design choice: confirm the exact list of patient-responsibility codes in $\mathcal{P}$.}
+
+I do not define the denied amount as the claim amount minus the payment. A claim can have a payment of zero because the balance is the patient's, and a difference of amounts would count it as a loss to the provider. The rule above is about the outcome of the claim, and amounts are not used to make the label.
+
+The stage-2 label $y^{(2)}_c \in \mathcal{R}$ is the denial reason code of a claim with $y^{(1)}_c = 1$, drawn from the set $\mathcal{R}$ of reason codes, with codes taken from the standard adjustment reason code list~\citep{X12ClaimAdjustmentReasonCodes}. The version of the list used must be recorded. \redtext{Open design choice: whether $\mathcal{R}$ is the full code space or is grouped into reason categories, and how remark codes are combined with adjustment reason codes.} The stage-3 label $y^{(3)}_c \in \mathcal{A}_k$ is a remedial action category, where $\mathcal{A}_k$ is the set of action categories used by client $k$, which I take from the client's own history. Because the categories are local, $\mathcal{A}_k$ may differ across clients, which is a further reason why stage 3 is not shared.
+
+\subsection{The cascade}
+\label{sec:method-cascade}
+
+The three stages factorise the joint distribution of the outcomes given the features:
+\begin{equation}
+P\big(y^{(1)}, y^{(2)}, y^{(3)} \mid \mathbf{x}\big)
+= P\big(y^{(1)} \mid \mathbf{x}\big)\;
+P\big(y^{(2)} \mid \mathbf{x},\, y^{(1)}=1\big)\;
+P\big(y^{(3)} \mid y^{(2)},\, \mathbf{z}\big),
+\label{eq:cascade}
+\end{equation}
+where $\mathbf{z}$ stands for whatever extra input stage 3 receives in addition to the reason. \redtext{Open design choice: the stage-3 training input. The options are the reason code alone, the reason code with claim features, or the reason code with the client's historical action rates. Stage 3 is a secondary prediction, learnt from each client's own history, and its input is not yet fixed.} At prediction time, stage 2 gets the stage-1 probability as an additional signal or is applied only above a threshold; \redtext{open design choice: how stage 2 is gated at prediction time}. At training time stage 2 is trained on claims that really are denied, and I will evaluate it in two ways: on true denials, and on claims that stage 1 passes on, so that the effect of stage-1 errors is visible.
+
+\subsection{Input availability and leakage rules}
+\label{sec:method-leakage}
+
+A model for stages 1 and 2 may use only fields that are known at the time of submission. From the proposal these are the subscriber's gender and age, the relationship code, the payer's state and identifier, the service type, the patient's age, procedure and diagnosis codes, total charges, the service date and the claim transmission date. \redtext{Open design choice: the final input field list after the redesign.} Fields written after adjudication are excluded from both stages: the denial reason, paid and allowed amounts, processing dates and the actions taken. Stage 3 receives the reason as an input because that is its purpose, and the reason is the only post-adjudication field it may use.
+
+Three further rules limit leakage, in the sense used in a general analysis of leakage in applied machine learning~\citep{Kapoor2023Leakage}. First, all preprocessing, meaning scalers, vocabularies for categorical embeddings, cluster centres and any resampling, is fitted on the training partition only and then applied unchanged to validation and test. Second, splits are ordered in time, so that the training claims precede the validation claims, which precede the test claims, and no random shuffling crosses that boundary. Third, any historical rate used as a feature, such as the past denial rate of a payer or of a procedure, is computed from earlier claims only. \redtext{Open design choice: whether ``earlier'' is defined by the submission date or by the adjudication date; the latter is safer because an outcome is not known until the claim has been adjudicated.} edtext{Open design choice: whether claims of the same visit or patient are kept within one partition.}
+
+\section{Data sources}
+\label{sec:data-sources}
+
+Table~\ref{tab:clients} lists the clients. The \texttt{default} client holds 619,560 claims with 2,898 carriers, taken from one extract prepared by the author. It is de-identified and shows the regular patterns that real claims data show, such as payer concentration, adjustment reasons and denial categories. Payer names in it are anonymised and appear as \texttt{Insurance\_<id>}. \todo{state who supplied the raw extract, the de-identification steps applied, and the ethics and permission status}
+
+\begin{table}[!htb]
+\caption[Clients used in the study]{Clients used in the study, their origin and planned use by stage.}
+\label{tab:clients}
+\centering
+\begin{tabularx}{\textwidth}{l l l Y}
+\hline
+Client & Origin & Claims & Planned use \\
+\hline
+\texttt{default} & Real, de-identified, author's own extract & 619,560 & Stages 2 and 3; not stage 1 \\
+\texttt{hospital\_a} & Synthetic & \redtext{120,000} & Stages 1 to 3 \\
+\texttt{hospital\_b} & Synthetic & \redtext{80,000} & Stages 1 to 3 \\
+\texttt{hospital\_c} & Synthetic & \redtext{50,000} & Stages 1 to 3 \\
+\hline
+\end{tabularx}
+\uomnote{The synthetic claim counts are taken from the generator configuration and have not been recounted for this draft.}
+\end{table}
+
+The three hospital clients are synthetic and fictional. I generated them with a script because I had no other source of provider datasets that could stand in for several organisations. They contain full fields, standard adjustment reason codes, and procedure and diagnosis codes in valid formats, and they carry no patient names. They only partly mirror the real extract, and I do not claim that they replicate it. The real extract has anonymised payer names, procedure codes that are often missing, zero or missing amounts and demographics, and, in the way the project labelled it before the redesign, 95.85\% of claims denied (593,832 of 619,560). The synthetic clients have complete fields and a much lower denial rate, about \redtext{9 to 13\%}. \redtext{Verify the synthetic denial-rate range against the regenerated files before the final version.} A description of how the generator sets denial rates and payer mix is pending in Chapter~\ref{ch:results}. \todo{describe the synthetic generator: seed, payer mix, denial rate per client, reason code mix}
+
+The real extract has no payment amounts. Under the rule in Equation~\eqref{eq:label-rule}, therefore, almost every claim in it is denied, so a binary model on it would learn very little and its accuracy would reflect the skew of the extract and not the quality of the model. For this reason I plan stage~1 on the synthetic clients, where both outcomes occur, and stages 2 and 3 can use the real extract, since reason codes and actions exist there. \redtext{Open design choice: how rows of \texttt{default} that the rule relabels as paid (through a patient-responsibility adjustment) are treated, and whether any stage-1 experiment on \texttt{default} is reported at all.} All federated results will therefore come from clients of which three are synthetic, and I will say so wherever they are reported.
+
+\section{Proposed design}
+\label{sec:method-design}
+
+The components below come from the proposal and are placed inside the cascade. I describe what each is meant to do and the choices I have made so far. Their implementation details are left to a later section, and their value is to be tested against simple baselines.
+
+\subsection{Claim embeddings and numerical features}
+\label{sec:design-embed}
+
+Sparse categorical inputs such as gender, relationship code, payer state, service type, payer identifier, procedures and diagnoses are mapped to learnt dense vectors, as in the proposal. Numerical features such as total charges are normalised, and dates are tokenised into years, months and days. The learnt vectors can then be used by a neural network or passed on to a tree classifier. Scalers and vocabularies are fitted on training data only (Section~\ref{sec:method-leakage}). Claims with codes unseen in training are mapped to a reserved unknown entry.
+
+\subsection{Carrier clustering and cluster-specific classifiers}
+\label{sec:design-cluster}
+
+Carriers are grouped by cluster analysis on summaries computed from training claims, so that carriers with similar behaviour share a model. The number of clusters is chosen on training data. A classifier is then trained for each cluster, for the stage-2 task and, if it proves useful, the stage-1 task. A carrier that does not appear in training is routed to the nearest cluster or to a global fallback model; \redtext{open design choice: the routing rule for unseen carriers}. The assumption that carrier groups improve prediction is the proposal's, and I plan to test it against a single classifier of the same family trained on all carriers.
+
+\subsection{Ensemble}
+\label{sec:design-ensemble}
+
+The cluster-specific predictions are combined into one prediction. The proposal mentions stacking or a weighted vote. I plan stacking, in which a combiner is trained on out-of-fold predictions within the training partition so that it never sees predictions made on data the base models were fitted on~\citep{Wolpert1992Stacking}.
+
+\subsection{Claim-variance detection}
+\label{sec:design-anomaly}
+
+The proposal included a model that detects unusual changes in claims data. I keep this component: it compares recent claims with a reference period from the training data and flags shifts in feature distributions or denial rates, for instance after a payer changes a rule. This component monitors the data and is separate from the three predictors. \redtext{Open design choice: the detection method and the alert threshold.} Association mining within carrier groups, also from the proposal, is used to describe the feature combinations that go with particular denial reasons, not to produce predictions.
+
+\subsection{Stage 3: remedial action}
+\label{sec:design-stage3}
+
+For each client, the history of denied claims and the actions taken on them gives a table from reasons to action categories. A classifier is trained on this history for that client alone. This keeps provider workflow out of the shared part of the system, and it means that stage 3 can only be evaluated where a client's action history exists. The distinction between predicting a cause and predicting a post-denial action is also drawn in the literature on appeal triage~\citep{Owolabi2025AppealTriage}. \redtext{Open design choice: how action categories are derived from each client's raw action records.}
+
+\section{Proposed extensions}
+\label{sec:design-ext}
+
+The following extensions are proposed and none is yet validated.
+
+\subsection{Federated shared representation}
+\label{sec:design-fl}
+
+In cross-silo federated learning, each organisation keeps its data and the participants exchange parameters only~\citep{Kairouz2021Advances}. For stages 1 and 2 I propose to share one component, a dense trunk that sits on top of the claim embeddings. Each client trains its copy on its own data and sends the updated trunk weights to an aggregator, which returns a weighted average, with weights proportional to client sizes~\citep{McMahan2017FedAvg}. Writing $\mathbf{w}_k$ for client $k$'s trunk weights after local training, $n_k$ for its number of training claims and $n=\sum_k n_k$, one round gives
+\begin{equation}
+\mathbf{w}^{t+1} = \sum_{k} \frac{n_k}{n}\,\mathbf{w}_k^{t+1}.
+\label{eq:fedavg}
+\end{equation}
+Because clients differ, local training can include a proximal term that penalises distance from the current global weights~\citep{Li2020FedProx}, so that the local objective for client $k$ is
+\begin{equation}
+\min_{\mathbf{w}} \; \mathcal{L}_k(\mathbf{w}) + \frac{\mu}{2}\,\big\lVert \mathbf{w} - \mathbf{w}^{t}\big\rVert^{2},
+\label{eq:fedprox}
+\end{equation}
+where $\mathcal{L}_k$ is the local loss and $\mu \ge 0$ is a coefficient, with $\mu = 0$ recovering plain averaging. Everything else stays local: the embedding lookup tables, scalers, cluster assignments, tree classifiers and the whole of stage 3. This split follows the idea of sharing a representation while keeping client-specific parts~\citep{Collins2021FedRep}. It is not obvious that averaging a trunk over independently learnt local embeddings works, since the embedding coordinates of two clients need not correspond. I regard this as a hypothesis to be tested, for example against local-only training and against a common initialisation, and not as something established. \redtext{Open design choice: how embedding coordinates are aligned or whether a shared embedding vocabulary is needed.}
+
+Keeping raw claims on site does not make the updates safe, since shared updates can reveal information about training data~\citep{Zhu2019DeepLeakage}. I therefore treat the federated component as reducing the movement of raw data, which is all it does.
+
+\subsection{Prediction sets by conformal calibration}
+\label{sec:design-conformal}
+
+For stage 2, where the label space is large, I propose to output a set of reason codes instead of a single code. With a held-out calibration split of $m$ claims and a score $s(\mathbf{x},y) = 1 - \hat{p}(y \mid \mathbf{x})$, the threshold $\hat{q}$ is the $\lceil (m+1)(1-\alpha) \rceil / m$ empirical quantile of calibration scores for a target miscoverage $\alpha$, and the set is $C(\mathbf{x}) = \{ y : s(\mathbf{x},y) \le \hat{q} \}$~\citep{Angelopoulos2023Conformal}. This gives marginal coverage if calibration and test claims are exchangeable. With time-ordered splits and several hospitals that assumption is questionable, and the guarantee does not hold by payer, hospital or rare reason, so I will report empirical coverage and set size per group and not quote the guarantee.
+
+\subsection{Optional privacy mechanism on updates}
+\label{sec:design-privacy}
+
+As an option, each client's update can be clipped to a norm bound $S$ and perturbed with Gaussian noise of scale $\sigma S$ before it is sent. This makes the updates harder to invert, but I do not claim a formal privacy guarantee from it. Such a guarantee would require defining what a neighbouring dataset is, justifying the sensitivity of the clipped update, and accounting for the privacy loss over all rounds~\citep{Dwork2014Foundations}. Until that is done the mechanism is only a noise-adding option, and results with it are reported as an effect on accuracy and not as a privacy level. Updates are also averaged numerically by the aggregator and not by a cryptographic protocol, so the aggregator sees each client's update.
+
+\section{Planned evaluation protocol}
+\label{sec:method-eval}
+
+Each stage is evaluated on a time-ordered test partition. I will report precision, recall and F1 score per class with class supports, and macro averages, as in the objectives, and for stage 1 the precision--recall behaviour for the rarer class, since the classes are unequal~\citep{Saito2015PrecisionRecall}. Comparisons are made at equal data and tuning budgets: a single global classifier, local-only training for each client, the carrier-cluster models, and the federated variant. Chapter~\ref{ch:results} will hold these results.
+
+\section{Implementation details}
+\label{sec:method-impl}
+
+\todo{model implementation detail (network, training, classifiers, serving, database, command line and application) to be written after the model redesign; the earlier training code is not described here}

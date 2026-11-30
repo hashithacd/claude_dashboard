@@ -1,0 +1,25 @@
+\appendiceC{Database Schema}{App:schema}
+
+The system stores its data in a SQLite database (\texttt{src/data/claims\_database.db}) defined with SQLAlchemy in \texttt{src/database/models.py}. Table~\ref{tab:app-schema} lists the tables. The \texttt{claims} table holds the 26 fields below, and (\texttt{client\_id}, \texttt{claim\_id}) is unique. All tables carry a \texttt{client\_id} column, except the table of denial categories, which is shared.
+
+\begin{table}[!htb]
+\caption[Database tables]{Tables of the database and their main fields.}
+\label{tab:app-schema}
+\centering
+\small
+\begin{tabularx}{\textwidth}{l Y}
+\hline
+Table & Fields \\
+\hline
+\texttt{claims} & id, client\_id, claim\_id, subscriber\_id, payer\_id, carrier\_name, provider\_id, procedure\_code, diagnosis\_code, place\_of\_service, claim\_amount, allowed\_amount, paid\_amount, service\_date, submission\_date, processed\_date, subscriber\_gender, subscriber\_age, subscriber\_state, service\_duration, units, days\_to\_process, denial\_status, denial\_category, denial\_reason, created\_at (plus an update time) \\
+\texttt{claim\_predictions} & client\_id, claim\_id, predicted\_category, confidence\_score, model\_version, cluster\_id, prediction\_probabilities, feature\_importance, is\_anomaly, anomaly\_score, prediction\_date \\
+\texttt{carriers} & client\_id, carrier\_id, carrier\_name, payer\_id, avg\_denial\_rate, total\_claims\_processed, cluster\_id \\
+\texttt{clusters} & client\_id, cluster\_id, cluster\_name, n\_carriers, avg\_denial\_rate, dominant\_denial\_categories, model\_version, silhouette\_score \\
+\texttt{model\_metadata} & client\_id, model\_name, model\_type, model\_version, accuracy, precision, recall, f1\_score, model\_path, training\_date, training\_samples, cluster\_id, hyperparameters, is\_active \\
+\texttt{denial\_categories} & category\_code, category\_name, category\_description, frequency \\
+\hline
+\end{tabularx}
+\uomnote{Source: \texttt{src/database/models.py}; table names are those declared in the code, and the class for \texttt{clusters} is \texttt{ClusterInfo}. Primary keys and timestamps are omitted for the tables other than \texttt{claims}.}
+\end{table}
+
+The fields \texttt{allowed\_amount}, \texttt{paid\_amount}, \texttt{processed\_date}, \texttt{days\_to\_process}, \texttt{denial\_status} and \texttt{denial\_reason} are written after adjudication (Section~\ref{sec:res-leak}). A separate results store (\texttt{src/utils/results\_store.py}) records training runs, metrics, predictions and timings, and the training script writes to it when it is available. I did not use it for the figures in this dissertation, which were read from the training logs.
