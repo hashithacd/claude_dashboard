@@ -16,6 +16,11 @@ psycopg2-binary>=2.9.0  # For PostgreSQL support (optional)
 openpyxl>=3.0.0  # For Excel file support
 xlrd>=2.0.0  # For reading older Excel files
 
+# Knowledge graph
+scipy>=1.10.0
+networkx>=3.0
+pyarrow>=14.0.0
+
 # Visualization
 matplotlib>=3.5.0
 seaborn>=0.11.0

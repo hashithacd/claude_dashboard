@@ -1,12 +1,12 @@
 \appendiceC{Process Flow Diagrams}{App:flow}
 
-Figures~\ref{fig:app-arch} and~\ref{fig:app-flow} are the architecture diagram and the process flow chart that I drew for the proposal. They show the proposed method before the changes described in Chapters~\ref{ch:method} to~\ref{ch:ext}, that is, without the three-stage cascade, the federated trunk, the conformal sets and the other extensions. I keep them because the implemented single-stage pipeline of Chapter~\ref{ch:results} still follows their order: data loading, preprocessing, embedding, carrier clustering, cluster-specific classifiers, ensemble and anomaly detection. \todo{redraw both diagrams for the cascade and the federated round once the redesigned code is fixed}
+Figures~\ref{fig:app-arch} and~\ref{fig:app-flow} are the architecture diagram and the process flow chart that I drew for the proposal. They show the proposed method before the changes described in Chapters~\ref{ch:method} to~\ref{ch:ext}, that is, without the restriction to denied claims, the knowledge graph, the federated trunk, the count sharing, the conformal sets and the other extensions. I keep them because the earlier pipeline of Chapter~\ref{ch:earlier} and the classifier baselines of Section~\ref{sec:design-cluster} still follow their order: data loading, preprocessing, carrier clustering, cluster-specific classifiers, ensemble and anomaly detection. \todo{draw the flow of the final method: denied-claim loader, time split, graph build, drill-down scoring with evidence, and the exchange of carrier-level counts between hospitals}
 
 \begin{uomfigure}[!htb]
 \caption[Architecture diagram from the proposal]{Architecture diagram from the proposal.}
 \label{fig:app-arch}
 \includegraphics[width=0.9\textwidth]{./images/architecture.png}
-\uomnote{Source: \texttt{architecture.PNG} of the project proposal. It does not show the federated or the cascade parts.}
+\uomnote{Source: \texttt{architecture.PNG} of the project proposal. It does not show the knowledge graph or the federated parts.}
 \end{uomfigure}
 
 \begin{uomfigure}[!htb]

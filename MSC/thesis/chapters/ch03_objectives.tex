@@ -1,29 +1,29 @@
 \chapter{Research objectives}
 \label{ch:objectives}
 
-The proposal listed three objectives. I keep all three, reworded to fit the three-stage cascade, and add a fourth for the federated extension. The wording of the proposal is kept where it still applies.
+The proposal listed three objectives: a hybrid denial prediction model, carrier segmentation with classification inside each segment, and an ensemble with validation. The study changed scope and method (Chapter~\ref{ch:intro}), so the objectives changed with it. I say below what each one replaces or keeps, because a reader holding the proposal should be able to see what was dropped and why. \redtext{Confirm with the supervisor that this change of scope and method is acceptable relative to the approved proposal.}
 
-\section{Develop a hybrid denial prediction model}
+\section{Formulate the task for denied claims}
 \label{sec:obj-hybrid}
 
-The first objective is to combine traditional data mining techniques and feature embedding networks into a hybrid predictor, so that patterns in historical client data that one approach misses can be picked up by the other. In the redesign this objective is split over the three stages: a binary denial predictor, a multi-class reason-code predictor for denied claims, and a remedial-action predictor conditioned on the reason. Data mining is used to find associations between claim features and outcomes, and embedding networks are used to represent sparse categorical features such as payer, procedure and diagnosis codes.
+The first objective is to define the task for claims that are already flagged as denied: a reason ranking and an action ranking, an explicit rule that labels claims flagged as paid and keeps them out of training and scoring, and an explicit rule about which inputs are allowed. It replaces the proposal's single ``denial category'' target and its first objective of a hybrid predictor built from data mining and embedding networks. The data-mining role is now played by counts over a graph of carriers, diagnoses, providers, reasons and actions, and the embedding networks of the proposal are kept only in the earlier runs of Chapter~\ref{ch:earlier}.
 
-\section{Segment with cluster analysis and classify within segments}
+\section{Build a carrier-first knowledge graph with evidence}
 \label{sec:obj-cluster}
 
-The second objective is to segment historical data into carrier-specific groups by cluster analysis, and to train classification models within each group that account for the group's characteristics. This remains as in the proposal. Whether carrier-specific models beat a single model of the same family is to be tested and not assumed.
+The second objective is to build a knowledge graph that starts from the carrier and drills down to diagnosis and provider, that keeps every reason and every action as its own node, and that returns with each suggestion the number of past claims it rests on and a warning when that number is small. This replaces the proposal's objective of segmenting carriers by cluster analysis and training a classifier inside each segment. The reasons for replacing it are given in Section~\ref{sec:method-why}.
 
-\section{Integrate an ensemble and validate it}
+\section{Compare with carrier-segmented classifiers and validate}
 \label{sec:obj-ensemble}
 
-The third objective is to build an ensemble that integrates the predictions of the carrier-specific models and to validate it with standard metrics, precision, recall and F1 score. For stages with many classes and unequal class sizes I will report per-class results and class supports as well as averages, so that a high average dominated by large classes is visible as such. Validation uses time-ordered splits, with preprocessing fitted on training data only.
+The third objective keeps the proposal's segmentation and ensemble ideas, but as the comparison and not as the method. I train a global classifier and carrier-clustered classifiers, with the blend of the two that the proposal's ensemble suggests, on the same chronological splits as the graph, and I ask whether segmentation helps. Validation uses ranking metrics over the full label space, hit rates and mean reciprocal rank, together with precision-style summaries on the grouped label set so that the classifiers can be compared on their own terms. I report results by how common a reason is in training and by how large a carrier is, so that an average dominated by large classes is visible as such. Splits are ordered in time, and every fitted component uses the training window only.
 
-\section{Learn a shared representation across providers without pooling raw claims}
+\section{Learn across providers without pooling raw claims}
 \label{sec:obj-fl}
 
-The fourth objective, new relative to the proposal, is to examine a federated shared representation for stages one and two across provider datasets that differ from each other, while keeping the stage-three remedial-action model and all raw data local. The aim is to compare it with training on each provider alone under the same splits. It is a feasibility study on one real extract and three synthetic datasets, and its results will not be presented as evidence about real hospitals.
+The fourth objective is to examine whether hospitals can improve each other's rankings by sharing only carrier-level counts, and to measure what suppressing small counts or adding noise to them costs. All raw claims, and all diagnosis and provider context, stay local. The aim is to compare it with each hospital alone and with a pooled upper reference under the same splits. It is a feasibility study on hospitals derived from one extract, and its results will not be presented as evidence about real hospitals. The federated neural trunk of the earlier runs is described separately in Chapter~\ref{ch:fl}.
 
 \section{Supporting objectives}
 \label{sec:obj-support}
 
-Two supporting aims run through the work. One is a claim-variance detection component that flags unusual changes in claims data, as in the proposal. The other is to document the design so that each extension, namely prediction sets with a coverage target and a privacy mechanism on shared updates, is clearly marked as proposed or implemented and as validated or not.
+Two supporting aims run through the work. One is a claim-variance component that flags unusual changes in claims data, as in the proposal; in the graph this appears as a time attribute on the edges and an optional recency weighting. The other is to document the design so that each extension, namely prediction sets with a coverage target and a privacy mechanism on shared quantities, is clearly marked as proposed or implemented and as validated or not.

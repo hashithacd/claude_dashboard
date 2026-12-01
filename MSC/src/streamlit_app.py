@@ -80,6 +80,7 @@ page = st.sidebar.radio(
         "📂 Data Management",
         "🎯 Model Training",
         "🔮 Make Predictions",
+        "🕸️ Knowledge Graph",
         "📈 Analytics & Reports",
         "📑 Results & Reporting",
         "💾 Database Statistics",
@@ -128,6 +129,10 @@ try:
     elif page == "🔮 Make Predictions":
         from pages import predictions
         predictions.render()
+
+    elif page == "🕸️ Knowledge Graph":
+        from pages import knowledge_graph
+        knowledge_graph.render()
 
     elif page == "📈 Analytics & Reports":
         from pages import analytics

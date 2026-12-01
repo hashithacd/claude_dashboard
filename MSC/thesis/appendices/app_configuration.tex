@@ -1,6 +1,6 @@
 \appendiceC{Configuration Tables}{App:config}
 
-The tables give the settings in \texttt{src/config/config.py} that apply to the runs in Chapter~\ref{ch:results}. Settings of components that were not run (text features, mixture of experts, contrastive pretraining) are given for completeness and are marked.
+The tables give the settings in \texttt{src/config/config.py} that apply to the earlier runs in Chapter~\ref{ch:earlier}. The settings of the knowledge graph (smoothing strengths 3, 10 and 30, minimum support 20, 32 embedding dimensions, at least 30 claims for a neighbour, silhouette-chosen clusters from 2 to 6) are defined in the code of \texttt{src/knowledge\_graph/} and in Chapter~\ref{ch:method}, not in \texttt{config.py}. Settings of components that were not run (text features, mixture of experts, contrastive pretraining) are given for completeness and are marked.
 
 \begin{table}[!htb]
 \caption[Preprocessing and embedding settings]{Preprocessing, embedding and clustering settings.}
