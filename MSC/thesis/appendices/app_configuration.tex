@@ -1,6 +1,6 @@
 \appendiceC{Configuration Tables}{App:config}
 
-The tables give the settings in \texttt{src/config/config.py} that apply to the earlier runs in Chapter~\ref{ch:earlier}. The settings of the knowledge graph (smoothing strengths 3, 10 and 30, minimum support 20, 32 embedding dimensions, at least 30 claims for a neighbour, silhouette-chosen clusters from 2 to 6) are defined in the code of \texttt{src/knowledge\_graph/} and in Chapter~\ref{ch:method}, not in \texttt{config.py}. Settings of components that were not run (text features, mixture of experts, contrastive pretraining) are given for completeness and are marked.
+The tables give the settings of the configuration of the earlier system that apply to the earlier runs in Chapter~\ref{ch:earlier}. The settings of the knowledge graph (smoothing strengths 3, 10 and 30, minimum support 20, 32 embedding dimensions, at least 30 claims for a neighbour, silhouette-chosen clusters from 2 to 6) are defined in the knowledge-graph code and in Chapter~\ref{ch:method}, not in that configuration. Settings of components that were not run (text features, mixture of experts, contrastive pretraining) are given for completeness and are marked.
 
 \begin{table}[!htb]
 \caption[Preprocessing and embedding settings]{Preprocessing, embedding and clustering settings.}
@@ -24,7 +24,7 @@ Clustering algorithm, number of clusters & k-means, 5 \\
 Clustering features & total\_claims, avg\_claim\_amount, denial\_rate \\
 \hline
 \end{tabularx}
-\uomnote{Source: \texttt{src/config/config.py}. The network dimensions are from \texttt{src/embedding/embedding\_network.py}.}
+\uomnote{Source: the configuration of the earlier system. The network dimensions are those of its embedding network.}
 \end{table}
 
 \begin{table}[!htb]
@@ -44,7 +44,7 @@ Conformal prediction & $\alpha = 0.1$; calibration on 15\% of the validation spl
 Anomaly detector & per-feature mean and spread, threshold 0.05 \\
 \hline
 \end{tabularx}
-\uomnote{Source: \texttt{src/config/config.py}, \texttt{src/models/classification/denial\_classifier.py}.}
+\uomnote{Source: the configuration and classifier settings of the earlier system.}
 \end{table}
 
 \begin{table}[!htb]
@@ -63,5 +63,5 @@ Text features (not run) & off; 64 output dimensions; maximum length 128 tokens; 
 Mixture of experts (not run) & 5 experts; gate hidden dimension 64; 20 gate-initialisation epochs; 15 joint iterations; XGBoost experts with 100 estimators and maximum depth 10; minimum expert weight 0.05 \\
 \hline
 \end{tabularx}
-\uomnote{Source: \texttt{src/config/config.py} and the header of \texttt{src/fed\_full.out}.}
+\uomnote{Source: the configuration of the earlier system and the header of the log of the full federated run.}
 \end{table}

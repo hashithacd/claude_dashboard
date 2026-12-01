@@ -1,7 +1,7 @@
 \chapter{Experiments and results}
 \label{ch:results}
 
-This chapter reports the experiments of the final method, the carrier-first knowledge graph of Chapter~\ref{ch:method}, on the five hospitals derived from the denied claims of the real extract (Table~\ref{tab:hospitals}), and its comparison with the carrier-clustered classifiers of the proposal. Every number is taken from a result file in \texttt{experiments/}, and I name the file for each table. The graph is deterministic, so each graph configuration was run once per hospital. The classifiers were run with three seeds in each hospital, so classifier rows are means over 15 runs and graph rows are means over 5. There are no confidence intervals. Differences of about 0.01 or less between rows should be read as ties, and Chapter~\ref{ch:discussion} says what these results can and cannot support. The earlier runs on synthetic clients, which are of a different system, are in Chapter~\ref{ch:earlier}.
+This chapter reports the experiments of the final method, the carrier-first knowledge graph of Chapter~\ref{ch:method}, on the five hospitals derived from the denied claims of the real extract (Table~\ref{tab:hospitals}), and its comparison with the carrier-clustered classifiers of the proposal. Every number is taken from the output of the experiment runs, and each table says which runs it summarises. The graph is deterministic, so each graph configuration was run once per hospital. The classifiers were run with three seeds in each hospital, so classifier rows are means over 15 runs and graph rows are means over 5. There are no confidence intervals. Differences of about 0.01 or less between rows should be read as ties, and Chapter~\ref{ch:discussion} says what these results can and cannot support. The earlier runs on synthetic clients, which are of a different system, are in Chapter~\ref{ch:earlier}.
 
 \section{Set-up in brief}
 \label{sec:res-setup-kg}
@@ -27,7 +27,7 @@ Action & Hospital majority & 0.459 & 0.692 & 0.999 & 0.617 \\
 Action & Carrier counts only & 0.424 & 0.726 & 0.998 & 0.616 \\
 \hline
 \end{tabular}
-\uomnote{Source: \texttt{experiments/results\_kg.json}. Carrier counts only is the carrier node with almost no smoothing ($m = 0.01$); a carrier never seen in training falls back to the hospital prior.}
+\uomnote{Source: graph runs. Carrier counts only is the carrier node with almost no smoothing ($m = 0.01$); a carrier never seen in training falls back to the hospital prior.}
 \end{table}
 
 \section{Drilling down from the carrier}
@@ -55,10 +55,10 @@ Action & Carrier & 0.422 & 0.735 & 0.928 & 0.998 & 0.618 \\
  & Product of experts & 0.490 & 0.835 & 0.949 & 0.998 & 0.678 \\
 \hline
 \end{tabular}
-\uomnote{Source: \texttt{experiments/results\_kg\_package.json}, produced by \texttt{python -m knowledge\_graph.evaluate}. The smoothing strength is tuned per hospital on the validation window.}
+\uomnote{Source: graph runs. The smoothing strength is tuned per hospital on the validation window.}
 \end{table}
 
-The average hides large differences between hospitals. The reason hit@3 of the product of experts is 0.537 for CA, 0.581 for IL, 0.459 for TX, 0.394 for FL and 0.240 for NY (\texttt{results\_kg\_federated.json}, local arm). NY is the hardest hospital for the graph in every arm of Table~\ref{tab:res-fed}, and I did not investigate why. Adding the reason-group edge as a parent of the carrier node changed the mean reason hit@3 from 0.442 to 0.443 (\texttt{results\_kg\_package\_group.json}), so I do not use it.
+The average hides large differences between hospitals. The reason hit@3 of the product of experts is 0.537 for CA, 0.581 for IL, 0.459 for TX, 0.394 for FL and 0.240 for NY (local arm of the federated comparison). NY is the hardest hospital for the graph in every arm of Table~\ref{tab:res-fed}, and I did not investigate why. Adding the reason-group edge as a parent of the carrier node changed the mean reason hit@3 from 0.442 to 0.443 (a separate run with the group edge), so I do not use it.
 
 \subsection{Ranking the action through the reason}
 \label{sec:res-modes}
@@ -79,7 +79,7 @@ Both combined & 0.454 & 0.753 & 0.941 & 0.998 & 0.637 \\
 Given the true reason (upper bound) & 0.538 & 0.825 & 0.969 & 0.999 & 0.702 \\
 \hline
 \end{tabular}
-\uomnote{Source: \texttt{experiments/results\_kg\_package.json}.}
+\uomnote{Source: graph runs.}
 \end{table}
 
 \section{Rare reasons}
@@ -102,7 +102,7 @@ Training claims of the true reason & Share of test claims & Majority & Carrier o
 1000 or more & 0.319 & 0.567 & 0.621 & 0.634 & 0.584 \\
 \hline
 \end{tabular}
-\uomnote{Source: \texttt{experiments/results\_kg.json} and \texttt{results\_kg\_package.json}. Shares are of test claims, averaged over hospitals. Centralised pools the counts of all hospitals at all levels, using only claims dated before the hospital's test window.}
+\uomnote{Source: graph runs. Shares are of test claims, averaged over hospitals. Centralised pools the counts of all hospitals at all levels, using only claims dated before the hospital's test window.}
 \end{table}
 
 These claims are a minority, and the gains are in the ranking within the top 3. They show that the graph can rank rare reasons that a grouped classifier cannot represent, and they do not show that it ranks them reliably.
@@ -141,7 +141,7 @@ Action & Hospital majority (prior ranking) & 0.459 & 0.692 & 0.062 \\
  & Graph, centralised (all hospitals' counts) & 0.488 & 0.845 & 0.254 \\
 \hline
 \end{tabular}
-\uomnote{Source: \texttt{experiments/results\_denied\_only.json} (classifiers, mean of 15 runs) and \texttt{experiments/results\_kg.json} (graph and baselines, mean of 5 hospitals). The classifier file also holds majority and carrier-lookup rows, but they are one-hot predictions with no ranking, so I take those two baselines from the graph file, where top-3 is computed from a ranking. The graph's probabilities are collapsed to the same classes by adding the probabilities of the reasons outside the 20 kept.}
+\uomnote{Source: classifier runs (mean of 15 runs) and graph runs (graph and baselines, mean of 5 hospitals). The classifier output also holds majority and carrier-lookup rows, but they are one-hot predictions with no ranking, so I take those two baselines from the graph runs, where top-3 is computed from a ranking. The graph's probabilities are collapsed to the same classes by adding the probabilities of the reasons outside the 20 kept.}
 \end{table}
 
 \subsection{Carrier clustering}
@@ -176,7 +176,7 @@ Federated + 30 similar carriers & 0.256 & 0.449 & 0.682 & 0.393 & 0.163 & 0.405 
 Centralised (all counts pooled) & 0.260 & 0.435 & 0.684 & 0.395 & 0.209 & 0.414 & 0.845 & 0.748 \\
 \hline
 \end{tabular}
-\uomnote{Source: \texttt{experiments/results\_kg\_federated.json}, produced by \texttt{python -m knowledge\_graph.federated}. Noise is Laplace noise on the observed cells of the shared counts only, and is not a differential-privacy guarantee. Centralised pools the claims of all hospitals, with the same date restriction, and shares everything including diagnosis and provider context; it is an upper reference that a federation could not provide.}
+\uomnote{Source: federated runs. Noise is Laplace noise on the observed cells of the shared counts only, and is not a differential-privacy guarantee. Centralised pools the claims of all hospitals, with the same date restriction, and shares everything including diagnosis and provider context; it is an upper reference that a federation could not provide.}
 \end{table}
 
 Four further points. First, suppressing small counts removes most of the federated gain: with counts below 5 suppressed the small-carrier hit@3 falls from 0.413 to 0.384, and with counts below 20 suppressed to 0.369, close to the local 0.363. The small counts are exactly the information that helps small carriers, so protecting them costs the benefit. Second, adding Laplace noise to the observed cells did not reduce the scores. This should not be read as a privacy result. The noise is small relative to most counts, and it does not hide which cells are non-zero. Third, the carrier similarity gives a small gain on its own (small-carrier hit@3 from 0.363 to 0.374 with 30 neighbours) and none beyond the federated counts (0.405 against 0.413), so I regard it as optional. Fourth, the centralised arm has the best result on rare reasons (0.209) and the best action hit@3 (0.845), and the lowest overall reason hit@3 (0.435), because pooling the diagnosis and provider context of hospitals that differ lets the other hospitals' behaviour overwhelm the local one for common reasons. Sharing only carrier-level counts keeps the common reasons and captures part of the benefit for the rare ones.
@@ -203,7 +203,7 @@ Carrier & At carrier & With diagnosis & With provider & Top 3 reasons (probabili
 \texttt{Insurance\_19538} & 582 & 83 & 179 & OA18 (0.741), COB11 (0.146), CO109 (0.051) & OA18 & 1 \\
 \hline
 \end{tabularx}
-\uomnote{Source: \texttt{experiments/results\_kg.json} (examples), pooled graph, product of experts, $m = 10$. All six claims have the diagnosis code Z102.32, the most frequent in the extract. The counts are of training claims.}
+\uomnote{Source: graph runs (examples), pooled graph, product of experts, $m = 10$. All six claims have the diagnosis code Z102.32, the most frequent in the extract. The counts are of training claims.}
 \end{table}
 
 \section{What these results do not show}
