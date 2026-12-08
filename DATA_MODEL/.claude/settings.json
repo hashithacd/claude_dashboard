@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python .claude/skills/db-analyzer/scripts/*)",
+      "PowerShell(python .claude/skills/db-analyzer/scripts/*)",
+      "Bash(python .claude/skills/data-analysis/scripts/*)",
+      "PowerShell(python .claude/skills/data-analysis/scripts/*)",
+      "Bash(streamlit run dashboard/*)",
+      "PowerShell(python -m streamlit run dashboard/*)",
+      "Read(dashboard/**)",
+      "Edit(dashboard/**)",
+      "Write(dashboard/**)",
+      "Read(analysis/**)",
+      "Edit(analysis/rollup.py)",
+      "Write(analysis/queries/**)",
+      "Edit(analysis/queries/**)",
+      "Write(analysis/reports/**)",
+      "Edit(analysis/reports/**)",
+      "Edit(analysis/datasets.json)",
+      "Read(docs/**)",
+      "Edit(docs/**)",
+      "Write(docs/**)",
+      "Read(C:/Users/chathurangad/SGH_ALL_PROJECTS/ml-ng-frontend/**)",
+      "Read(C:/Users/chathurangad/SGH_ALL_PROJECTS/sgh-ml-ocr-service/**)"
+    ],
+    "deny": [
+      "Read(config/env.prod)",
+      "Edit(C:/Users/chathurangad/SGH_ALL_PROJECTS/ml-ng-frontend/**)",
+      "Write(C:/Users/chathurangad/SGH_ALL_PROJECTS/ml-ng-frontend/**)",
+      "Edit(C:/Users/chathurangad/SGH_ALL_PROJECTS/sgh-ml-ocr-service/**)",
+      "Write(C:/Users/chathurangad/SGH_ALL_PROJECTS/sgh-ml-ocr-service/**)",
+      "Bash(mysql *)",
+      "PowerShell(mysql *)"
+    ]
+  }
+}

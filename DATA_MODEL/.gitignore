@@ -1,0 +1,17 @@
+# secrets
+config/env.prod
+*.env
+.env*
+
+# analysis outputs (business data) — queries/ stays tracked
+analysis/data/
+analysis/results/
+analysis/query_log.jsonl
+
+# local / tooling
+.claude/settings.local.json
+.idea/
+.tokensave/
+~$*
+*.pyc
+__pycache__/

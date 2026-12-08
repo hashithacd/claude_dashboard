@@ -1,0 +1,199 @@
+{
+  "daily_conversion_summary": {
+    "query": "analysis/queries/daily_conversion_summary.sql",
+    "keys": [
+      "license_key",
+      "converted_date"
+    ],
+    "date_col": "converted_date",
+    "backfill_days": 92,
+    "rate_base": "converted_page_count",
+    "sum_across": {
+      "files_executed": [
+        "license_key"
+      ],
+      "assignee_count": [],
+      "assigner_count": [],
+      "unique_user_count": []
+    },
+    "rates": {
+      "validated_visits_per_100_pages": [
+        "validated_visit_count",
+        "converted_page_count"
+      ],
+      "assigned_pct": [
+        "assigned_page_count",
+        "converted_page_count"
+      ],
+      "reviewed_pct": [
+        "reviewed_page_count",
+        "converted_page_count"
+      ]
+    },
+    "description": "Execution per client per day: files, pages, assigned, validated visits, reviewed, blank, users (all-client daily files = rollup by converted_date)",
+    "params": {
+      "schema": "sgh-ocr-correspondence-htrx"
+    }
+  },
+  "llm_reason_code_success_daily": {
+    "query": "analysis/queries/llm_reason_code_success_daily.sql",
+    "keys": [
+      "license_key",
+      "converted_date",
+      "deposit_date",
+      "carrier_code",
+      "reason_code"
+    ],
+    "date_col": "converted_date",
+    "backfill_days": 92,
+    "rate_base": "posted_visits",
+    "rates": {
+      "success_rate_pct": [
+        "llm_success",
+        "posted_visits"
+      ],
+      "success_rate_proposed_pct": [
+        "llm_proposed_success",
+        "llm_proposed_visits"
+      ]
+    },
+    "report": "analysis/reports/llm_reason_code_success_drilldown.sql",
+    "description": "LLM reason-code success on POSTED visits at finest grain: client x day x carrier x true reason code. Client, carrier and total views are rollups (etl.py --rollup).",
+    "params": {
+      "schema": "sgh-ocr-correspondence-htrx"
+    }
+  },
+  "daily_conversion_summary_other": {
+    "extends": "daily_conversion_summary",
+    "params": {
+      "schema": "sgh-ocr-correspondence"
+    },
+    "description": "Execution per client per day: files, pages, assigned, validated visits, reviewed, blank, users (all-client daily files = rollup by converted_date) [OTHER clients: schema sgh-ocr-correspondence]"
+  },
+  "llm_reason_code_success_daily_other": {
+    "extends": "llm_reason_code_success_daily",
+    "params": {
+      "schema": "sgh-ocr-correspondence"
+    },
+    "description": "LLM reason-code success on POSTED visits at finest grain: client x day x carrier x true reason code. Client, carrier and total views are rollups (etl.py --rollup). [OTHER clients: schema sgh-ocr-correspondence]"
+  },
+  "validated_visits_daily": {
+    "query": "analysis/queries/validated_visits_daily.sql",
+    "keys": [
+      "license_key",
+      "converted_date",
+      "deposit_date",
+      "pms_update_status",
+      "validation_type",
+      "batch_status"
+    ],
+    "date_col": "converted_date",
+    "backfill_days": 92,
+    "rate_base": "validated_visits",
+    "rates": {},
+    "description": "Validated visits per client x converted date x deposit date x PMS update status x validation type x batch status (current_batch_id set or not) (ocr_mf_transaction_summary is_validated=1 + ocr_mf_page_visits.validation_type); the dashboard switches the date axis between converted_date and deposit_date",
+    "params": {
+      "schema": "sgh-ocr-correspondence-htrx"
+    }
+  },
+  "validated_visits_daily_other": {
+    "extends": "validated_visits_daily",
+    "params": {
+      "schema": "sgh-ocr-correspondence"
+    },
+    "description": "Validated visits per client x converted date x deposit date x PMS update status x validation type x batch status (current_batch_id set or not) [OTHER clients: schema sgh-ocr-correspondence]"
+  },
+  "kpi_visits_daily": {
+    "query": "analysis/queries/kpi_visits_daily.sql",
+    "keys": [
+      "license_key",
+      "converted_date",
+      "deposit_date",
+      "validation_type",
+      "llm_confirmed",
+      "posting_type",
+      "batch_status"
+    ],
+    "date_col": "converted_date",
+    "backfill_days": 92,
+    "rate_base": "validated_visits",
+    "rates": {},
+    "description": "KPI funnel inputs: validated visits per client x converted day x validation type x actual-LLM confirmation x posting type (page_visits.current_batch_id / batch_type), per the rules in .claude/skills/kpi-funnel/SKILL.md",
+    "params": {
+      "schema": "sgh-ocr-correspondence-htrx"
+    }
+  },
+  "kpi_visits_daily_other": {
+    "extends": "kpi_visits_daily",
+    "params": {
+      "schema": "sgh-ocr-correspondence"
+    },
+    "description": "KPI funnel inputs [OTHER clients: schema sgh-ocr-correspondence]"
+  },
+  "batch_outcomes_daily": {
+    "query": "analysis/queries/batch_outcomes_daily.sql",
+    "keys": [
+      "license_key",
+      "converted_date",
+      "deposit_date",
+      "batch_type",
+      "row_status",
+      "batch_status",
+      "ts_status",
+      "fate",
+      "edited_after_reject",
+      "rejection_reason"
+    ],
+    "date_col": "converted_date",
+    "backfill_days": 92,
+    "rate_base": "batch_rows",
+    "rates": {},
+    "description": "Batch outcomes per client x converted day x deposit date x batch type (AUTO/STANDARD) x row status x batch status x fate of rejected rows x edited-after-reject flag x rejection comment; counts of batch rows (visits in batches)",
+    "params": {
+      "schema": "sgh-ocr-correspondence-htrx"
+    }
+  },
+  "batch_outcomes_daily_other": {
+    "extends": "batch_outcomes_daily",
+    "params": {
+      "schema": "sgh-ocr-correspondence"
+    },
+    "description": "Batch outcomes [OTHER clients: schema sgh-ocr-correspondence]"
+  },
+  "llm_edit_funnel": {
+    "query": "analysis/queries/llm_edit_funnel.sql",
+    "keys": [
+      "license_key",
+      "converted_date",
+      "deposit_date",
+      "placement",
+      "posted",
+      "assignee_type",
+      "sys_initial",
+      "audit_found",
+      "edits",
+      "reason_state",
+      "fields_changed",
+      "gate_gap",
+      "icn_missing",
+      "ever_escalated",
+      "remark_present",
+      "payment_present"
+    ],
+    "date_col": "converted_date",
+    "backfill_days": 92,
+    "rate_base": "visits",
+    "rates": {},
+    "description": "Actually-LLM-validated visits: placement, posted, person edits, reason kept, gate gaps, escalation, which fields the person changed (field names only); additive counts (visits, f_*, i_*)",
+    "params": {
+      "schema": "sgh-ocr-correspondence-htrx"
+    }
+  },
+  "llm_edit_funnel_other": {
+    "extends": "llm_edit_funnel",
+    "params": {
+      "schema": "sgh-ocr-correspondence"
+    },
+    "description": "LLM edit funnel [OTHER clients: schema sgh-ocr-correspondence]"
+  }
+}
