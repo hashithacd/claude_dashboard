@@ -101,6 +101,16 @@ def evaluate_client_test_set(client_id: str) -> Dict:
         logger.error(f"[Eval {client_id}] Evaluation failed: {exc}", exc_info=True)
         return None
 
+    finally:
+        # Release the client's dataframes, embedding model and ensembles before the next client loads
+        import gc
+        try:
+            import tensorflow as tf
+            tf.keras.backend.clear_session()
+        except Exception:
+            pass
+        gc.collect()
+
 
 # ---------------------------------------------------------------------------
 # Main experiment class
