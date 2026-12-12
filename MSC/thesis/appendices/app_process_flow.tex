@@ -1,6 +1,6 @@
 \appendiceC{Process Flow Diagrams}{App:flow}
 
-Figures~\ref{fig:app-arch} and~\ref{fig:app-flow} are the architecture diagram and the process flow chart that I drew for the proposal. They show the proposed method before the changes described in Chapters~\ref{ch:method} to~\ref{ch:ext}, that is, without the restriction to denied claims, the knowledge graph, the federated trunk, the count sharing, the conformal sets and the other extensions. I keep them because the earlier pipeline of Chapter~\ref{ch:earlier} and the classifier baselines of Section~\ref{sec:design-cluster} still follow their order: data loading, preprocessing, carrier clustering, cluster-specific classifiers, ensemble and anomaly detection. \todo{draw the flow of the final method: denied-claim loader, time split, graph build, drill-down scoring with evidence, and the exchange of carrier-level counts between hospitals}
+Figures~\ref{fig:app-arch} and~\ref{fig:app-flow} are the architecture diagram and the process flow chart that I drew for the proposal. They show the proposed method before the changes described in Chapters~\ref{ch:method} to~\ref{ch:ext}, that is, without the restriction to denied claims, the knowledge graph, the federated trunk, the count sharing, the conformal sets and the other extensions. I keep them because the earlier pipeline of Chapter~\ref{ch:earlier} and the classifier baselines of Section~\ref{sec:design-cluster} still follow their order: data loading, preprocessing, carrier clustering, cluster-specific classifiers, ensemble and anomaly detection. Figure~\ref{fig:app-final} shows the flow of the final method of Chapter~\ref{ch:method}.
 
 \begin{uomfigure}[!htb]
 \caption[Architecture diagram from the proposal]{Architecture diagram from the proposal.}
@@ -14,6 +14,13 @@ Figures~\ref{fig:app-arch} and~\ref{fig:app-flow} are the architecture diagram a
 \label{fig:app-flow}
 \includegraphics[width=0.9\textwidth]{./images/flow-chart.pdf}
 \uomnote{Source: the process flow chart of the project proposal, shown as drawn for the proposal.}
+\end{uomfigure}
+
+\begin{uomfigure}[!htb]
+\caption[Process flow of the final method]{Process flow of the final method.}
+\label{fig:app-final}
+\includegraphics[width=0.8\textwidth]{./images/final-flow.pdf}
+\uomnote{Source: drawn by the author. The dashed boxes and arrows are the optional exchange of carrier-level counts between hospitals.}
 \end{uomfigure}
 
 The order of the steps of the earlier training pipeline is: initialise the database, load or skip loading the data, preprocess and split, train the embedding network or load an existing one, cluster carriers, train the cluster classifiers, build and fit the stacked ensembles, fit the anomaly detector, evaluate on the test set and per cluster, and calibrate and evaluate the conformal predictor. The optional contrastive pretraining replaces the embedding step, and the optional mixture of experts runs after the cluster classifiers. The federated round of Chapter~\ref{ch:fl} sits outside this pipeline: it loads a client's saved embedding model, trains it for a few epochs with the proximal term, and returns the trunk update, after which the classifiers are retrained with an option that keeps the saved embedding.

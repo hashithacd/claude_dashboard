@@ -1,0 +1,15 @@
+digraph G {
+  rankdir=TB; nodesep=0.35; ranksep=0.35;
+  node [shape=box, style="rounded", fontname="Helvetica", fontsize=11, width=3.6];
+  edge [fontname="Helvetica", fontsize=10];
+  load  [label="Denied-claim loader\n(claims flagged as denied; paid claims excluded)"];
+  split [label="Split into five hospitals by subscriber state\nChronological split per hospital: 70% train / 10% validation / 20% test"];
+  build [label="Graph build (training window only)\nnodes: carrier, diagnosis, provider, reason, action\nedges carry claim counts"];
+  score [label="Drill-down scoring with back-off\ncarrier -> carrier + diagnosis -> carrier + provider\nranked reasons and actions"];
+  evid  [label="Output: top-3 suggestions with probabilities\nand the number of past claims behind each (evidence)"];
+  eval  [label="Evaluation on the test window\nhit@3, accuracy, macro-F1 against the baselines"];
+  share [label="Optional: exchange of carrier-level counts\nbetween hospitals (no claim-level data leaves a hospital)", style="rounded,dashed"];
+  load -> split -> build -> score -> evid -> eval;
+  build -> share [dir=both, style=dashed, label="  counts"];
+  share -> score [style=dashed, label="  pooled counts"];
+}
