@@ -617,6 +617,7 @@ A parallel Streamlit analytics application for interactive claim analysis using 
 
 | Date | Version | Change |
 |---|---|---|
+| Dec 2026 | 2.2.0 | Carrier-first knowledge graph for denied claims (`src/knowledge_graph/`, Streamlit page); denied-only experiments on 5 hospital extracts, 3 seeds (`experiments/`); thesis results chapters revised |
 | Oct 2026 | 2.1.0 | Synthetic realistic multi-client data (`generate_synthetic_claims.py`): 3 clients, 250k claims, real payers/CPTs, X12 CARC reason codes |
 | Jun 2026 | 2.0.0 | Soft MoE, Conformal Prediction, Clinical NLP, SupCon, FL Experiments (Phase 4) |
 | Jun 2026 | 1.4.0 | Federated Learning Phase 3 — `federated-train` CLI, `skip_embedding` flag |
