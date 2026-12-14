@@ -165,7 +165,7 @@ with st.sidebar:  # navigation + global filters (one set, shared by every page)
         stt = refresh_status()
         run = stt["state"] == "running"
         if st.button("⏳ Refreshing in background…" if run else "🔄 Refresh data (re-run ETL)", key="g_refresh", disabled=run,
-                     use_container_width=True,
+                     width='stretch',
                      help="Re-pulls the last 3 months from the database (read-only, guarded ETL) in the background. "
                           "You keep working on the data already loaded; new data appears when it finishes."):
             start_refresh()
@@ -498,14 +498,14 @@ if page == "Validated visits":
                 fig = px.bar(daily, x=basis, y="validated_visits", color_discrete_sequence=[C_NEUTRAL],
                              labels={basis: G_BASIS, "validated_visits": "validated visits"})
             fig.update_layout(height=CHART_H, margin=dict(l=0, r=0, t=10, b=0))
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width='stretch')
             with st.expander("Daily table"):
                 pv = d.pivot_table(index=basis, columns="validation_type", values="validated_visits",
                                    aggfunc="sum", fill_value=0)
                 pv.insert(0, "total", pv.sum(axis=1))
                 pv.index = pv.index.date
                 pv.index.name = G_BASIS.lower()
-                st.dataframe(pv.sort_index(), use_container_width=True)
+                st.dataframe(pv.sort_index(), width='stretch')
             if basis == "converted_date" and no_dep:
                 st.caption(f"{no_dep:,} validated visits in the loaded window have no deposit date.")
 
@@ -572,7 +572,7 @@ if page == "KPI funnel":
         fig.update_yaxes(autorange="reversed", title=None)
         fig.update_traces(texttemplate="%{text:,}")
         fig.update_layout(height=max(300, CHART_H), margin=dict(l=0, r=0, t=10, b=0), xaxis_title=None)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
 
         # daily auto posted vs total posted (same rule as the tiles: visits in POSTED batches; AUTO = batch_type AUTO)
         bc = basis_col()
@@ -597,7 +597,7 @@ if page == "KPI funnel":
             fd.update_layout(height=280, margin=dict(l=0, r=0, t=10, b=0), hovermode="x unified", barmode="overlay",
                              yaxis=dict(title="visits"), yaxis2=dict(title="Auto %", overlaying="y", side="right", rangemode="tozero"),
                              legend=dict(orientation="h", y=1.15))
-            st.plotly_chart(fd, use_container_width=True)
+            st.plotly_chart(fd, width='stretch')
             st.caption("Posted = visits in POSTED batches. The newest days are still filling: batching and posting lag the converted date.")
 
         with st.expander("KPI definitions and caveats"):
@@ -685,7 +685,7 @@ if page == "Auto batch outcomes":
             fig = px.bar(w, x="week", y="batch_rows", color="outcome", title="AUTO batch visits per week by outcome",
                          labels={"batch_rows": "visits", "week": ""})
             fig.update_layout(height=CHART_H, margin=dict(l=0, r=0, t=34, b=0), legend=dict(orientation="h", y=-0.15))
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width='stretch')
 
             # ---- what happened to the rejected visits
             st.subheader("What happened to the rejected AUTO visits")
@@ -699,11 +699,11 @@ if page == "Auto batch outcomes":
                              title="Fate of rejected AUTO visits", labels={"batch_rows": "visits", "fate": ""})
                 fig.update_traces(texttemplate="%{text:,}")
                 fig.update_layout(height=260, margin=dict(l=0, r=0, t=34, b=0), legend=dict(orientation="h", y=-0.3))
-                c1.plotly_chart(fig, use_container_width=True)
+                c1.plotly_chart(fig, width='stretch')
                 ft = f.pivot_table(index="fate", columns="edit", values="batch_rows", aggfunc="sum", fill_value=0)
                 ft["total"] = ft.sum(axis=1)
                 ft["share %"] = (100 * ft.total / ft.total.sum()).round(1)
-                c2.dataframe(ft, use_container_width=True)
+                c2.dataframe(ft, width='stretch')
                 rep_all = bo_count(rj, fate="posted in another batch")
                 rep_same = bo_count(rj, fate="posted in another batch", edited_after_reject=0.0)
                 st.caption(f"{rep_all:,} of {a_rej:,} rejected visits ({bo_pct(rep_all, a_rej)}) were posted in another batch; "
@@ -730,13 +730,13 @@ if page == "Auto batch outcomes":
                 fig.update_yaxes(autorange="reversed")
                 fig.update_traces(texttemplate="%{text:,}")
                 fig.update_layout(height=320, margin=dict(l=0, r=0, t=34, b=0))
-                r1.plotly_chart(fig, use_container_width=True)
+                r1.plotly_chart(fig, width='stretch')
                 top = top.assign(share=(100 * top.batch_rows / top.batch_rows.sum()).round(1)).rename(
                     columns={"batch_rows": "visits", "share": "share %"})
                 r2.markdown(f"**Comments (top 15 of {len(top):,})**")
-                r2.dataframe(top.head(15), hide_index=True, use_container_width=True, height=280)
+                r2.dataframe(top.head(15), hide_index=True, width='stretch', height=280)
                 with st.expander("All comments"):
-                    st.dataframe(top, hide_index=True, use_container_width=True)
+                    st.dataframe(top, hide_index=True, width='stretch')
 
             # ---- posting %: as is vs if unchanged reposts had stayed auto
             st.subheader("Auto posting %: as is, and what it would be")
@@ -782,7 +782,7 @@ if page == "Auto batch outcomes":
             fig = px.line(wl, x="week", y="auto posting %", color="measure", markers=True, title="Weekly auto posting %",
                           labels={"week": ""})
             fig.update_layout(height=CHART_H, margin=dict(l=0, r=0, t=34, b=0), legend=dict(orientation="h", y=-0.2, title=None))
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width='stretch')
             st.caption("Weeks follow the global Date basis. The latest weeks are incomplete: rows still pending are not posted yet, and rejected visits "
                        "may be reposted later, so the 'if unchanged' and ceiling lines rise as those weeks mature.")
 
@@ -842,9 +842,9 @@ if page == "Auto batch outcomes":
                 fig.update_yaxes(autorange="reversed")
                 fig.update_traces(texttemplate="%{text:,}")
                 fig.update_layout(height=320, margin=dict(l=0, r=0, t=34, b=0), legend=dict(orientation="h", y=-0.15))
-                c1.plotly_chart(fig, use_container_width=True)
+                c1.plotly_chart(fig, width='stretch')
                 c2.dataframe(bk[["bucket", "visits", "share %", "Posted", "Not posted", "posted %"]].rename(columns={"bucket": "bucket (first match wins)"}),
-                             hide_index=True, use_container_width=True, height=260)
+                             hide_index=True, width='stretch', height=260)
 
                 # ---- breakdown of the "ONE edit, LLM reason code kept" bucket
                 one = ef[_bucket(ef) == "Person made ONE edit, LLM reason code kept"]
@@ -871,8 +871,8 @@ if page == "Auto batch outcomes":
                     fig.update_yaxes(autorange="reversed")
                     fig.update_traces(texttemplate="%{text:.1f}%")
                     fig.update_layout(height=320, margin=dict(l=0, r=0, t=34, b=0))
-                    q1.plotly_chart(fig, use_container_width=True)
-                    q2.dataframe(r1, hide_index=True, use_container_width=True)
+                    q1.plotly_chart(fig, width='stretch')
+                    q2.dataframe(r1, hide_index=True, width='stretch')
                     multi = nv(one[one.fields_changed.isin(["2", "3", "4+"])])
                     st.caption(f"Each visit is in exactly one row. One save can still touch several fields: {multi:,} visits ({bo_pct(multi, n1)}) changed 2 or more, "
                                "and the audit log keeps field names only, so the combination is not split further. 'Payment code only' is most likely a plain "
@@ -902,11 +902,11 @@ if page == "Auto batch outcomes":
                     fig.update_yaxes(autorange="reversed")
                     fig.update_traces(texttemplate="%{text:.1f}%")
                     fig.update_layout(height=340, margin=dict(l=0, r=0, t=34, b=0))
-                    d1.plotly_chart(fig, use_container_width=True)
+                    d1.plotly_chart(fig, width='stretch')
                     nf = edited.groupby("fields_changed", as_index=False).visits.sum()
                     nf["share %"] = (100 * nf.visits / nf.visits.sum()).round(1)
                     d2.markdown("**Fields changed per edited visit**")
-                    d2.dataframe(nf.rename(columns={"fields_changed": "fields changed"}), hide_index=True, use_container_width=True)
+                    d2.dataframe(nf.rename(columns={"fields_changed": "fields changed"}), hide_index=True, width='stretch')
                     only_pay = int(edited.loc[edited.fields_changed == "1", "f_payment_code"].sum())
                     icn_llm = 100 * ef["i_icn"].sum() / nv(ef)
                     st.caption(f"Payment code only (nothing else changed): {only_pay:,} visits ({bo_pct(only_pay, n_ed)} of edited). The manual save fills "
@@ -935,8 +935,8 @@ if page == "Auto batch outcomes":
                                  title="Edited visits: reason code change × remark code added", labels={"reason": ""})
                     fig.update_traces(texttemplate="%{text:,}")
                     fig.update_layout(height=240, margin=dict(l=0, r=0, t=34, b=0))
-                    h1.plotly_chart(fig, use_container_width=True)
-                    h2.dataframe(xt, hide_index=True, use_container_width=True)
+                    h1.plotly_chart(fig, width='stretch')
+                    h2.dataframe(xt, hide_index=True, width='stretch')
                     st.caption("Edits are counted from the visit audit log (starts 2026-09-04). Only field names are read, never old or new values. "
                                "Method and numbers: docs/ANALYSIS.md sections 5.7, 5.9 and 5.10.")
 
