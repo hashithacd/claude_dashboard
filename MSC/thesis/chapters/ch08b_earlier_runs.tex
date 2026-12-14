@@ -9,7 +9,7 @@ This chapter keeps the runs I made before the scope of the study changed to deni
 \subsection{The real extract}
 \label{sec:res-default}
 
-The \texttt{default} client holds 619,560 claims from 2,898 carriers, with service dates from 4 June 2019 to 16 March 2022. Of these, 593,832 (95.85\%) are recorded as denied and 25,728 as paid. The most frequent denial categories are \texttt{REBILLED\_E} (241,965 claims), \texttt{APPEALED} (98,956), \texttt{PENDING\_RESOLUTION} (75,999), \texttt{CIP} (63,375) and \texttt{WRITE\_OFF} (58,794). Section~\ref{sec:data-sources} describes its provenance, which still needs the details marked there. The neural pipeline gave no usable result for this client: the first attempt stopped with an error from the stratified split, because some classes had a single member, and the later attempt with contrastive pretraining stopped after two epochs. Section~\ref{sec:res-seeds} covers it with the gradient-boosted classifier of the repeated runs, on a random sample of 150{,}000 claims split by service date, which avoids the stratified split.
+The \texttt{default} client holds 619,560 claims from 2,898 carriers, with service dates from 4 June 2019 to 16 March 2022. Of these, 593,832 (95.85\%) are recorded as denied and 25,728 as paid. The most frequent denial categories are \texttt{REBILLED\_E} (241,965 claims), \texttt{APPEALED} (98,956), \texttt{PENDING\_RESOLUTION} (75,999), \texttt{CIP} (63,375) and \texttt{WRITE\_OFF} (58,794). Section~\ref{sec:data-sources} describes its provenance. The neural pipeline gave no usable result for this client: the first attempt stopped with an error from the stratified split, because some classes had a single member, and the later attempt with contrastive pretraining stopped after two epochs. Section~\ref{sec:res-seeds} covers it with the gradient-boosted classifier of the repeated runs, on a random sample of 150{,}000 claims split by service date, which avoids the stratified split.
 
 \subsection{The synthetic clients}
 \label{sec:res-synth}
@@ -56,9 +56,9 @@ Several of these are known only after adjudication: the allowed amount, the allo
 Each client is split on its own into 70\% training, 10\% validation and 20\% test, by stratified random sampling on the label with a fixed seed of 42. This gives 84,000, 12,000 and 24,000 claims for \texttt{hospital\_a}, 56,000, 8,000 and 16,000 for \texttt{hospital\_b}, and 35,000, 5,000 and 10,000 for \texttt{hospital\_c}. The split is not time-aware, and it is not grouped by subscriber or provider, so a subscriber can appear in training and test, and the subscriber identifier is itself an embedding input. These choices do not follow the leakage rules in Section~\ref{sec:method-leakage}. What the code does for each fitted component is the following.
 
 \begin{itemize}[nosep]
-\item The numerical scaler and the categorical encoders are fitted on all claims of the client before the split. \redtext{Not fitted inside the training partition.}
+\item The numerical scaler and the categorical encoders are fitted on all claims of the client before the split. They are therefore not fitted inside the training partition.
 \item The embedding network and its vocabularies are fitted on the training split only.
-\item The carrier clustering (k-means, five clusters, on per-carrier totals, average claim amount and denial rate) is computed on all claims of the client, so test claims contribute to the carrier features. A carrier that is not found in the cluster map is assigned to cluster 0. \redtext{Not fitted inside the training partition.}
+\item The carrier clustering (k-means, five clusters, on per-carrier totals, average claim amount and denial rate) is computed on all claims of the client, so test claims contribute to the carrier features. A carrier that is not found in the cluster map is assigned to cluster 0. They are therefore not fitted inside the training partition.
 \item The stacking combiner of each cluster is fitted on the validation split, and the conformal calibration set is a random 15\% of the same validation split (Section~\ref{sec:ext-conformal}).
 \end{itemize}
 

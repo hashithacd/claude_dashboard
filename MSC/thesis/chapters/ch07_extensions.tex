@@ -20,7 +20,7 @@ I started this option on the \texttt{default} client. The log contains two epoch
 \section{Text features from the denial reason}
 \label{sec:ext-text}
 
-The \texttt{denial\_reason} field holds the adjustment reason code and text. A module of the implementation turns this field into a 64-dimensional vector and appends it to the feature matrix (an option that is off in the configuration). It can use a pretrained biomedical text model named in the configuration, and it falls back to TF-IDF followed by a truncated singular value decomposition, with 1{,}000 TF-IDF features, when the transformer library is not installed. \redtext{No citation for the pretrained text model is available in the reference pack, so I do not cite one.}
+The \texttt{denial\_reason} field holds the adjustment reason code and text. A module of the implementation turns this field into a 64-dimensional vector and appends it to the feature matrix (an option that is off in the configuration). It can use a pretrained biomedical text model named in the configuration, and it falls back to TF-IDF followed by a truncated singular value decomposition, with 1{,}000 TF-IDF features, when the transformer library is not installed.
 
 This feature is not a prospective predictor. The reason is written by the payer when the claim is adjudicated, and so it is known only after the outcome that the model is asked to predict. Adding it would turn the task into one of reading the reason, and it would inflate any score. I include the component because the reason is a legitimate input for the action ranking in the upper-bound variant of Section~\ref{sec:method-leakage}, where it is labelled as such. It was not run in this study.
 

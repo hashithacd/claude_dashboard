@@ -29,36 +29,27 @@
 % 1. Cover Page
 % 2. Title Page
 % 3. Declaration Page
-% TODO: the title below is the proposal title plus a federated-learning extension; confirm the final title.
 \title{Leveraging Machine Learning and Data Mining Approach for Enhanced Denial Category Prediction in US Healthcare Claims Processing with a Federated Learning Approach}
-% TODO: registration name must be confirmed against the university registration documents.
-\student{239151N}{\redtext{D. G. B. M. H. Dasanayaka}}
-% TODO: confirm the official degree name.
-\degree{\redtext{Master's in Data Science and AI}}
+\student{239151N}{D. G. B. M. H. C. Dasanayaka}
+\degree{MSc in Data Science and AI}
 \department{Department of Computer Science \& Engineering}
 \type{Dissertation}
-% TODO: Senate submission month and year.
-\degreemonth{\redtext{Month}}
-\degreeyear{\redtext{Year}}
+\degreemonth{December}
+\degreeyear{2026}
 \faculty{Faculty of Engineering}
 \keywords{Healthcare claims, Denial prediction, Federated learning, Representation learning, Cluster analysis}
 \supervisorName{Dr Buddhika Karunarathne}
 
 
 \maketitle
-% Red notes for the author (remove when resolved).
-\noindent\redtext{[Author checks: (1) title wording, (2) registered name, (3) official degree name, (4) submission month and year on the cover pages.]}
 
-
-\unNumChapter{Dedication}
-\todo{write the dedication (optional)}
 
 \unNumChapter{Acknowledgement}
-\todo{write the acknowledgement: thanks to Dr Buddhika Karunarathne and others, help received on data access and any funding; none has been confirmed}
+I would like to thank my supervisor, Dr Buddhika Karunarathne, for guidance throughout and for patience as the scope of this study changed. I also thank the academic staff of the Department of Computer Science \& Engineering of the University of Moratuwa for the course that led to this work, and my colleagues, who helped me understand how denied claims are worked in practice. Finally, I thank my family for their support throughout the programme. \redtext{[Check and adjust: names and any help with data access or funding.]}
 
 
 \begin{abstractpage}
-Healthcare providers in the United States lose revenue when insurance claims are denied, and most of the effort to recover it is spent after the denial has happened. This dissertation studies how to suggest, for a claim already flagged as denied, which denial reason code the insurer most likely gave and which action the provider usually takes, together with the number of past claims behind each suggestion. Claims flagged as paid are labelled by a rule and are not scored. The proposal grouped carriers by cluster analysis and trained a classifier per group. I replace this with a carrier-first knowledge graph that keeps every reason and action as its own node and drills down from the carrier to the diagnosis and provider with a back-off estimator, because grouping a long-tailed label space discards information, carriers are very unequal in size, a billing team needs the evidence behind a suggestion, and counts can be updated and shared without sharing claims. The data are the 593,832 denied claims of one de-identified extract, treated as five hospitals by subscriber state, with chronological splits. The true reason is among the top three suggestions for 44.2\% of claims, against 18.0\% for a majority ranking and 38.6\% for the carrier alone, and the action for 83.5\%. On a grouped label set the graph matches carrier-clustered classifiers on accuracy and top-3 accuracy and is lower on macro-F1, so I do not claim it is more accurate. Carrier clustering gave no robust gain, and ranking the action through the reason did not help. A variant in which hospitals share only carrier-level counts raised the top-3 hit rate for claims of small carriers from 0.363 to 0.413, and the gain disappeared when small counts were suppressed. The hospitals are a construct, the runs are single and without confidence intervals, and the results say nothing about real hospitals or revenue. \redtext{Confirm the change of scope and method with the supervisor, and complete the abstract after the open comparisons listed in Chapter~\ref{ch:conclusion}.}
+Healthcare providers in the United States lose revenue when insurance claims are denied, and most of the effort to recover it is spent after the denial has happened. This dissertation studies how to suggest, for a claim already flagged as denied, which denial reason code the insurer most likely gave and which action the provider usually takes, together with the number of past claims behind each suggestion. Claims flagged as paid are labelled by a rule and are not scored. The proposal grouped carriers by cluster analysis and trained a classifier per group. I replace this with a carrier-first knowledge graph that keeps every reason and action as its own node and drills down from the carrier to the diagnosis and provider with a back-off estimator, because grouping a long-tailed label space discards information, carriers are very unequal in size, a billing team needs the evidence behind a suggestion, and counts can be updated and shared without sharing claims. The data are the 593,832 denied claims of one de-identified extract, treated as five hospitals by subscriber state, with chronological splits. The true reason is among the top three suggestions for 44.2\% of claims, against 18.0\% for a majority ranking and 38.6\% for the carrier alone, and the action for 83.5\%. On a grouped label set the graph matches carrier-clustered classifiers on accuracy and top-3 accuracy and is lower on macro-F1, so I do not claim it is more accurate. Carrier clustering gave no robust gain, and ranking the action through the reason did not help. A variant in which hospitals share only carrier-level counts raised the top-3 hit rate for claims of small carriers from 0.363 to 0.413, and the gain disappeared when small counts were suppressed. The hospitals are a construct, the runs are single and without confidence intervals, and the results say nothing about real hospitals or revenue.
 \end{abstractpage}
 
 
