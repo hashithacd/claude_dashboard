@@ -16,6 +16,7 @@ search. Use --client-id to keep several data sets apart.
 """
 import argparse
 import importlib
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -30,6 +31,7 @@ RAW_TO_DB = {'case_id': 'claim_id', 'client_key': 'subscriber_id', 'insurance_na
              'patientState': 'subscriber_state', 'doctor_profile': 'provider_id', 'denial': 'denial_reason'}
 NEEDED = ['claim_id', 'carrier_name', 'provider_id', 'diagnosis_code', 'service_date']
 NEEDED_KG = ['denial_reason', 'denial_category', 'subscriber_state']
+ENV = dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONUTF8='1')  # Windows consoles default to cp1252
 PACKAGES = ['numpy', 'pandas', 'sklearn', 'xgboost', 'lightgbm', 'tensorflow', 'sqlalchemy', 'streamlit',
             'plotly', 'networkx', 'scipy', 'pyarrow', 'openpyxl']
 
@@ -89,7 +91,7 @@ def check(data_file=None, strict=True):
 
 def app_cmd(*args):
     print('>', 'python app.py', ' '.join(args), flush=True)
-    return subprocess.call([sys.executable, str(HERE / 'app.py'), *args], cwd=HERE)
+    return subprocess.call([sys.executable, str(HERE / 'app.py'), *args], cwd=HERE, env=ENV)
 
 
 def has_kg_columns(path):
@@ -117,9 +119,9 @@ def main():
     a = ap.parse_args()
     prepare_dirs()
     if a.command == 'app':
-        return subprocess.call([sys.executable, '-m', 'streamlit', 'run', 'streamlit_app.py'], cwd=HERE)
+        return subprocess.call([sys.executable, '-m', 'streamlit', 'run', 'streamlit_app.py'], cwd=HERE, env=ENV)
     if a.command == 'test':
-        return subprocess.call([sys.executable, '-m', 'pytest', '-q', 'knowledge_graph/tests'], cwd=HERE)
+        return subprocess.call([sys.executable, '-m', 'pytest', '-q', 'knowledge_graph/tests'], cwd=HERE, env=ENV)
     if a.command == 'kg':
         return kg(a.client_id, a.top_states)
     if a.command == 'train':
