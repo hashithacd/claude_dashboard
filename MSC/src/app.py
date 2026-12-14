@@ -488,6 +488,16 @@ Examples:
                              help='Client identifier to filter statistics')
 
     # List-clients command
+    # Knowledge-graph evaluations (the final method of the dissertation)
+    for _name, _help in (('kg-evaluate', 'Knowledge graph: chronological evaluation of the drill-down paths per hospital'),
+                         ('kg-federated', 'Knowledge graph: local, federated (carrier-level counts) and centralised comparison'),
+                         ('kg-conformal', 'Knowledge graph: conformal sets with coverage by carrier size')):
+        _p = subparsers.add_parser(_name, help=_help)
+        _p.add_argument('--client-id', type=str, default='default', help='Client whose denied claims are used')
+        _p.add_argument('--top-states', type=int, default=5, help='Number of subscriber states used as hospitals')
+        if _name != 'kg-conformal':
+            _p.add_argument('--out', type=str, default=None, help='Write the results to this JSON file')
+
     subparsers.add_parser('list-clients', help='List all clients with trained models')
 
     # Init DB command
@@ -639,6 +649,20 @@ Examples:
                 dp_max_norm=args.dp_max_norm or FEDERATION_CONFIG['dp_max_grad_norm'],
                 retrain_classifiers=args.retrain_classifiers,
             )
+
+        elif args.command in ('kg-evaluate', 'kg-federated', 'kg-conformal'):
+            import runpy
+            forwarded = ['--client', args.client_id, '--top-states', str(args.top_states)]
+            if getattr(args, 'out', None):
+                forwarded += ['--out', args.out]
+            if args.command == 'kg-conformal':
+                forwarded = ['--client', args.client_id, '--top-states', str(args.top_states)]
+                sys.argv = ['kg_conformal.py'] + forwarded
+                runpy.run_path(str(Path(__file__).resolve().parent.parent / 'experiments' / 'kg_conformal.py'), run_name='__main__')
+            else:
+                from knowledge_graph import evaluate as kg_evaluate, federated as kg_federated
+                sys.argv = [args.command] + forwarded
+                (kg_evaluate if args.command == 'kg-evaluate' else kg_federated).main()
 
         else:
             parser.print_help()

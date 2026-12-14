@@ -81,6 +81,7 @@ page = st.sidebar.radio(
         "🎯 Model Training",
         "🔮 Make Predictions",
         "🕸️ Knowledge Graph",
+        "🤝 Federated Learning",
         "📈 Analytics & Reports",
         "📑 Results & Reporting",
         "💾 Database Statistics",
@@ -133,6 +134,10 @@ try:
     elif page == "🕸️ Knowledge Graph":
         from pages import knowledge_graph
         knowledge_graph.render()
+
+    elif page == "🤝 Federated Learning":
+        from pages import federated_learning
+        federated_learning.render()
 
     elif page == "📈 Analytics & Reports":
         from pages import analytics

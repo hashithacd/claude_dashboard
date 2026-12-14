@@ -1,7 +1,7 @@
 \chapter{Earlier exploratory runs on synthetic clients}
 \label{ch:earlier}
 
-This chapter keeps the runs I made before the scope of the study changed to denied claims, and before a knowledge graph replaced carrier clustering as the main method (Chapters~\ref{ch:method} and~\ref{ch:results}). They are not runs of the final method. They are runs of an earlier implementation with one prediction task: given a claim, predict its recorded \texttt{denial\_category}, a label with 16 values in the synthetic clients, one of which (\texttt{DEFAULT}) marks a paid claim. I keep them for three reasons. They are the only results I have for the federated trunk of Chapter~\ref{ch:fl}. They document weaknesses of the earlier set-up, which are part of the reason I changed it. And they show what a carrier-clustered classifier stack does when paid claims dominate the data. Every number below is taken from the training logs of those runs or counted in the database, and each table says which runs it summarises. The data are synthetic, so the results show how the earlier system behaved under controlled conditions and say nothing about payers, recovered revenue or real denial reduction.
+This chapter keeps the runs I made before the scope of the study changed to denied claims, and before a knowledge graph replaced carrier clustering as the main method (Chapters~\ref{ch:method} and~\ref{ch:results}). They are not runs of the final method. They are runs of an earlier implementation with one prediction task: given a claim, predict its recorded \texttt{denial\_category}, a label with 16 values in the synthetic clients, one of which (\texttt{DEFAULT}) marks a paid claim. I keep them for three reasons. They are the only results I have for the federated trunk of Chapter~\ref{ch:fl}. They document weaknesses of the earlier set-up, which are part of the reason I changed it. And they show what a carrier-clustered classifier stack does when paid claims dominate the data. Every number below is taken from the training logs of those runs or counted in the database, and each table says which runs it summarises, except for Section~\ref{sec:res-seeds}, which reports a separate set of repeated runs made later with their own scripts. The data are synthetic, so the results show how the earlier system behaved under controlled conditions and say nothing about payers, recovered revenue or real denial reduction.
 
 \section{Data}
 \label{sec:res-data}
@@ -9,7 +9,7 @@ This chapter keeps the runs I made before the scope of the study changed to deni
 \subsection{The real extract}
 \label{sec:res-default}
 
-The \texttt{default} client holds 619,560 claims from 2,898 carriers, with service dates from 4 June 2019 to 16 March 2022. Of these, 593,832 (95.85\%) are recorded as denied and 25,728 as paid. The most frequent denial categories are \texttt{REBILLED\_E} (241,965 claims), \texttt{APPEALED} (98,956), \texttt{PENDING\_RESOLUTION} (75,999), \texttt{CIP} (63,375) and \texttt{WRITE\_OFF} (58,794). Section~\ref{sec:data-sources} describes its provenance, which still needs the details marked there. I have no usable model result for this client. The first attempt stopped with an error from the stratified split, because some classes had a single member. The later attempt with contrastive pretraining stopped after two epochs. \todo{run needed: train and evaluate on the \texttt{default} client with a split that handles single-member classes}
+The \texttt{default} client holds 619,560 claims from 2,898 carriers, with service dates from 4 June 2019 to 16 March 2022. Of these, 593,832 (95.85\%) are recorded as denied and 25,728 as paid. The most frequent denial categories are \texttt{REBILLED\_E} (241,965 claims), \texttt{APPEALED} (98,956), \texttt{PENDING\_RESOLUTION} (75,999), \texttt{CIP} (63,375) and \texttt{WRITE\_OFF} (58,794). Section~\ref{sec:data-sources} describes its provenance, which still needs the details marked there. The neural pipeline gave no usable result for this client: the first attempt stopped with an error from the stratified split, because some classes had a single member, and the later attempt with contrastive pretraining stopped after two epochs. Section~\ref{sec:res-seeds} covers it with the gradient-boosted classifier of the repeated runs, on a random sample of 150{,}000 claims split by service date, which avoids the stratified split.
 
 \subsection{The synthetic clients}
 \label{sec:res-synth}
@@ -50,9 +50,7 @@ The unit is one claim. The target is \texttt{denial\_category}, which in the syn
 
 The model input is the 64-dimensional vector from the embedding network plus 13 numerical features. The embedding network takes nine categorical fields: subscriber identifier, payer identifier, carrier name, provider identifier, procedure code, diagnosis code, place of service, gender and state. The numerical features are claim amount, allowed amount, subscriber age, service duration, units, days to process, days from service to submission, service month, day of the week, and four derived quantities: allowed ratio, paid ratio, denied amount (claim amount less paid amount) and a claim complexity score. The reason text is not a feature, since the text option was off.
 
-Several of these are known only after adjudication: the allowed amount, the allowed ratio, the paid ratio, the denied amount and the days to process. The paid ratio and the denied amount reveal whether the claim was paid, and a paid claim is exactly the class \texttt{DEFAULT}. The results are therefore diagnostic results on adjudicated claims. They are not a submission-time screening of claims, and the 1.00 precision and recall of the \texttt{DEFAULT} class below are a consequence of this leakage and say nothing about how well denials can be foreseen. \redtext{Leakage: remove post-adjudication inputs (allowed amount, allowed and paid ratios, denied amount, days to process) and re-run, or re-define the task as post-denial. Not done.}
-
-\subsection{Splits and fitting}
+Several of these are known only after adjudication: the allowed amount, the allowed ratio, the paid ratio, the denied amount and the days to process. The paid ratio and the denied amount reveal whether the claim was paid, and a paid claim is exactly the class \texttt{DEFAULT}. The results are therefore diagnostic results on adjudicated claims. They are not a submission-time screening of claims, and the 1.00 precision and recall of the \texttt{DEFAULT} class below are a consequence of this leakage and say nothing about how well denials can be foreseen. Section~\ref{sec:res-seeds} repeats the comparison without these inputs.
 \label{sec:res-split}
 
 Each client is split on its own into 70\% training, 10\% validation and 20\% test, by stratified random sampling on the label with a fixed seed of 42. This gives 84,000, 12,000 and 24,000 claims for \texttt{hospital\_a}, 56,000, 8,000 and 16,000 for \texttt{hospital\_b}, and 35,000, 5,000 and 10,000 for \texttt{hospital\_c}. The split is not time-aware, and it is not grouped by subscriber or provider, so a subscriber can appear in training and test, and the subscriber identifier is itself an embedding input. These choices do not follow the leakage rules in Section~\ref{sec:method-leakage}. What the code does for each fitted component is the following.
@@ -154,7 +152,7 @@ WRITE\_OFF & 0.20 & 0.35 & 0.20 & 0.26 & 0.25 & 0.68 \\
 \subsection{Per-cluster results}
 \label{sec:res-cluster}
 
-Table~\ref{tab:res-cluster} gives the test accuracy of the three base classifiers in each carrier cluster, as logged by the training script. These are the base models, not the stacked ensemble. Clusters 2 and 4 of some clients hold only 8 to 20 training claims, and their accuracies rest on a handful of test claims (the report of cluster 2 in \texttt{hospital\_a} covers three test claims). In \texttt{hospital\_c} cluster 2 does not appear in the results. The large clusters score between 0.78 and 0.96 and the random forest is the best of the three in most of them. The accuracy in a cluster mostly follows the share of paid claims in it, so I cannot say from this table that clustering helps. I did not train a single global classifier on all carriers for comparison. \todo{run needed: one global classifier with the same capacity versus the cluster models, same split}
+Table~\ref{tab:res-cluster} gives the test accuracy of the three base classifiers in each carrier cluster, as logged by the training script. These are the base models, not the stacked ensemble. Clusters 2 and 4 of some clients hold only 8 to 20 training claims, and their accuracies rest on a handful of test claims (the report of cluster 2 in \texttt{hospital\_a} covers three test claims). In \texttt{hospital\_c} cluster 2 does not appear in the results. The large clusters score between 0.78 and 0.96 and the random forest is the best of the three in most of them. The accuracy in a cluster mostly follows the share of paid claims in it, so I cannot say from this table that clustering helps. These logs hold no global classifier for comparison; Section~\ref{sec:res-globalcluster} makes that comparison in the later runs.
 
 \begin{table}[!htb]
 \caption[Base classifier accuracy per cluster]{Test accuracy of the base classifiers per carrier cluster, with the number of training claims of the cluster. RF: random forest; GB: gradient boosting; NN: neural network.}
@@ -188,7 +186,7 @@ Client & Cluster & Training claims & RF & GB & NN \\
 \subsection{Conformal prediction sets}
 \label{sec:res-conformal}
 
-The conformal sets were calibrated at $\alpha = 0.1$, for a target coverage of 0.90. On the test claims the empirical coverage was 0.8792 for \texttt{hospital\_a}, 0.8844 for \texttt{hospital\_b} and 0.8993 for \texttt{hospital\_c}, with average set sizes of 0.88, 0.93 and 0.90. Coverage is therefore below the target in two of the three clients and at it in the third. An average set size below one means that a share of the sets are empty, which makes them useless as decisions for those claims. The reason is probably in the set-up (the calibration claims also trained the stacking combiner, so they are not exchangeable with the test claims, and the score uses the probability of a single class), but I did not isolate it. I have no coverage by client, payer or class beyond the three client-level figures, and the guarantee, even when valid, would not extend to them. \todo{coverage and set size per class and per payer group; calibration on claims that were not used to fit the combiner}
+The conformal sets were calibrated at $\alpha = 0.1$, for a target coverage of 0.90. On the test claims the empirical coverage was 0.8792 for \texttt{hospital\_a}, 0.8844 for \texttt{hospital\_b} and 0.8993 for \texttt{hospital\_c}, with average set sizes of 0.88, 0.93 and 0.90. Coverage is therefore below the target in two of the three clients and at it in the third. An average set size below one means that a share of the sets are empty, which makes them useless as decisions for those claims. The reason is probably in the set-up (the calibration claims also trained the stacking combiner, so they are not exchangeable with the test claims, and the score uses the probability of a single class), but I did not isolate it. These logs have no coverage by payer or class beyond the three client-level figures, and the guarantee, even when valid, would not extend to those groups. Section~\ref{sec:res-conf-groups} measures coverage by payer and class with calibration claims that were not used to fit or stop the classifier.
 
 \section{Local training against the federated trunk}
 \label{sec:res-fl}
@@ -215,7 +213,157 @@ Client & Embedding & Accuracy & Macro-F1 & Coverage & Set size \\
 \uomnote{Source: logs of the local-only training runs and of the post-federation retraining runs (federated trunk). One run each.}
 \end{table}
 
-The differences are very small. Accuracy changes by about 0.001 or less, and macro-F1 by 0.0010 and 0.0000 for \texttt{hospital\_a} and \texttt{hospital\_b}. The one visible difference is the macro-F1 of \texttt{hospital\_c}, 0.1052 against 0.1169, and this is the smallest client, where a change of one or two classes moves the macro average. With one run per configuration, an unseeded conformal split, and classes with 5 to 18 test claims, I cannot separate that difference from noise. I therefore do not conclude that the federated trunk helps, and I do not conclude that it harms. What I can say is that the federated variant was not worse than the local one on these synthetic data. The comparison is also weakened by the incomplete fifth round described in Section~\ref{sec:fl-run}, by the fact that the embeddings saved after federation include local training that follows the last global update, and by the leaked inputs of Section~\ref{sec:res-leak}, which let any model separate paid claims and so compress the room for a visible gain. \todo{run needed: repeated seeds with confidence intervals, a completed federated run, and a no-leakage feature set; also a third arm in which the clients are trained on pooled data, as an upper reference}
+The differences are very small. Accuracy changes by about 0.001 or less, and macro-F1 by 0.0010 and 0.0000 for \texttt{hospital\_a} and \texttt{hospital\_b}. The one visible difference is the macro-F1 of \texttt{hospital\_c}, 0.1052 against 0.1169, and this is the smallest client, where a change of one or two classes moves the macro average. With one run per configuration, an unseeded conformal split, and classes with 5 to 18 test claims, I cannot separate that difference from noise. I therefore do not conclude that the federated trunk helps, and I do not conclude that it harms. What I can say is that the federated variant was not worse than the local one on these synthetic data. The comparison is also weakened by the incomplete fifth round described in Section~\ref{sec:fl-run}, by the fact that the embeddings saved after federation include local training that follows the last global update, and by the leaked inputs of Section~\ref{sec:res-leak}, which let any model separate paid claims and so compress the room for a visible gain. Section~\ref{sec:res-seeds} gives the repeated runs, with confidence intervals, a feature set without these inputs and a pooled reference that this single comparison lacked, and Section~\ref{sec:fl-rerun} reports a federation that ran to completion.
+
+\section{Repeated runs on a time split without post-adjudication inputs}
+\label{sec:res-seeds}
+
+The runs above have three weaknesses that I could remove: they are single runs, their inputs include the post-adjudication quantities of Section~\ref{sec:res-leak}, and they have no pooled reference. I therefore made a second, smaller set of runs with a separate script that reads the same database. It is not the pipeline of the earlier sections, and its numbers are not comparable with theirs.
+
+\subsection{Set-up}
+\label{sec:res-seeds-setup}
+
+\paragraph{Inputs.} Only quantities known at submission are used: the claim amount, subscriber age, units, service duration, the days from service to submission, the service month, the day of the week and the time since the first service of the client, together with one-hot codes of eight fields (carrier, payer, procedure, diagnosis, place of service, gender, state and provider). For each field the 60 most frequent values in the pooled training windows of the three clients are kept and the rest share one code. The allowed amount, paid amount, days to process and the denial reason are left out. A second variant adds the allowed amount, the paid amount, the days to process and the paid ratio, and serves only to show the effect of leakage.
+
+\paragraph{Split and seeds.} Each client is split by service date into the first 70\%, the next 10\% and the last 20\%. The test windows start on 27, 29 and 30 December 2024 for \texttt{hospital\_a}, \texttt{hospital\_b} and \texttt{hospital\_c}, with 120{,}000, 80{,}000 and 50{,}000 claims in total. Every configuration was run with five seeds. A figure in the tables is the mean over the three hospitals within a seed, averaged over seeds, and the interval is a 95\% $t$-interval over the five seeds. It describes the variation from the seed, and not the variation from the data, so it understates the uncertainty of a comparison between hospitals.
+
+\paragraph{Models.} The gradient-boosted classifier (LightGBM) is trained per client with weights proportional to the inverse square root of the class frequency, at most 250 trees and early stopping on the validation window. The linear models are multinomial logistic regressions trained by mini-batch gradient descent with the same class weights, standardised inputs and an L2 penalty of $10^{-4}$. The linear models are trained in four ways: separately on each client, on the pooled training windows of the three clients (the upper reference that the federated comparison of Section~\ref{sec:res-fl} lacked), and federated by FedAvg and by FedProx with $\mu = 0.01$, with 20 rounds, two local epochs per round, all three clients in every round and no change to the data. These federated models are linear, so they are not the federated trunk of Chapter~\ref{ch:fl}, and they test the federated principle and not that network.
+
+\paragraph{Measures.} Accuracy, macro-F1 over the 16 categories, the macro-F1 over the 15 denial categories alone, and the area under the ROC curve (AUC) of a claim being denied, taken as one minus the predicted probability of \texttt{DEFAULT}. The accuracy of always predicting the most frequent category is 0.884, 0.873 and 0.910, which is 0.889 on average.
+
+\subsection{Results}
+\label{sec:res-seeds-results}
+
+Table~\ref{tab:res-seeds} gives the results. Three observations follow from it.
+
+\begin{table}[!htb]
+\caption[Repeated runs without post-adjudication inputs]{Repeated runs on a time split. Mean over the three hospitals, then mean and 95\% interval over five seeds. The last three rows add noise to the federated updates, with the privacy budget of the accountant of the script (20 rounds, $\delta = 10^{-5}$) and the noise multiplier it implies.}
+\label{tab:res-seeds}
+\centering
+\small
+\begin{tabular}{l r r r r}
+\hline
+Model & Accuracy & Macro-F1 & Macro-F1, denial categories & AUC (denied) \\
+\hline
+Gradient boosting, local & 0.873 $\pm$ 0.002 & 0.072 $\pm$ 0.002 & 0.014 $\pm$ 0.002 & 0.640 $\pm$ 0.003 \\
+Gradient boosting, local, with post-adjudication inputs & 0.909 $\pm$ 0.000 & 0.134 $\pm$ 0.002 & 0.076 $\pm$ 0.002 & 1.000 $\pm$ 0.000 \\
+Linear, local & 0.839 $\pm$ 0.006 & 0.076 $\pm$ 0.002 & 0.020 $\pm$ 0.002 & 0.641 $\pm$ 0.002 \\
+Linear, pooled & 0.873 $\pm$ 0.002 & 0.075 $\pm$ 0.001 & 0.017 $\pm$ 0.001 & 0.650 $\pm$ 0.003 \\
+Linear, FedAvg & 0.873 $\pm$ 0.004 & 0.076 $\pm$ 0.002 & 0.019 $\pm$ 0.002 & 0.659 $\pm$ 0.002 \\
+Linear, FedProx, $\mu = 0.01$ & 0.873 $\pm$ 0.004 & 0.076 $\pm$ 0.002 & 0.019 $\pm$ 0.002 & 0.659 $\pm$ 0.002 \\
+FedProx with noise, $\varepsilon = 8$ ($z = 3.1$) & 0.063 $\pm$ 0.014 & 0.018 $\pm$ 0.002 & 0.012 $\pm$ 0.001 & 0.501 $\pm$ 0.009 \\
+FedProx with noise, $\varepsilon = 4$ ($z = 5.8$) & 0.061 $\pm$ 0.013 & 0.018 $\pm$ 0.002 & 0.012 $\pm$ 0.001 & 0.500 $\pm$ 0.007 \\
+FedProx with noise, $\varepsilon = 1$ ($z = 21.9$) & 0.059 $\pm$ 0.012 & 0.018 $\pm$ 0.002 & 0.012 $\pm$ 0.001 & 0.499 $\pm$ 0.007 \\
+\hline
+\end{tabular}
+\uomnote{Source: repeated runs of the leak-free script. The noise rows clip each client update to an L2 norm of 1 and add Gaussian noise to the sum of the three updates. The budget is for one client's update over 20 rounds with full participation and without subsampling, and is computed with a R\'enyi accountant. Majority-category accuracy: 0.889 on average.}
+\end{table}
+
+First, the post-adjudication inputs explain what the earlier runs seemed to show. With them the AUC of denial is 1.000 and the macro-F1 nearly doubles, from 0.072 to 0.134, which confirms that the earlier scores were separating paid from denied claims by their amounts. Without them the AUC is 0.64 and the macro-F1 over the denial categories is 0.014 to 0.020. The inputs known at submission carry a weak signal for this label, and I do not claim that the models foresee denials. The accuracy of 0.873 is also below the 0.889 of always predicting \texttt{DEFAULT}, because the class weights trade accuracy for the minority classes. Accuracy is therefore not the right measure here.
+
+Second, federation helps in a small but consistent way on the AUC. Averaged over hospitals, the federated linear model is 0.018 $\pm$ 0.003 above the local linear model, and it is above it in each of the three hospitals (0.654, 0.676 and 0.646 against 0.633, 0.665 and 0.624). The macro-F1 does not change (difference 0.000 $\pm$ 0.004). FedProx with $\mu = 0.01$ and FedAvg are indistinguishable (AUC difference 0.0001, macro-F1 difference $-0.0002$ $\pm$ 0.0004), so the proximal term does nothing in this set-up, which is consistent with data that differ little between clients. The pooled model is above the local one on the AUC by 0.009 $\pm$ 0.004, and the federated model is above the pooled one by 0.009 $\pm$ 0.001. This is not evidence that federation beats pooling. The two are optimised differently (20 epochs on pooled data and 20 rounds of two epochs each), and with a linear model and a fixed step size that is enough to move the result by this amount. The safe statement is that federating the linear model recovers what pooling gives and no more.
+
+Third, noise on the updates destroys the model at the three budgets of the first script. At $\varepsilon = 8$ the noise multiplier is already 3.1, the accuracy is 0.063 and the AUC is 0.50, no better than chance, and a smaller budget changes nothing. With three hospitals as the only units that can be protected and a clipping norm of 1, there is little signal to average over. I therefore extended the sweep to larger budgets (Table~\ref{tab:res-noise}).
+
+\begin{table}[!htb]
+\caption[Noise on federated updates at larger budgets]{Linear FedProx model with noise on the updates at larger privacy budgets. Mean over three hospitals, then mean and 95\% interval over three seeds.}
+\label{tab:res-noise}
+\centering
+\small
+\begin{tabular}{r r r r r}
+\hline
+$\varepsilon$ & Noise multiplier & Accuracy & Macro-F1 & AUC (denied) \\
+\hline
+32 & 0.99 & 0.063 $\pm$ 0.047 & 0.019 $\pm$ 0.006 & 0.508 $\pm$ 0.023 \\
+128 & 0.41 & 0.068 $\pm$ 0.054 & 0.020 $\pm$ 0.007 & 0.527 $\pm$ 0.028 \\
+512 & 0.20 & 0.136 $\pm$ 0.089 & 0.028 $\pm$ 0.010 & 0.548 $\pm$ 0.013 \\
+2048 & 0.10 & 0.519 $\pm$ 0.092 & 0.061 $\pm$ 0.004 & 0.593 $\pm$ 0.011 \\
+no noise & 0 & 0.872 $\pm$ 0.011 & 0.075 $\pm$ 0.004 & 0.658 $\pm$ 0.003 \\
+\hline
+\end{tabular}
+\uomnote{Source: noise sweep of the leak-free script. Same clipping, rounds and accountant as Table~\ref{tab:res-seeds}.}
+\end{table}
+
+Even at $\varepsilon = 2048$, a budget that gives no meaningful protection, the AUC is 0.593 against 0.658 without noise. Utility comes back only as the noise multiplier approaches zero. In this set-up I therefore found no budget at which the noisy federated update is both useful and protective. I regard this as a result about what update-level noise can do with three clients and a client-level unit, and not as proof that no better mechanism exists. It matches the observation of Chapter~\ref{ch:results} that suppressing small counts removes the benefit of sharing counts: protection and utility pull in opposite directions.
+
+\paragraph{The \texttt{default} client.} The gradient-boosted classifier on a sample of 150{,}000 claims of the real extract, split by service date, gives accuracy $0.429 \pm 0.014$, macro-F1 $0.183 \pm 0.009$ and AUC of denial $0.890 \pm 0.014$ over five seeds, against an accuracy of 0.342 for the most frequent category. This is the only result I have for that client. The AUC is much higher than for the synthetic clients, which fits the way Section~\ref{sec:res-synth} says the synthetic labels are drawn, with the follow-up category depending on the inputs only through client-level tendencies. The label here counts 95.8\% of the claims as denied, so the AUC separates the 4.2\% of paid claims, and I do not read it as a measure of how well the category after denial is foreseen.
+
+\subsection{A global classifier against cluster models}
+\label{sec:res-globalcluster}
+
+The comparison that Section~\ref{sec:res-cluster} lacked is made in a third set of runs, with three seeds on the same time split. The payers of each client are clustered by k-means on payer statistics computed from the training window only, a gradient-boosted classifier is trained per cluster, and the result is compared with one global classifier with the same settings, the global classifier with the cluster identifier as an input, and a blend of the cluster and global probabilities. The number of clusters is chosen by silhouette and is two in every client. The mean silhouette scores are 0.38, 0.25 and 0.48 for \texttt{hospital\_a}, \texttt{hospital\_b} and \texttt{hospital\_c}. In \texttt{hospital\_c} only one of the two clusters has enough training claims to get its own model, and the claims of the smaller cluster, and of payers with few claims, use the global model.
+
+\begin{table}[!htb]
+\caption[Global classifier against cluster models]{Global classifier against cluster models on the time split. Mean over the three hospitals, then mean and 95\% interval over three seeds. The differences from the global classifier are paired by seed.}
+\label{tab:res-gc}
+\centering
+\small
+\begin{tabular}{l r r r r}
+\hline
+Model & Accuracy & Macro-F1 & AUC (denied) & Macro-F1 minus global \\
+\hline
+Global & 0.872 $\pm$ 0.002 & 0.072 $\pm$ 0.003 & 0.640 $\pm$ 0.004 & \\
+Global with cluster identifier & 0.872 $\pm$ 0.002 & 0.071 $\pm$ 0.001 & 0.646 $\pm$ 0.009 & $-0.0011 \pm 0.0027$ \\
+Cluster models & 0.874 $\pm$ 0.002 & 0.071 $\pm$ 0.003 & 0.641 $\pm$ 0.007 & $-0.0008 \pm 0.0005$ \\
+Blend of cluster and global & 0.879 $\pm$ 0.001 & 0.071 $\pm$ 0.003 & 0.646 $\pm$ 0.002 & $-0.0013 \pm 0.0005$ \\
+\hline
+\end{tabular}
+\uomnote{Source: carrier-segmented runs on the time split, with the payer identifier as the clustering key. Three seeds.}
+\end{table}
+
+Table~\ref{tab:res-gc} shows no benefit from clustering on the macro-F1. The cluster models and the blend are 0.001 below the global classifier, with intervals that exclude zero for the two that do not add the cluster as an input, and the blend adds 0.007 to the accuracy only. Tuning the class-wise scaling on the validation window to maximise the macro-F1 lifts every variant to 0.075 to 0.077 at the cost of 0.03 to 0.05 of accuracy, and does not separate them either. The clustering is therefore not a source of accuracy on these data. This agrees with the weak silhouette scores of Chapter~\ref{ch:results} and with the conclusion there that grouping carriers did not help.
+
+\subsection{Conformal sets by payer and by class}
+\label{sec:res-conf-groups}
+
+The conformal sets of Section~\ref{sec:res-conformal} were calibrated on claims that also trained the combiner. Here the validation window is split in two chronological halves. The first half stops the training of the classifier early, and the second half, with 6{,}000, 4{,}000 and 2{,}500 claims, is used for calibration only. The target coverage is 0.90 ($\alpha = 0.1$), the score is one minus the probability of the true category, and I compare a single threshold with one threshold per category (class-conditional or Mondrian sets). Table~\ref{tab:res-conf} gives the means over three seeds.
+
+\begin{table}[!htb]
+\caption[Coverage and set size of conformal sets]{Coverage and average set size of conformal sets with a target coverage of 0.90, with a single threshold (marginal) and a threshold per category (class-conditional). Test claims are split into denied and paid. Mean over three seeds.}
+\label{tab:res-conf}
+\centering
+\small
+\begin{tabular}{l l r r r r}
+\hline
+Client & Sets & Coverage & Set size & Coverage, denied claims & Coverage, paid claims \\
+\hline
+\texttt{hospital\_a} & Marginal & 0.907 & 1.76 & 0.195 & 1.000 \\
+ & Class-conditional & 0.892 & 13.83 & 0.923 & 0.888 \\
+\texttt{hospital\_b} & Marginal & 0.895 & 1.59 & 0.169 & 1.000 \\
+ & Class-conditional & 0.904 & 12.96 & 0.911 & 0.902 \\
+\texttt{hospital\_c} & Marginal & 0.904 & 1.00 & 0.026 & 0.990 \\
+ & Class-conditional & 0.899 & 12.79 & 0.917 & 0.897 \\
+\hline
+\end{tabular}
+\uomnote{Source: conformal runs on the time split. The sets are over 16 categories.}
+\end{table}
+
+The overall coverage is at the target in all three clients (0.895 to 0.907, against 0.8792 to 0.8993 in Section~\ref{sec:res-conformal}), so calibrating on claims that were not used to fit the model removes the shortfall of the earlier runs. The marginal figure hides what the sets are. Because 88\% to 91\% of the claims are paid (the denial rate of the clients is 11.7\%, 12.7\% and 9.0\%), the single-threshold sets contain almost only \texttt{DEFAULT}, with an average size of 1.0 to 1.8. They cover 100\% of the paid claims and only 2.6\% to 19.5\% of the denied ones. A marginal guarantee is met and is of no use for the denied claims. The class-conditional sets fix the coverage of denied claims (0.91 to 0.92) but contain 13 to 14 of the 16 categories, which is not a decision either.
+
+Coverage by payer shows the same thing. For payers with at least 200 test claims (29, 23 and 15 payers), the marginal coverage ranges from 0.86 to 0.95 in \texttt{hospital\_a}, from 0.74 to 0.97 in \texttt{hospital\_b} and from 0.78 to 0.95 in \texttt{hospital\_c}, and 3\%, 26\% and 20\% of the payers are more than 0.05 away from the target. The coverage of a payer is almost perfectly negatively related to its share of denied claims (correlation $-0.94$, $-0.99$ and $-1.00$), so the payers whose claims are denied most often are the least covered. The class-conditional sets are worse by payer, with ranges from 0.45 to 0.98, 0.54 to 0.98 and 0.62 to 0.98, because the guarantee is per category and not per payer. I therefore treat the conformal sets as valid on average and as not valid by payer, and I do not use them for decisions about a payer. These results are on the synthetic clients, and the final method does not use conformal sets (Chapter~\ref{ch:method}).
+
+\section{A federation run to completion}
+\label{sec:fl-rerun-test}
+
+Section~\ref{sec:fl-rerun} reports the validation loss of this run. Here I give the effect on the held-out test claims. After the run, the classifiers of each client were retrained on the embeddings of the federated state and on the embeddings of the isolated state, and both were evaluated on the same test claims (24\,000, 16\,000 and 10\,000).
+
+\begin{table}[H]
+\centering
+\caption{Test results of the classifiers on isolated and federated embeddings (one seed).}
+\label{tab:fl-test}
+\begin{tabular}{lrrrr}
+\hline
+Client & Accuracy (isolated) & Accuracy (federated) & Macro-F1 (isolated) & Macro-F1 (federated) \\
+\hline
+\texttt{hospital\_a} & 0.9062 & 0.9053 & 0.1192 & 0.1169 \\
+\texttt{hospital\_b} & 0.8952 & 0.8959 & 0.1109 & 0.1217 \\
+\texttt{hospital\_c} & 0.9282 & 0.9259 & 0.1166 & 0.1094 \\
+\hline
+\end{tabular}
+\uomnote{Source: second federation run, test stage. One seed, no confidence intervals.}
+\end{table}
+
+The accuracy differs by 0.0009 or less in \texttt{hospital\_a} and \texttt{hospital\_b} and by 0.0023 in \texttt{hospital\_c}, and the macro-F1 moves in both directions (down in two clients, up in one). With one seed and no interval I read this as no measurable effect of the federated trunk on the test claims. The accuracy is close to the share of paid claims, so it says little, and the macro-F1 of about 0.11 to 0.12 shows that the rare categories are still mostly missed, as in the earlier runs.
 
 \section{Class weighting pilot on \texttt{hospital\_c}}
 \label{sec:res-pilot}
@@ -242,4 +390,5 @@ balanced & 0.9297 & 0.1106 & 0.9117 & 0.91 \\
 \section{What is not available}
 \label{sec:res-missing}
 
-For completeness, these are the results the study design calls for and that I do not have. There is no result on the \texttt{default} client, no comparison with a global or pooled model, no ablation of the carrier clustering, the contrastive pretraining, the text features or the mixture of experts, no privacy--utility result and total privacy budget, no per-site, per-payer or per-class conformal coverage, and no experiment on time-ordered splits in this earlier set-up (the final experiments of Chapter~\ref{ch:results} use them). The experiment routine of the implementation, which would produce the federated--local comparison and the sweeps in one run, has not been executed. Each is marked with a red note where it is needed.
+These are the results the study design calls for and that I still do not have. The pooled (centralised) neural arm was not run. The $\mu=0.1$ federation run stopped after round 4. The noise sweep on the federated updates and the control arm in which each client trains the same number of epochs without a global trunk were not completed, so the rise of the validation loss in Section~\ref{sec:fl-rerun} is not separated from over-training. Contrastive pretraining and the mixture of experts have no evaluation routine that reports test metrics, so they are untested (Chapter~\ref{ch:ext}). The ablation of the carrier clustering and of the text features was not run. All federation results come from one seed on three synthetic clients.
+

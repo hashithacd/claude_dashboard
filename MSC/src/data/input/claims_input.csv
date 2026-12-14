@@ -1,0 +1,1 @@
+claim_id,subscriber_id,payer_id,carrier_name,provider_id,procedure_code,diagnosis_code,place_of_service,claim_amount,allowed_amount,paid_amount,service_date,submission_date,processed_date,subscriber_gender,subscriber_age,subscriber_state,service_duration,units,days_to_process,denial_status,denial_category,denial_reason

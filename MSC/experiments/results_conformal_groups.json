@@ -1,0 +1,1889 @@
+{
+ "alpha": 0.1,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "min_payer_test": 200,
+ "runs": [
+  {
+   "client": "hospital_a",
+   "seed": 1,
+   "n_cal": 6000,
+   "n_test": 24000,
+   "marginal": {
+    "coverage": 0.9054583333333334,
+    "set_size": 1.714125,
+    "empty_sets": 0.0,
+    "coverage_denied": 0.18542568542568544,
+    "coverage_default": 0.9994818164688147
+   },
+   "mondrian": {
+    "coverage": 0.8932916666666667,
+    "set_size": 13.441333333333333,
+    "empty_sets": 0.0,
+    "coverage_denied": 0.9148629148629148,
+    "coverage_default": 0.8904748445449406
+   },
+   "payers": {
+    "00601": {
+     "n": 241,
+     "denied_rate": 0.0954356846473029,
+     "marginal_cov": 0.921161825726141,
+     "marginal_size": 1.5352697095435686,
+     "mondrian_cov": 0.941908713692946,
+     "mondrian_size": 13.190871369294605
+    },
+    "03027": {
+     "n": 217,
+     "denied_rate": 0.09216589861751152,
+     "marginal_cov": 0.9170506912442397,
+     "marginal_size": 1.400921658986175,
+     "mondrian_cov": 0.9631336405529954,
+     "mondrian_size": 13.08294930875576
+    },
+    "07420": {
+     "n": 366,
+     "denied_rate": 0.16120218579234974,
+     "marginal_cov": 0.8579234972677595,
+     "marginal_size": 1.7759562841530054,
+     "mondrian_cov": 0.8907103825136612,
+     "mondrian_size": 13.581967213114755
+    },
+    "17830": {
+     "n": 378,
+     "denied_rate": 0.11375661375661375,
+     "marginal_cov": 0.91005291005291,
+     "marginal_size": 1.806878306878307,
+     "mondrian_cov": 0.8994708994708994,
+     "mondrian_size": 14.314814814814815
+    },
+    "18492": {
+     "n": 360,
+     "denied_rate": 0.15833333333333333,
+     "marginal_cov": 0.8944444444444445,
+     "marginal_size": 2.702777777777778,
+     "mondrian_cov": 0.4388888888888889,
+     "mondrian_size": 13.894444444444444
+    },
+    "18858": {
+     "n": 463,
+     "denied_rate": 0.1900647948164147,
+     "marginal_cov": 0.8704103671706264,
+     "marginal_size": 2.265658747300216,
+     "mondrian_cov": 0.7321814254859611,
+     "mondrian_size": 14.436285097192224
+    },
+    "25448": {
+     "n": 293,
+     "denied_rate": 0.13310580204778158,
+     "marginal_cov": 0.8976109215017065,
+     "marginal_size": 1.9283276450511946,
+     "mondrian_cov": 0.8498293515358362,
+     "mondrian_size": 14.061433447098976
+    },
+    "25814": {
+     "n": 325,
+     "denied_rate": 0.11076923076923077,
+     "marginal_cov": 0.9138461538461539,
+     "marginal_size": 1.5569230769230769,
+     "mondrian_cov": 0.9353846153846154,
+     "mondrian_size": 13.396923076923077
+    },
+    "26197": {
+     "n": 223,
+     "denied_rate": 0.16143497757847533,
+     "marginal_cov": 0.9013452914798207,
+     "marginal_size": 2.085201793721973,
+     "mondrian_cov": 0.8385650224215246,
+     "mondrian_size": 13.542600896860986
+    },
+    "32345": {
+     "n": 240,
+     "denied_rate": 0.125,
+     "marginal_cov": 0.8875,
+     "marginal_size": 1.6708333333333334,
+     "mondrian_cov": 0.9166666666666666,
+     "mondrian_size": 14.045833333333333
+    },
+    "39058": {
+     "n": 372,
+     "denied_rate": 0.12903225806451613,
+     "marginal_cov": 0.8870967741935484,
+     "marginal_size": 1.7338709677419355,
+     "mondrian_cov": 0.9032258064516129,
+     "mondrian_size": 13.153225806451612
+    },
+    "41469": {
+     "n": 637,
+     "denied_rate": 0.09576138147566719,
+     "marginal_cov": 0.9230769230769231,
+     "marginal_size": 1.489795918367347,
+     "mondrian_cov": 0.9340659340659341,
+     "mondrian_size": 13.27629513343799
+    },
+    "44623": {
+     "n": 521,
+     "denied_rate": 0.1381957773512476,
+     "marginal_cov": 0.8809980806142035,
+     "marginal_size": 1.8464491362763915,
+     "mondrian_cov": 0.8675623800383877,
+     "mondrian_size": 14.136276391554702
+    },
+    "47676": {
+     "n": 2050,
+     "denied_rate": 0.04926829268292683,
+     "marginal_cov": 0.9551219512195122,
+     "marginal_size": 1.4853658536585366,
+     "mondrian_cov": 0.9829268292682927,
+     "mondrian_size": 12.268292682926829
+    },
+    "53060": {
+     "n": 809,
+     "denied_rate": 0.1161928306551298,
+     "marginal_cov": 0.9085290482076638,
+     "marginal_size": 1.8899876390605685,
+     "mondrian_cov": 0.8788627935723115,
+     "mondrian_size": 14.048207663782447
+    },
+    "54952": {
+     "n": 313,
+     "denied_rate": 0.15335463258785942,
+     "marginal_cov": 0.8817891373801917,
+     "marginal_size": 2.351437699680511,
+     "mondrian_cov": 0.6805111821086262,
+     "mondrian_size": 12.996805111821086
+    },
+    "56790": {
+     "n": 665,
+     "denied_rate": 0.11428571428571428,
+     "marginal_cov": 0.9112781954887218,
+     "marginal_size": 1.655639097744361,
+     "mondrian_cov": 0.9218045112781955,
+     "mondrian_size": 13.547368421052632
+    },
+    "60054": {
+     "n": 1213,
+     "denied_rate": 0.09068425391591096,
+     "marginal_cov": 0.9233305853256389,
+     "marginal_size": 1.4558944765045343,
+     "mondrian_cov": 0.9348722176422094,
+     "mondrian_size": 12.66199505358615
+    },
+    "61101": {
+     "n": 608,
+     "denied_rate": 0.1118421052631579,
+     "marginal_cov": 0.9046052631578947,
+     "marginal_size": 1.8980263157894737,
+     "mondrian_cov": 0.8536184210526315,
+     "mondrian_size": 14.228618421052632
+    },
+    "61359": {
+     "n": 233,
+     "denied_rate": 0.060085836909871244,
+     "marginal_cov": 0.9527896995708155,
+     "marginal_size": 1.4592274678111588,
+     "mondrian_cov": 0.9656652360515021,
+     "mondrian_size": 13.532188841201716
+    },
+    "61532": {
+     "n": 305,
+     "denied_rate": 0.17049180327868851,
+     "marginal_cov": 0.8557377049180328,
+     "marginal_size": 2.1934426229508195,
+     "mondrian_cov": 0.819672131147541,
+     "mondrian_size": 13.036065573770491
+    },
+    "62308": {
+     "n": 1030,
+     "denied_rate": 0.0912621359223301,
+     "marginal_cov": 0.9223300970873787,
+     "marginal_size": 1.6563106796116505,
+     "mondrian_cov": 0.9398058252427185,
+     "mondrian_size": 13.324271844660194
+    },
+    "83211": {
+     "n": 264,
+     "denied_rate": 0.14772727272727273,
+     "marginal_cov": 0.8712121212121212,
+     "marginal_size": 2.0606060606060606,
+     "mondrian_cov": 0.8636363636363636,
+     "mondrian_size": 13.753787878787879
+    },
+    "84980": {
+     "n": 2268,
+     "denied_rate": 0.10670194003527336,
+     "marginal_cov": 0.9065255731922398,
+     "marginal_size": 1.7120811287477955,
+     "mondrian_cov": 0.9153439153439153,
+     "mondrian_size": 13.623456790123457
+    },
+    "87726": {
+     "n": 1680,
+     "denied_rate": 0.08928571428571429,
+     "marginal_cov": 0.9196428571428571,
+     "marginal_size": 1.2738095238095237,
+     "mondrian_cov": 0.9797619047619047,
+     "mondrian_size": 12.536309523809523
+    },
+    "88325": {
+     "n": 230,
+     "denied_rate": 0.1,
+     "marginal_cov": 0.9130434782608695,
+     "marginal_size": 1.3652173913043477,
+     "mondrian_cov": 0.9652173913043478,
+     "mondrian_size": 11.604347826086956
+    },
+    "91091": {
+     "n": 309,
+     "denied_rate": 0.20388349514563106,
+     "marginal_cov": 0.8543689320388349,
+     "marginal_size": 2.2459546925566345,
+     "mondrian_cov": 0.8025889967637541,
+     "mondrian_size": 13.928802588996763
+    },
+    "97830": {
+     "n": 245,
+     "denied_rate": 0.19591836734693877,
+     "marginal_cov": 0.8693877551020408,
+     "marginal_size": 2.820408163265306,
+     "mondrian_cov": 0.4857142857142857,
+     "mondrian_size": 13.983673469387755
+    },
+    "99624": {
+     "n": 502,
+     "denied_rate": 0.10159362549800798,
+     "marginal_cov": 0.9083665338645418,
+     "marginal_size": 1.3804780876494025,
+     "mondrian_cov": 0.9800796812749004,
+     "mondrian_size": 12.852589641434262
+    },
+    "other": {
+     "n": 6640,
+     "denied_rate": 0.1335843373493976,
+     "marginal_cov": 0.8921686746987951,
+     "marginal_size": 1.7487951807228916,
+     "mondrian_cov": 0.8762048192771085,
+     "mondrian_size": 13.859939759036145
+    }
+   }
+  },
+  {
+   "client": "hospital_a",
+   "seed": 2,
+   "n_cal": 6000,
+   "n_test": 24000,
+   "marginal": {
+    "coverage": 0.9077083333333333,
+    "set_size": 1.8336666666666666,
+    "empty_sets": 0.0,
+    "coverage_denied": 0.20346320346320346,
+    "coverage_default": 0.9996702468437912
+   },
+   "mondrian": {
+    "coverage": 0.8916666666666667,
+    "set_size": 14.225958333333333,
+    "empty_sets": 0.0,
+    "coverage_denied": 0.9372294372294372,
+    "coverage_default": 0.8857169775767854
+   },
+   "payers": {
+    "00601": {
+     "n": 241,
+     "denied_rate": 0.0954356846473029,
+     "marginal_cov": 0.921161825726141,
+     "marginal_size": 1.6224066390041494,
+     "mondrian_cov": 0.9377593360995851,
+     "mondrian_size": 14.726141078838173
+    },
+    "03027": {
+     "n": 217,
+     "denied_rate": 0.09216589861751152,
+     "marginal_cov": 0.9216589861751152,
+     "marginal_size": 1.576036866359447,
+     "mondrian_cov": 0.9631336405529954,
+     "mondrian_size": 14.258064516129032
+    },
+    "07420": {
+     "n": 366,
+     "denied_rate": 0.16120218579234974,
+     "marginal_cov": 0.8633879781420765,
+     "marginal_size": 2.060109289617486,
+     "mondrian_cov": 0.8333333333333334,
+     "mondrian_size": 14.584699453551913
+    },
+    "17830": {
+     "n": 378,
+     "denied_rate": 0.11375661375661375,
+     "marginal_cov": 0.9126984126984127,
+     "marginal_size": 1.9761904761904763,
+     "mondrian_cov": 0.8809523809523809,
+     "mondrian_size": 14.947089947089948
+    },
+    "18492": {
+     "n": 360,
+     "denied_rate": 0.15833333333333333,
+     "marginal_cov": 0.8972222222222223,
+     "marginal_size": 2.8055555555555554,
+     "mondrian_cov": 0.4722222222222222,
+     "mondrian_size": 14.480555555555556
+    },
+    "18858": {
+     "n": 463,
+     "denied_rate": 0.1900647948164147,
+     "marginal_cov": 0.8639308855291576,
+     "marginal_size": 2.5572354211663066,
+     "mondrian_cov": 0.6695464362850972,
+     "mondrian_size": 14.926565874730022
+    },
+    "25448": {
+     "n": 293,
+     "denied_rate": 0.13310580204778158,
+     "marginal_cov": 0.9044368600682594,
+     "marginal_size": 2.068259385665529,
+     "mondrian_cov": 0.8600682593856656,
+     "mondrian_size": 14.699658703071673
+    },
+    "25814": {
+     "n": 325,
+     "denied_rate": 0.11076923076923077,
+     "marginal_cov": 0.9138461538461539,
+     "marginal_size": 1.64,
+     "mondrian_cov": 0.96,
+     "mondrian_size": 14.633846153846154
+    },
+    "26197": {
+     "n": 223,
+     "denied_rate": 0.16143497757847533,
+     "marginal_cov": 0.8968609865470852,
+     "marginal_size": 2.304932735426009,
+     "mondrian_cov": 0.820627802690583,
+     "mondrian_size": 14.345291479820627
+    },
+    "32345": {
+     "n": 240,
+     "denied_rate": 0.125,
+     "marginal_cov": 0.8875,
+     "marginal_size": 1.775,
+     "mondrian_cov": 0.9708333333333333,
+     "mondrian_size": 14.7875
+    },
+    "39058": {
+     "n": 372,
+     "denied_rate": 0.12903225806451613,
+     "marginal_cov": 0.9032258064516129,
+     "marginal_size": 1.7795698924731183,
+     "mondrian_cov": 0.9408602150537635,
+     "mondrian_size": 13.96236559139785
+    },
+    "41469": {
+     "n": 637,
+     "denied_rate": 0.09576138147566719,
+     "marginal_cov": 0.9277864992150706,
+     "marginal_size": 1.7268445839874411,
+     "mondrian_cov": 0.9120879120879121,
+     "mondrian_size": 14.609105180533753
+    },
+    "44623": {
+     "n": 521,
+     "denied_rate": 0.1381957773512476,
+     "marginal_cov": 0.8771593090211133,
+     "marginal_size": 1.8214971209213051,
+     "mondrian_cov": 0.9021113243761996,
+     "mondrian_size": 14.72168905950096
+    },
+    "47676": {
+     "n": 2050,
+     "denied_rate": 0.04926829268292683,
+     "marginal_cov": 0.9541463414634146,
+     "marginal_size": 1.5214634146341464,
+     "mondrian_cov": 0.9839024390243902,
+     "mondrian_size": 13.04829268292683
+    },
+    "53060": {
+     "n": 809,
+     "denied_rate": 0.1161928306551298,
+     "marginal_cov": 0.9085290482076638,
+     "marginal_size": 2.1631644004944377,
+     "mondrian_cov": 0.8145859085290482,
+     "mondrian_size": 14.705809641532756
+    },
+    "54952": {
+     "n": 313,
+     "denied_rate": 0.15335463258785942,
+     "marginal_cov": 0.8753993610223643,
+     "marginal_size": 2.501597444089457,
+     "mondrian_cov": 0.6325878594249201,
+     "mondrian_size": 13.830670926517572
+    },
+    "56790": {
+     "n": 665,
+     "denied_rate": 0.11428571428571428,
+     "marginal_cov": 0.9157894736842105,
+     "marginal_size": 1.7699248120300752,
+     "mondrian_cov": 0.912781954887218,
+     "mondrian_size": 14.216541353383459
+    },
+    "60054": {
+     "n": 1213,
+     "denied_rate": 0.09068425391591096,
+     "marginal_cov": 0.9208573784006595,
+     "marginal_size": 1.507007419620775,
+     "mondrian_cov": 0.9612530915086562,
+     "mondrian_size": 13.546578730420444
+    },
+    "61101": {
+     "n": 608,
+     "denied_rate": 0.1118421052631579,
+     "marginal_cov": 0.9111842105263158,
+     "marginal_size": 2.0032894736842106,
+     "mondrian_cov": 0.8832236842105263,
+     "mondrian_size": 14.814144736842104
+    },
+    "61359": {
+     "n": 233,
+     "denied_rate": 0.060085836909871244,
+     "marginal_cov": 0.944206008583691,
+     "marginal_size": 1.6995708154506437,
+     "mondrian_cov": 0.9356223175965666,
+     "mondrian_size": 14.223175965665236
+    },
+    "61532": {
+     "n": 305,
+     "denied_rate": 0.17049180327868851,
+     "marginal_cov": 0.8622950819672132,
+     "marginal_size": 2.3442622950819674,
+     "mondrian_cov": 0.7967213114754098,
+     "mondrian_size": 14.216393442622952
+    },
+    "62308": {
+     "n": 1030,
+     "denied_rate": 0.0912621359223301,
+     "marginal_cov": 0.9242718446601942,
+     "marginal_size": 1.7446601941747573,
+     "mondrian_cov": 0.9427184466019417,
+     "mondrian_size": 14.223300970873787
+    },
+    "83211": {
+     "n": 264,
+     "denied_rate": 0.14772727272727273,
+     "marginal_cov": 0.8863636363636364,
+     "marginal_size": 2.242424242424242,
+     "mondrian_cov": 0.8333333333333334,
+     "mondrian_size": 14.378787878787879
+    },
+    "84980": {
+     "n": 2268,
+     "denied_rate": 0.10670194003527336,
+     "marginal_cov": 0.9078483245149912,
+     "marginal_size": 1.7182539682539681,
+     "mondrian_cov": 0.9254850088183422,
+     "mondrian_size": 14.226190476190476
+    },
+    "87726": {
+     "n": 1680,
+     "denied_rate": 0.08928571428571429,
+     "marginal_cov": 0.9208333333333333,
+     "marginal_size": 1.2916666666666667,
+     "mondrian_cov": 0.9779761904761904,
+     "mondrian_size": 13.160714285714286
+    },
+    "88325": {
+     "n": 230,
+     "denied_rate": 0.1,
+     "marginal_cov": 0.9217391304347826,
+     "marginal_size": 1.434782608695652,
+     "mondrian_cov": 0.9869565217391304,
+     "mondrian_size": 13.160869565217391
+    },
+    "91091": {
+     "n": 309,
+     "denied_rate": 0.20388349514563106,
+     "marginal_cov": 0.8640776699029126,
+     "marginal_size": 2.3980582524271843,
+     "mondrian_cov": 0.7669902912621359,
+     "mondrian_size": 14.566343042071198
+    },
+    "97830": {
+     "n": 245,
+     "denied_rate": 0.19591836734693877,
+     "marginal_cov": 0.889795918367347,
+     "marginal_size": 3.061224489795918,
+     "mondrian_cov": 0.46938775510204084,
+     "mondrian_size": 14.546938775510204
+    },
+    "99624": {
+     "n": 502,
+     "denied_rate": 0.10159362549800798,
+     "marginal_cov": 0.9143426294820717,
+     "marginal_size": 1.5099601593625498,
+     "mondrian_cov": 0.9701195219123506,
+     "mondrian_size": 13.900398406374501
+    },
+    "other": {
+     "n": 6640,
+     "denied_rate": 0.1335843373493976,
+     "marginal_cov": 0.8951807228915662,
+     "marginal_size": 1.9230421686746988,
+     "mondrian_cov": 0.8768072289156627,
+     "mondrian_size": 14.650301204819277
+    }
+   }
+  },
+  {
+   "client": "hospital_a",
+   "seed": 3,
+   "n_cal": 6000,
+   "n_test": 24000,
+   "marginal": {
+    "coverage": 0.9067083333333333,
+    "set_size": 1.7372916666666667,
+    "empty_sets": 0.0,
+    "coverage_denied": 0.19624819624819625,
+    "coverage_default": 0.9994818164688147
+   },
+   "mondrian": {
+    "coverage": 0.8909583333333333,
+    "set_size": 13.821083333333334,
+    "empty_sets": 0.0,
+    "coverage_denied": 0.9173881673881674,
+    "coverage_default": 0.8875070661390616
+   },
+   "payers": {
+    "00601": {
+     "n": 241,
+     "denied_rate": 0.0954356846473029,
+     "marginal_cov": 0.921161825726141,
+     "marginal_size": 1.5892116182572613,
+     "mondrian_cov": 0.921161825726141,
+     "mondrian_size": 14.352697095435685
+    },
+    "03027": {
+     "n": 217,
+     "denied_rate": 0.09216589861751152,
+     "marginal_cov": 0.9262672811059908,
+     "marginal_size": 1.5529953917050692,
+     "mondrian_cov": 0.9539170506912442,
+     "mondrian_size": 14.023041474654377
+    },
+    "07420": {
+     "n": 366,
+     "denied_rate": 0.16120218579234974,
+     "marginal_cov": 0.8579234972677595,
+     "marginal_size": 1.778688524590164,
+     "mondrian_cov": 0.8770491803278688,
+     "mondrian_size": 14.363387978142077
+    },
+    "17830": {
+     "n": 378,
+     "denied_rate": 0.11375661375661375,
+     "marginal_cov": 0.9074074074074074,
+     "marginal_size": 1.8412698412698412,
+     "mondrian_cov": 0.8915343915343915,
+     "mondrian_size": 14.687830687830688
+    },
+    "18492": {
+     "n": 360,
+     "denied_rate": 0.15833333333333333,
+     "marginal_cov": 0.8833333333333333,
+     "marginal_size": 2.7777777777777777,
+     "mondrian_cov": 0.4361111111111111,
+     "mondrian_size": 13.991666666666667
+    },
+    "18858": {
+     "n": 463,
+     "denied_rate": 0.1900647948164147,
+     "marginal_cov": 0.8552915766738661,
+     "marginal_size": 2.32829373650108,
+     "mondrian_cov": 0.7062634989200864,
+     "mondrian_size": 14.580993520518359
+    },
+    "25448": {
+     "n": 293,
+     "denied_rate": 0.13310580204778158,
+     "marginal_cov": 0.9078498293515358,
+     "marginal_size": 2.037542662116041,
+     "mondrian_cov": 0.8395904436860068,
+     "mondrian_size": 14.133105802047782
+    },
+    "25814": {
+     "n": 325,
+     "denied_rate": 0.11076923076923077,
+     "marginal_cov": 0.9107692307692308,
+     "marginal_size": 1.603076923076923,
+     "mondrian_cov": 0.9353846153846154,
+     "mondrian_size": 14.043076923076923
+    },
+    "26197": {
+     "n": 223,
+     "denied_rate": 0.16143497757847533,
+     "marginal_cov": 0.8923766816143498,
+     "marginal_size": 2.125560538116592,
+     "mondrian_cov": 0.8116591928251121,
+     "mondrian_size": 14.076233183856502
+    },
+    "32345": {
+     "n": 240,
+     "denied_rate": 0.125,
+     "marginal_cov": 0.8916666666666667,
+     "marginal_size": 1.6666666666666667,
+     "mondrian_cov": 0.9291666666666667,
+     "mondrian_size": 14.195833333333333
+    },
+    "39058": {
+     "n": 372,
+     "denied_rate": 0.12903225806451613,
+     "marginal_cov": 0.9005376344086021,
+     "marginal_size": 1.771505376344086,
+     "mondrian_cov": 0.9301075268817204,
+     "mondrian_size": 13.905913978494624
+    },
+    "41469": {
+     "n": 637,
+     "denied_rate": 0.09576138147566719,
+     "marginal_cov": 0.9293563579277865,
+     "marginal_size": 1.7001569858712715,
+     "mondrian_cov": 0.9246467817896389,
+     "mondrian_size": 14.183673469387756
+    },
+    "44623": {
+     "n": 521,
+     "denied_rate": 0.1381957773512476,
+     "marginal_cov": 0.8829174664107485,
+     "marginal_size": 1.7581573896353166,
+     "mondrian_cov": 0.9097888675623801,
+     "mondrian_size": 14.324376199616124
+    },
+    "47676": {
+     "n": 2050,
+     "denied_rate": 0.04926829268292683,
+     "marginal_cov": 0.9551219512195122,
+     "marginal_size": 1.366829268292683,
+     "mondrian_cov": 0.9824390243902439,
+     "mondrian_size": 12.466341463414635
+    },
+    "53060": {
+     "n": 809,
+     "denied_rate": 0.1161928306551298,
+     "marginal_cov": 0.9097651421508035,
+     "marginal_size": 1.915945611866502,
+     "mondrian_cov": 0.8479604449938195,
+     "mondrian_size": 14.488257107540173
+    },
+    "54952": {
+     "n": 313,
+     "denied_rate": 0.15335463258785942,
+     "marginal_cov": 0.8785942492012779,
+     "marginal_size": 2.389776357827476,
+     "mondrian_cov": 0.6805111821086262,
+     "mondrian_size": 13.351437699680512
+    },
+    "56790": {
+     "n": 665,
+     "denied_rate": 0.11428571428571428,
+     "marginal_cov": 0.9112781954887218,
+     "marginal_size": 1.6766917293233083,
+     "mondrian_cov": 0.9172932330827067,
+     "mondrian_size": 14.112781954887218
+    },
+    "60054": {
+     "n": 1213,
+     "denied_rate": 0.09068425391591096,
+     "marginal_cov": 0.921681780708986,
+     "marginal_size": 1.5094806265457543,
+     "mondrian_cov": 0.9431162407254741,
+     "mondrian_size": 13.097279472382523
+    },
+    "61101": {
+     "n": 608,
+     "denied_rate": 0.1118421052631579,
+     "marginal_cov": 0.9111842105263158,
+     "marginal_size": 1.9424342105263157,
+     "mondrian_cov": 0.8569078947368421,
+     "mondrian_size": 14.243421052631579
+    },
+    "61359": {
+     "n": 233,
+     "denied_rate": 0.060085836909871244,
+     "marginal_cov": 0.9484978540772532,
+     "marginal_size": 1.5879828326180256,
+     "mondrian_cov": 0.927038626609442,
+     "mondrian_size": 13.57510729613734
+    },
+    "61532": {
+     "n": 305,
+     "denied_rate": 0.17049180327868851,
+     "marginal_cov": 0.8622950819672132,
+     "marginal_size": 2.1508196721311474,
+     "mondrian_cov": 0.7770491803278688,
+     "mondrian_size": 13.540983606557377
+    },
+    "62308": {
+     "n": 1030,
+     "denied_rate": 0.0912621359223301,
+     "marginal_cov": 0.9213592233009709,
+     "marginal_size": 1.6650485436893203,
+     "mondrian_cov": 0.9368932038834952,
+     "mondrian_size": 13.744660194174758
+    },
+    "83211": {
+     "n": 264,
+     "denied_rate": 0.14772727272727273,
+     "marginal_cov": 0.8787878787878788,
+     "marginal_size": 1.9696969696969697,
+     "mondrian_cov": 0.8522727272727273,
+     "mondrian_size": 14.128787878787879
+    },
+    "84980": {
+     "n": 2268,
+     "denied_rate": 0.10670194003527336,
+     "marginal_cov": 0.9122574955908289,
+     "marginal_size": 1.6732804232804233,
+     "mondrian_cov": 0.9210758377425045,
+     "mondrian_size": 13.770282186948853
+    },
+    "87726": {
+     "n": 1680,
+     "denied_rate": 0.08928571428571429,
+     "marginal_cov": 0.9208333333333333,
+     "marginal_size": 1.3011904761904762,
+     "mondrian_cov": 0.9773809523809524,
+     "mondrian_size": 13.004761904761905
+    },
+    "88325": {
+     "n": 230,
+     "denied_rate": 0.1,
+     "marginal_cov": 0.9173913043478261,
+     "marginal_size": 1.3608695652173912,
+     "mondrian_cov": 0.9826086956521739,
+     "mondrian_size": 12.991304347826087
+    },
+    "91091": {
+     "n": 309,
+     "denied_rate": 0.20388349514563106,
+     "marginal_cov": 0.8640776699029126,
+     "marginal_size": 2.255663430420712,
+     "mondrian_cov": 0.7831715210355987,
+     "mondrian_size": 14.333333333333334
+    },
+    "97830": {
+     "n": 245,
+     "denied_rate": 0.19591836734693877,
+     "marginal_cov": 0.8693877551020408,
+     "marginal_size": 2.910204081632653,
+     "mondrian_cov": 0.47346938775510206,
+     "mondrian_size": 14.248979591836735
+    },
+    "99624": {
+     "n": 502,
+     "denied_rate": 0.10159362549800798,
+     "marginal_cov": 0.9103585657370518,
+     "marginal_size": 1.3346613545816732,
+     "mondrian_cov": 0.9741035856573705,
+     "mondrian_size": 13.292828685258964
+    },
+    "other": {
+     "n": 6640,
+     "denied_rate": 0.1335843373493976,
+     "marginal_cov": 0.8929216867469879,
+     "marginal_size": 1.8129518072289157,
+     "mondrian_cov": 0.8756024096385542,
+     "mondrian_size": 14.225451807228916
+    }
+   }
+  },
+  {
+   "client": "hospital_b",
+   "seed": 1,
+   "n_cal": 4000,
+   "n_test": 16000,
+   "marginal": {
+    "coverage": 0.8935,
+    "set_size": 1.5543125,
+    "empty_sets": 0.0,
+    "coverage_denied": 0.16067028092656482,
+    "coverage_default": 0.9999284231622647
+   },
+   "mondrian": {
+    "coverage": 0.8966875,
+    "set_size": 12.8945,
+    "empty_sets": 0.0,
+    "coverage_denied": 0.9132577624445539,
+    "coverage_default": 0.8942810106649488
+   },
+   "payers": {
+    "00590": {
+     "n": 1216,
+     "denied_rate": 0.10115131578947369,
+     "marginal_cov": 0.9136513157894737,
+     "marginal_size": 1.519736842105263,
+     "mondrian_cov": 0.9169407894736842,
+     "mondrian_size": 13.129111842105264
+    },
+    "01232": {
+     "n": 204,
+     "denied_rate": 0.27941176470588236,
+     "marginal_cov": 0.7794117647058824,
+     "marginal_size": 2.200980392156863,
+     "mondrian_cov": 0.6715686274509803,
+     "mondrian_size": 14.426470588235293
+    },
+    "11566": {
+     "n": 356,
+     "denied_rate": 0.34269662921348315,
+     "marginal_cov": 0.7443820224719101,
+     "marginal_size": 2.806179775280899,
+     "mondrian_cov": 0.5421348314606742,
+     "mondrian_size": 14.22752808988764
+    },
+    "18492": {
+     "n": 279,
+     "denied_rate": 0.15412186379928317,
+     "marginal_cov": 0.8709677419354839,
+     "marginal_size": 1.6774193548387097,
+     "mondrian_cov": 0.8853046594982079,
+     "mondrian_size": 13.369175627240143
+    },
+    "19930": {
+     "n": 300,
+     "denied_rate": 0.09666666666666666,
+     "marginal_cov": 0.91,
+     "marginal_size": 1.4266666666666667,
+     "mondrian_cov": 0.9533333333333334,
+     "mondrian_size": 12.433333333333334
+    },
+    "25448": {
+     "n": 208,
+     "denied_rate": 0.14423076923076922,
+     "marginal_cov": 0.8653846153846154,
+     "marginal_size": 1.5,
+     "mondrian_cov": 0.9086538461538461,
+     "mondrian_size": 13.83173076923077
+    },
+    "26197": {
+     "n": 226,
+     "denied_rate": 0.10619469026548672,
+     "marginal_cov": 0.911504424778761,
+     "marginal_size": 1.584070796460177,
+     "mondrian_cov": 0.9070796460176991,
+     "mondrian_size": 13.663716814159292
+    },
+    "27979": {
+     "n": 206,
+     "denied_rate": 0.13592233009708737,
+     "marginal_cov": 0.8980582524271845,
+     "marginal_size": 1.5388349514563107,
+     "mondrian_cov": 0.8349514563106796,
+     "mondrian_size": 13.577669902912621
+    },
+    "43917": {
+     "n": 1559,
+     "denied_rate": 0.028864656831302116,
+     "marginal_cov": 0.9737010904425915,
+     "marginal_size": 1.0711994868505452,
+     "mondrian_cov": 0.986529826812059,
+     "mondrian_size": 7.601026298909558
+    },
+    "54952": {
+     "n": 251,
+     "denied_rate": 0.13545816733067728,
+     "marginal_cov": 0.8924302788844621,
+     "marginal_size": 1.6175298804780875,
+     "mondrian_cov": 0.9043824701195219,
+     "mondrian_size": 13.824701195219124
+    },
+    "60054": {
+     "n": 547,
+     "denied_rate": 0.09323583180987204,
+     "marginal_cov": 0.9159049360146252,
+     "marginal_size": 1.1956124314442413,
+     "mondrian_cov": 0.9762340036563071,
+     "mondrian_size": 12.164533820840951
+    },
+    "60143": {
+     "n": 297,
+     "denied_rate": 0.2222222222222222,
+     "marginal_cov": 0.8215488215488216,
+     "marginal_size": 1.878787878787879,
+     "mondrian_cov": 0.8316498316498316,
+     "mondrian_size": 14.168350168350168
+    },
+    "61101": {
+     "n": 279,
+     "denied_rate": 0.12544802867383512,
+     "marginal_cov": 0.899641577060932,
+     "marginal_size": 1.4086021505376345,
+     "mondrian_cov": 0.9247311827956989,
+     "mondrian_size": 13.261648745519713
+    },
+    "61532": {
+     "n": 282,
+     "denied_rate": 0.15602836879432624,
+     "marginal_cov": 0.8617021276595744,
+     "marginal_size": 1.4078014184397163,
+     "mondrian_cov": 0.9432624113475178,
+     "mondrian_size": 13.542553191489361
+    },
+    "61856": {
+     "n": 280,
+     "denied_rate": 0.25357142857142856,
+     "marginal_cov": 0.7857142857142857,
+     "marginal_size": 2.1535714285714285,
+     "mondrian_cov": 0.7357142857142858,
+     "mondrian_size": 14.628571428571428
+    },
+    "62308": {
+     "n": 539,
+     "denied_rate": 0.08348794063079777,
+     "marginal_cov": 0.9313543599257885,
+     "marginal_size": 1.2894248608534322,
+     "mondrian_cov": 0.9647495361781077,
+     "mondrian_size": 11.998144712430427
+    },
+    "67617": {
+     "n": 257,
+     "denied_rate": 0.1245136186770428,
+     "marginal_cov": 0.8832684824902723,
+     "marginal_size": 1.4280155642023347,
+     "mondrian_cov": 0.8871595330739299,
+     "mondrian_size": 12.976653696498055
+    },
+    "69517": {
+     "n": 249,
+     "denied_rate": 0.23293172690763053,
+     "marginal_cov": 0.8112449799196787,
+     "marginal_size": 1.751004016064257,
+     "mondrian_cov": 0.8755020080321285,
+     "mondrian_size": 14.269076305220883
+    },
+    "70919": {
+     "n": 209,
+     "denied_rate": 0.11004784688995216,
+     "marginal_cov": 0.9043062200956937,
+     "marginal_size": 1.4114832535885167,
+     "mondrian_cov": 0.9090909090909091,
+     "mondrian_size": 13.330143540669857
+    },
+    "83211": {
+     "n": 262,
+     "denied_rate": 0.12213740458015267,
+     "marginal_cov": 0.9083969465648855,
+     "marginal_size": 1.416030534351145,
+     "mondrian_cov": 0.9656488549618321,
+     "mondrian_size": 12.473282442748092
+    },
+    "87726": {
+     "n": 807,
+     "denied_rate": 0.09045848822800495,
+     "marginal_cov": 0.9182156133828996,
+     "marginal_size": 1.3543990086741016,
+     "mondrian_cov": 0.9343246592317225,
+     "mondrian_size": 12.346964064436184
+    },
+    "91091": {
+     "n": 248,
+     "denied_rate": 0.15725806451612903,
+     "marginal_cov": 0.8588709677419355,
+     "marginal_size": 1.5161290322580645,
+     "mondrian_cov": 0.9314516129032258,
+     "mondrian_size": 14.262096774193548
+    },
+    "99624": {
+     "n": 231,
+     "denied_rate": 0.08225108225108226,
+     "marginal_cov": 0.9264069264069265,
+     "marginal_size": 1.1774891774891776,
+     "mondrian_cov": 0.9696969696969697,
+     "mondrian_size": 11.06060606060606
+    },
+    "other": {
+     "n": 6708,
+     "denied_rate": 0.13506261180679785,
+     "marginal_cov": 0.8865533691115086,
+     "marginal_size": 1.6553369111508647,
+     "mondrian_cov": 0.8808884913536076,
+     "mondrian_size": 13.842426952892069
+    }
+   }
+  },
+  {
+   "client": "hospital_b",
+   "seed": 2,
+   "n_cal": 4000,
+   "n_test": 16000,
+   "marginal": {
+    "coverage": 0.89675,
+    "set_size": 1.6946875,
+    "empty_sets": 0.0,
+    "coverage_denied": 0.18629866929521932,
+    "coverage_default": 0.9999284231622647
+   },
+   "mondrian": {
+    "coverage": 0.9064375,
+    "set_size": 13.25175,
+    "empty_sets": 0.0,
+    "coverage_denied": 0.9142434696895022,
+    "coverage_default": 0.9053038436761864
+   },
+   "payers": {
+    "00590": {
+     "n": 1216,
+     "denied_rate": 0.10115131578947369,
+     "marginal_cov": 0.912828947368421,
+     "marginal_size": 1.4703947368421053,
+     "mondrian_cov": 0.9457236842105263,
+     "mondrian_size": 13.023848684210526
+    },
+    "01232": {
+     "n": 204,
+     "denied_rate": 0.27941176470588236,
+     "marginal_cov": 0.7892156862745098,
+     "marginal_size": 2.5392156862745097,
+     "mondrian_cov": 0.6813725490196079,
+     "mondrian_size": 15.073529411764707
+    },
+    "11566": {
+     "n": 356,
+     "denied_rate": 0.34269662921348315,
+     "marginal_cov": 0.7584269662921348,
+     "marginal_size": 3.2219101123595504,
+     "mondrian_cov": 0.6067415730337079,
+     "mondrian_size": 14.811797752808989
+    },
+    "18492": {
+     "n": 279,
+     "denied_rate": 0.15412186379928317,
+     "marginal_cov": 0.8709677419354839,
+     "marginal_size": 1.917562724014337,
+     "mondrian_cov": 0.8888888888888888,
+     "mondrian_size": 13.544802867383513
+    },
+    "19930": {
+     "n": 300,
+     "denied_rate": 0.09666666666666666,
+     "marginal_cov": 0.91,
+     "marginal_size": 1.4066666666666667,
+     "mondrian_cov": 0.97,
+     "mondrian_size": 12.48
+    },
+    "25448": {
+     "n": 208,
+     "denied_rate": 0.14423076923076922,
+     "marginal_cov": 0.8701923076923077,
+     "marginal_size": 1.6826923076923077,
+     "mondrian_cov": 0.9134615384615384,
+     "mondrian_size": 14.379807692307692
+    },
+    "26197": {
+     "n": 226,
+     "denied_rate": 0.10619469026548672,
+     "marginal_cov": 0.9070796460176991,
+     "marginal_size": 1.579646017699115,
+     "mondrian_cov": 0.9247787610619469,
+     "mondrian_size": 13.619469026548673
+    },
+    "27979": {
+     "n": 206,
+     "denied_rate": 0.13592233009708737,
+     "marginal_cov": 0.8980582524271845,
+     "marginal_size": 1.7281553398058251,
+     "mondrian_cov": 0.8932038834951457,
+     "mondrian_size": 14.21359223300971
+    },
+    "43917": {
+     "n": 1559,
+     "denied_rate": 0.028864656831302116,
+     "marginal_cov": 0.9737010904425915,
+     "marginal_size": 1.0737652341244388,
+     "mondrian_cov": 0.9833226427196922,
+     "mondrian_size": 7.974342527261065
+    },
+    "54952": {
+     "n": 251,
+     "denied_rate": 0.13545816733067728,
+     "marginal_cov": 0.8924302788844621,
+     "marginal_size": 1.6254980079681276,
+     "mondrian_cov": 0.8924302788844621,
+     "mondrian_size": 14.103585657370518
+    },
+    "60054": {
+     "n": 547,
+     "denied_rate": 0.09323583180987204,
+     "marginal_cov": 0.9195612431444241,
+     "marginal_size": 1.210237659963437,
+     "mondrian_cov": 0.9835466179159049,
+     "mondrian_size": 12.080438756855576
+    },
+    "60143": {
+     "n": 297,
+     "denied_rate": 0.2222222222222222,
+     "marginal_cov": 0.8249158249158249,
+     "marginal_size": 2.2323232323232323,
+     "mondrian_cov": 0.835016835016835,
+     "mondrian_size": 14.841750841750843
+    },
+    "61101": {
+     "n": 279,
+     "denied_rate": 0.12544802867383512,
+     "marginal_cov": 0.8924731182795699,
+     "marginal_size": 1.4623655913978495,
+     "mondrian_cov": 0.9354838709677419,
+     "mondrian_size": 13.408602150537634
+    },
+    "61532": {
+     "n": 282,
+     "denied_rate": 0.15602836879432624,
+     "marginal_cov": 0.8617021276595744,
+     "marginal_size": 1.4078014184397163,
+     "mondrian_cov": 0.9574468085106383,
+     "mondrian_size": 13.705673758865249
+    },
+    "61856": {
+     "n": 280,
+     "denied_rate": 0.25357142857142856,
+     "marginal_cov": 0.8071428571428572,
+     "marginal_size": 2.475,
+     "mondrian_cov": 0.7392857142857143,
+     "mondrian_size": 14.996428571428572
+    },
+    "62308": {
+     "n": 539,
+     "denied_rate": 0.08348794063079777,
+     "marginal_cov": 0.9313543599257885,
+     "marginal_size": 1.476808905380334,
+     "mondrian_cov": 0.961038961038961,
+     "mondrian_size": 12.87012987012987
+    },
+    "67617": {
+     "n": 257,
+     "denied_rate": 0.1245136186770428,
+     "marginal_cov": 0.8871595330739299,
+     "marginal_size": 1.5330739299610896,
+     "mondrian_cov": 0.9066147859922179,
+     "mondrian_size": 13.412451361867705
+    },
+    "69517": {
+     "n": 249,
+     "denied_rate": 0.23293172690763053,
+     "marginal_cov": 0.8273092369477911,
+     "marginal_size": 1.9196787148594376,
+     "mondrian_cov": 0.8875502008032129,
+     "mondrian_size": 14.70281124497992
+    },
+    "70919": {
+     "n": 209,
+     "denied_rate": 0.11004784688995216,
+     "marginal_cov": 0.9090909090909091,
+     "marginal_size": 1.5023923444976077,
+     "mondrian_cov": 0.9234449760765551,
+     "mondrian_size": 13.311004784688995
+    },
+    "83211": {
+     "n": 262,
+     "denied_rate": 0.12213740458015267,
+     "marginal_cov": 0.9122137404580153,
+     "marginal_size": 1.5114503816793894,
+     "mondrian_cov": 0.9656488549618321,
+     "mondrian_size": 13.007633587786259
+    },
+    "87726": {
+     "n": 807,
+     "denied_rate": 0.09045848822800495,
+     "marginal_cov": 0.919454770755886,
+     "marginal_size": 1.453531598513011,
+     "mondrian_cov": 0.9392812887236679,
+     "mondrian_size": 12.560099132589839
+    },
+    "91091": {
+     "n": 248,
+     "denied_rate": 0.15725806451612903,
+     "marginal_cov": 0.8629032258064516,
+     "marginal_size": 1.467741935483871,
+     "mondrian_cov": 0.9314516129032258,
+     "mondrian_size": 14.189516129032258
+    },
+    "99624": {
+     "n": 231,
+     "denied_rate": 0.08225108225108226,
+     "marginal_cov": 0.9264069264069265,
+     "marginal_size": 1.2337662337662338,
+     "mondrian_cov": 0.961038961038961,
+     "mondrian_size": 11.225108225108226
+    },
+    "other": {
+     "n": 6708,
+     "denied_rate": 0.13506261180679785,
+     "marginal_cov": 0.8910256410256411,
+     "marginal_size": 1.8689624329159213,
+     "mondrian_cov": 0.8893858079904592,
+     "mondrian_size": 14.318276684555755
+    }
+   }
+  },
+  {
+   "client": "hospital_b",
+   "seed": 3,
+   "n_cal": 4000,
+   "n_test": 16000,
+   "marginal": {
+    "coverage": 0.8935625,
+    "set_size": 1.5253125,
+    "empty_sets": 0.0,
+    "coverage_denied": 0.16067028092656482,
+    "coverage_default": 1.0
+   },
+   "mondrian": {
+    "coverage": 0.9074375,
+    "set_size": 12.7335625,
+    "empty_sets": 0.0,
+    "coverage_denied": 0.905372104484968,
+    "coverage_default": 0.9077374561591869
+   },
+   "payers": {
+    "00590": {
+     "n": 1216,
+     "denied_rate": 0.10115131578947369,
+     "marginal_cov": 0.912828947368421,
+     "marginal_size": 1.393092105263158,
+     "mondrian_cov": 0.9506578947368421,
+     "mondrian_size": 12.854440789473685
+    },
+    "01232": {
+     "n": 204,
+     "denied_rate": 0.27941176470588236,
+     "marginal_cov": 0.7794117647058824,
+     "marginal_size": 2.215686274509804,
+     "mondrian_cov": 0.696078431372549,
+     "mondrian_size": 14.372549019607844
+    },
+    "11566": {
+     "n": 356,
+     "denied_rate": 0.34269662921348315,
+     "marginal_cov": 0.7303370786516854,
+     "marginal_size": 2.752808988764045,
+     "mondrian_cov": 0.4747191011235955,
+     "mondrian_size": 14.308988764044944
+    },
+    "18492": {
+     "n": 279,
+     "denied_rate": 0.15412186379928317,
+     "marginal_cov": 0.8637992831541219,
+     "marginal_size": 1.6057347670250897,
+     "mondrian_cov": 0.8853046594982079,
+     "mondrian_size": 13.021505376344086
+    },
+    "19930": {
+     "n": 300,
+     "denied_rate": 0.09666666666666666,
+     "marginal_cov": 0.91,
+     "marginal_size": 1.37,
+     "mondrian_cov": 0.97,
+     "mondrian_size": 12.09
+    },
+    "25448": {
+     "n": 208,
+     "denied_rate": 0.14423076923076922,
+     "marginal_cov": 0.8653846153846154,
+     "marginal_size": 1.5817307692307692,
+     "mondrian_cov": 0.875,
+     "mondrian_size": 13.745192307692308
+    },
+    "26197": {
+     "n": 226,
+     "denied_rate": 0.10619469026548672,
+     "marginal_cov": 0.915929203539823,
+     "marginal_size": 1.5309734513274336,
+     "mondrian_cov": 0.9469026548672567,
+     "mondrian_size": 13.353982300884956
+    },
+    "27979": {
+     "n": 206,
+     "denied_rate": 0.13592233009708737,
+     "marginal_cov": 0.9029126213592233,
+     "marginal_size": 1.5485436893203883,
+     "mondrian_cov": 0.8446601941747572,
+     "mondrian_size": 14.009708737864077
+    },
+    "43917": {
+     "n": 1559,
+     "denied_rate": 0.028864656831302116,
+     "marginal_cov": 0.9730596536241181,
+     "marginal_size": 1.0461834509300834,
+     "mondrian_cov": 0.9839640795381654,
+     "mondrian_size": 6.875561257216164
+    },
+    "54952": {
+     "n": 251,
+     "denied_rate": 0.13545816733067728,
+     "marginal_cov": 0.8924302788844621,
+     "marginal_size": 1.6294820717131475,
+     "mondrian_cov": 0.8884462151394422,
+     "mondrian_size": 14.071713147410359
+    },
+    "60054": {
+     "n": 547,
+     "denied_rate": 0.09323583180987204,
+     "marginal_cov": 0.9122486288848263,
+     "marginal_size": 1.206581352833638,
+     "mondrian_cov": 0.9780621572212066,
+     "mondrian_size": 11.542961608775137
+    },
+    "60143": {
+     "n": 297,
+     "denied_rate": 0.2222222222222222,
+     "marginal_cov": 0.8249158249158249,
+     "marginal_size": 1.8451178451178452,
+     "mondrian_cov": 0.8821548821548821,
+     "mondrian_size": 14.114478114478114
+    },
+    "61101": {
+     "n": 279,
+     "denied_rate": 0.12544802867383512,
+     "marginal_cov": 0.8924731182795699,
+     "marginal_size": 1.4229390681003584,
+     "mondrian_cov": 0.946236559139785,
+     "mondrian_size": 13.422939068100359
+    },
+    "61532": {
+     "n": 282,
+     "denied_rate": 0.15602836879432624,
+     "marginal_cov": 0.8581560283687943,
+     "marginal_size": 1.2907801418439717,
+     "mondrian_cov": 0.9468085106382979,
+     "mondrian_size": 13.124113475177305
+    },
+    "61856": {
+     "n": 280,
+     "denied_rate": 0.25357142857142856,
+     "marginal_cov": 0.7857142857142857,
+     "marginal_size": 2.164285714285714,
+     "mondrian_cov": 0.7892857142857143,
+     "mondrian_size": 14.742857142857142
+    },
+    "62308": {
+     "n": 539,
+     "denied_rate": 0.08348794063079777,
+     "marginal_cov": 0.9332096474953617,
+     "marginal_size": 1.3246753246753247,
+     "mondrian_cov": 0.961038961038961,
+     "mondrian_size": 12.241187384044528
+    },
+    "67617": {
+     "n": 257,
+     "denied_rate": 0.1245136186770428,
+     "marginal_cov": 0.8871595330739299,
+     "marginal_size": 1.3657587548638133,
+     "mondrian_cov": 0.9105058365758755,
+     "mondrian_size": 13.319066147859923
+    },
+    "69517": {
+     "n": 249,
+     "denied_rate": 0.23293172690763053,
+     "marginal_cov": 0.8072289156626506,
+     "marginal_size": 1.7951807228915662,
+     "mondrian_cov": 0.8755020080321285,
+     "mondrian_size": 14.449799196787149
+    },
+    "70919": {
+     "n": 209,
+     "denied_rate": 0.11004784688995216,
+     "marginal_cov": 0.9090909090909091,
+     "marginal_size": 1.430622009569378,
+     "mondrian_cov": 0.9090909090909091,
+     "mondrian_size": 13.119617224880383
+    },
+    "83211": {
+     "n": 262,
+     "denied_rate": 0.12213740458015267,
+     "marginal_cov": 0.9045801526717557,
+     "marginal_size": 1.3931297709923665,
+     "mondrian_cov": 0.9694656488549618,
+     "mondrian_size": 12.583969465648854
+    },
+    "87726": {
+     "n": 807,
+     "denied_rate": 0.09045848822800495,
+     "marginal_cov": 0.9206939281288724,
+     "marginal_size": 1.3469640644361833,
+     "mondrian_cov": 0.952912019826518,
+     "mondrian_size": 12.371747211895912
+    },
+    "91091": {
+     "n": 248,
+     "denied_rate": 0.15725806451612903,
+     "marginal_cov": 0.8588709677419355,
+     "marginal_size": 1.4153225806451613,
+     "mondrian_cov": 0.9314516129032258,
+     "mondrian_size": 14.068548387096774
+    },
+    "99624": {
+     "n": 231,
+     "denied_rate": 0.08225108225108226,
+     "marginal_cov": 0.9264069264069265,
+     "marginal_size": 1.1428571428571428,
+     "mondrian_cov": 0.974025974025974,
+     "mondrian_size": 9.87012987012987
+    },
+    "other": {
+     "n": 6708,
+     "denied_rate": 0.13506261180679785,
+     "marginal_cov": 0.8878950506857484,
+     "marginal_size": 1.62984496124031,
+     "mondrian_cov": 0.8943053070960048,
+     "mondrian_size": 13.761926058437686
+    }
+   }
+  },
+  {
+   "client": "hospital_c",
+   "seed": 1,
+   "n_cal": 2500,
+   "n_test": 10000,
+   "marginal": {
+    "coverage": 0.9037,
+    "set_size": 0.9952,
+    "empty_sets": 0.0053,
+    "coverage_denied": 0.024471635150166853,
+    "coverage_default": 0.9905504889572574
+   },
+   "mondrian": {
+    "coverage": 0.9109,
+    "set_size": 12.7983,
+    "empty_sets": 0.0,
+    "coverage_denied": 0.917686318131257,
+    "coverage_default": 0.9102296450939458
+   },
+   "payers": {
+    "02423": {
+     "n": 271,
+     "denied_rate": 0.04428044280442804,
+     "marginal_cov": 0.9520295202952029,
+     "marginal_size": 1.0,
+     "mondrian_cov": 0.981549815498155,
+     "mondrian_size": 7.830258302583026
+    },
+    "07420": {
+     "n": 243,
+     "denied_rate": 0.08641975308641975,
+     "marginal_cov": 0.897119341563786,
+     "marginal_size": 0.9876543209876543,
+     "mondrian_cov": 0.8148148148148148,
+     "mondrian_size": 12.806584362139917
+    },
+    "18858": {
+     "n": 374,
+     "denied_rate": 0.06684491978609626,
+     "marginal_cov": 0.93048128342246,
+     "marginal_size": 1.0,
+     "mondrian_cov": 0.9545454545454546,
+     "mondrian_size": 13.056149732620321
+    },
+    "25814": {
+     "n": 539,
+     "denied_rate": 0.10018552875695733,
+     "marginal_cov": 0.8979591836734694,
+     "marginal_size": 1.0018552875695732,
+     "mondrian_cov": 0.9443413729128015,
+     "mondrian_size": 12.122448979591837
+    },
+    "32345": {
+     "n": 243,
+     "denied_rate": 0.0823045267489712,
+     "marginal_cov": 0.9176954732510288,
+     "marginal_size": 1.0,
+     "mondrian_cov": 0.897119341563786,
+     "mondrian_size": 13.54320987654321
+    },
+    "38058": {
+     "n": 324,
+     "denied_rate": 0.08333333333333333,
+     "marginal_cov": 0.9166666666666666,
+     "marginal_size": 0.9938271604938271,
+     "mondrian_cov": 0.9444444444444444,
+     "mondrian_size": 13.197530864197532
+    },
+    "41469": {
+     "n": 432,
+     "denied_rate": 0.16898148148148148,
+     "marginal_cov": 0.8148148148148148,
+     "marginal_size": 0.9930555555555556,
+     "mondrian_cov": 0.8518518518518519,
+     "mondrian_size": 13.38425925925926
+    },
+    "43212": {
+     "n": 466,
+     "denied_rate": 0.07081545064377683,
+     "marginal_cov": 0.9313304721030042,
+     "marginal_size": 1.0,
+     "mondrian_cov": 0.9463519313304721,
+     "mondrian_size": 12.67596566523605
+    },
+    "47716": {
+     "n": 592,
+     "denied_rate": 0.19256756756756757,
+     "marginal_cov": 0.785472972972973,
+     "marginal_size": 0.9763513513513513,
+     "mondrian_cov": 0.706081081081081,
+     "mondrian_size": 14.077702702702704
+    },
+    "60054": {
+     "n": 564,
+     "denied_rate": 0.06205673758865248,
+     "marginal_cov": 0.9343971631205674,
+     "marginal_size": 0.9964539007092199,
+     "mondrian_cov": 0.9556737588652482,
+     "mondrian_size": 12.585106382978724
+    },
+    "61101": {
+     "n": 276,
+     "denied_rate": 0.09420289855072464,
+     "marginal_cov": 0.8985507246376812,
+     "marginal_size": 1.0,
+     "mondrian_cov": 0.927536231884058,
+     "mondrian_size": 12.83695652173913
+    },
+    "62308": {
+     "n": 445,
+     "denied_rate": 0.060674157303370786,
+     "marginal_cov": 0.9393258426966292,
+     "marginal_size": 1.0,
+     "mondrian_cov": 0.9797752808988764,
+     "mondrian_size": 11.530337078651685
+    },
+    "70892": {
+     "n": 446,
+     "denied_rate": 0.08744394618834081,
+     "marginal_cov": 0.9013452914798207,
+     "marginal_size": 0.9887892376681614,
+     "mondrian_cov": 0.8094170403587444,
+     "mondrian_size": 14.26457399103139
+    },
+    "87726": {
+     "n": 766,
+     "denied_rate": 0.06005221932114883,
+     "marginal_cov": 0.9399477806788512,
+     "marginal_size": 1.0,
+     "mondrian_cov": 0.9856396866840731,
+     "mondrian_size": 11.801566579634464
+    },
+    "99624": {
+     "n": 236,
+     "denied_rate": 0.05508474576271186,
+     "marginal_cov": 0.9449152542372882,
+     "marginal_size": 1.0,
+     "mondrian_cov": 0.9703389830508474,
+     "mondrian_size": 12.525423728813559
+    },
+    "other": {
+     "n": 3783,
+     "denied_rate": 0.08828971715569654,
+     "marginal_cov": 0.9040444091990484,
+     "marginal_size": 0.9947131905894793,
+     "mondrian_cov": 0.9125033042558816,
+     "mondrian_size": 13.114459423737774
+    }
+   }
+  },
+  {
+   "client": "hospital_c",
+   "seed": 2,
+   "n_cal": 2500,
+   "n_test": 10000,
+   "marginal": {
+    "coverage": 0.905,
+    "set_size": 1.0069,
+    "empty_sets": 0.0023,
+    "coverage_denied": 0.027808676307007785,
+    "coverage_default": 0.9916492693110647
+   },
+   "mondrian": {
+    "coverage": 0.9009,
+    "set_size": 13.4331,
+    "empty_sets": 0.0,
+    "coverage_denied": 0.92880978865406,
+    "coverage_default": 0.8981430612020657
+   },
+   "payers": {
+    "02423": {
+     "n": 271,
+     "denied_rate": 0.04428044280442804,
+     "marginal_cov": 0.955719557195572,
+     "marginal_size": 1.0,
+     "mondrian_cov": 0.981549815498155,
+     "mondrian_size": 8.841328413284133
+    },
+    "07420": {
+     "n": 243,
+     "denied_rate": 0.08641975308641975,
+     "marginal_cov": 0.9053497942386831,
+     "marginal_size": 1.008230452674897,
+     "mondrian_cov": 0.8148148148148148,
+     "mondrian_size": 13.720164609053498
+    },
+    "18858": {
+     "n": 374,
+     "denied_rate": 0.06684491978609626,
+     "marginal_cov": 0.9358288770053476,
+     "marginal_size": 1.0080213903743316,
+     "mondrian_cov": 0.9625668449197861,
+     "mondrian_size": 13.925133689839573
+    },
+    "25814": {
+     "n": 539,
+     "denied_rate": 0.10018552875695733,
+     "marginal_cov": 0.8942486085343229,
+     "marginal_size": 1.0092764378478665,
+     "mondrian_cov": 0.9276437847866419,
+     "mondrian_size": 12.797773654916512
+    },
+    "32345": {
+     "n": 243,
+     "denied_rate": 0.0823045267489712,
+     "marginal_cov": 0.9176954732510288,
+     "marginal_size": 1.0041152263374487,
+     "mondrian_cov": 0.8888888888888888,
+     "mondrian_size": 14.004115226337449
+    },
+    "38058": {
+     "n": 324,
+     "denied_rate": 0.08333333333333333,
+     "marginal_cov": 0.9135802469135802,
+     "marginal_size": 1.0,
+     "mondrian_cov": 0.9351851851851852,
+     "mondrian_size": 13.54320987654321
+    },
+    "41469": {
+     "n": 432,
+     "denied_rate": 0.16898148148148148,
+     "marginal_cov": 0.8194444444444444,
+     "marginal_size": 1.0393518518518519,
+     "mondrian_cov": 0.7546296296296297,
+     "mondrian_size": 14.023148148148149
+    },
+    "43212": {
+     "n": 466,
+     "denied_rate": 0.07081545064377683,
+     "marginal_cov": 0.9291845493562232,
+     "marginal_size": 1.0042918454935623,
+     "mondrian_cov": 0.9463519313304721,
+     "mondrian_size": 13.087982832618026
+    },
+    "47716": {
+     "n": 592,
+     "denied_rate": 0.19256756756756757,
+     "marginal_cov": 0.7787162162162162,
+     "marginal_size": 1.010135135135135,
+     "mondrian_cov": 0.5692567567567568,
+     "mondrian_size": 14.630067567567568
+    },
+    "60054": {
+     "n": 564,
+     "denied_rate": 0.06205673758865248,
+     "marginal_cov": 0.9361702127659575,
+     "marginal_size": 1.00354609929078,
+     "mondrian_cov": 0.9468085106382979,
+     "mondrian_size": 13.328014184397164
+    },
+    "61101": {
+     "n": 276,
+     "denied_rate": 0.09420289855072464,
+     "marginal_cov": 0.9057971014492754,
+     "marginal_size": 1.0,
+     "mondrian_cov": 0.9202898550724637,
+     "mondrian_size": 13.985507246376812
+    },
+    "62308": {
+     "n": 445,
+     "denied_rate": 0.060674157303370786,
+     "marginal_cov": 0.9393258426966292,
+     "marginal_size": 1.002247191011236,
+     "mondrian_cov": 0.9752808988764045,
+     "mondrian_size": 12.251685393258427
+    },
+    "70892": {
+     "n": 446,
+     "denied_rate": 0.08744394618834081,
+     "marginal_cov": 0.9192825112107623,
+     "marginal_size": 1.0044843049327354,
+     "mondrian_cov": 0.8721973094170403,
+     "mondrian_size": 14.5695067264574
+    },
+    "87726": {
+     "n": 766,
+     "denied_rate": 0.06005221932114883,
+     "marginal_cov": 0.9386422976501305,
+     "marginal_size": 1.0013054830287207,
+     "mondrian_cov": 0.9778067885117493,
+     "mondrian_size": 12.407310704960835
+    },
+    "99624": {
+     "n": 236,
+     "denied_rate": 0.05508474576271186,
+     "marginal_cov": 0.9449152542372882,
+     "marginal_size": 1.0042372881355932,
+     "mondrian_cov": 0.9449152542372882,
+     "mondrian_size": 13.228813559322035
+    },
+    "other": {
+     "n": 3783,
+     "denied_rate": 0.08828971715569654,
+     "marginal_cov": 0.9051017710811525,
+     "marginal_size": 1.006872852233677,
+     "mondrian_cov": 0.9196404969600845,
+     "mondrian_size": 13.727993655828707
+    }
+   }
+  },
+  {
+   "client": "hospital_c",
+   "seed": 3,
+   "n_cal": 2500,
+   "n_test": 10000,
+   "marginal": {
+    "coverage": 0.9018,
+    "set_size": 0.9986,
+    "empty_sets": 0.0045,
+    "coverage_denied": 0.024471635150166853,
+    "coverage_default": 0.9884628062850236
+   },
+   "mondrian": {
+    "coverage": 0.8854,
+    "set_size": 12.1285,
+    "empty_sets": 0.0,
+    "coverage_denied": 0.9032258064516129,
+    "coverage_default": 0.8836391605318097
+   },
+   "payers": {
+    "02423": {
+     "n": 271,
+     "denied_rate": 0.04428044280442804,
+     "marginal_cov": 0.955719557195572,
+     "marginal_size": 1.0,
+     "mondrian_cov": 0.981549815498155,
+     "mondrian_size": 8.346863468634686
+    },
+    "07420": {
+     "n": 243,
+     "denied_rate": 0.08641975308641975,
+     "marginal_cov": 0.9012345679012346,
+     "marginal_size": 0.9917695473251029,
+     "mondrian_cov": 0.7901234567901234,
+     "mondrian_size": 12.205761316872428
+    },
+    "18858": {
+     "n": 374,
+     "denied_rate": 0.06684491978609626,
+     "marginal_cov": 0.93048128342246,
+     "marginal_size": 0.9973262032085561,
+     "mondrian_cov": 0.9491978609625669,
+     "mondrian_size": 12.254010695187166
+    },
+    "25814": {
+     "n": 539,
+     "denied_rate": 0.10018552875695733,
+     "marginal_cov": 0.8905380333951762,
+     "marginal_size": 1.0092764378478665,
+     "mondrian_cov": 0.8738404452690167,
+     "mondrian_size": 11.220779220779221
+    },
+    "32345": {
+     "n": 243,
+     "denied_rate": 0.0823045267489712,
+     "marginal_cov": 0.9012345679012346,
+     "marginal_size": 0.9958847736625515,
+     "mondrian_cov": 0.8600823045267489,
+     "mondrian_size": 12.691358024691358
+    },
+    "38058": {
+     "n": 324,
+     "denied_rate": 0.08333333333333333,
+     "marginal_cov": 0.9135802469135802,
+     "marginal_size": 1.0,
+     "mondrian_cov": 0.9135802469135802,
+     "mondrian_size": 11.944444444444445
+    },
+    "41469": {
+     "n": 432,
+     "denied_rate": 0.16898148148148148,
+     "marginal_cov": 0.8148148148148148,
+     "marginal_size": 0.9976851851851852,
+     "mondrian_cov": 0.7939814814814815,
+     "mondrian_size": 12.842592592592593
+    },
+    "43212": {
+     "n": 466,
+     "denied_rate": 0.07081545064377683,
+     "marginal_cov": 0.9227467811158798,
+     "marginal_size": 0.9978540772532188,
+     "mondrian_cov": 0.9034334763948498,
+     "mondrian_size": 11.721030042918455
+    },
+    "47716": {
+     "n": 592,
+     "denied_rate": 0.19256756756756757,
+     "marginal_cov": 0.7905405405405406,
+     "marginal_size": 0.9915540540540541,
+     "mondrian_cov": 0.5827702702702703,
+     "mondrian_size": 13.66554054054054
+    },
+    "60054": {
+     "n": 564,
+     "denied_rate": 0.06205673758865248,
+     "marginal_cov": 0.9326241134751773,
+     "marginal_size": 0.99822695035461,
+     "mondrian_cov": 0.9166666666666666,
+     "mondrian_size": 12.25177304964539
+    },
+    "61101": {
+     "n": 276,
+     "denied_rate": 0.09420289855072464,
+     "marginal_cov": 0.8985507246376812,
+     "marginal_size": 1.0036231884057971,
+     "mondrian_cov": 0.8876811594202898,
+     "mondrian_size": 12.554347826086957
+    },
+    "62308": {
+     "n": 445,
+     "denied_rate": 0.060674157303370786,
+     "marginal_cov": 0.9348314606741573,
+     "marginal_size": 1.0,
+     "mondrian_cov": 0.9730337078651685,
+     "mondrian_size": 11.15056179775281
+    },
+    "70892": {
+     "n": 446,
+     "denied_rate": 0.08744394618834081,
+     "marginal_cov": 0.9080717488789237,
+     "marginal_size": 1.0,
+     "mondrian_cov": 0.820627802690583,
+     "mondrian_size": 13.52017937219731
+    },
+    "87726": {
+     "n": 766,
+     "denied_rate": 0.06005221932114883,
+     "marginal_cov": 0.9347258485639687,
+     "marginal_size": 0.9973890339425587,
+     "mondrian_cov": 0.9530026109660574,
+     "mondrian_size": 11.385117493472585
+    },
+    "99624": {
+     "n": 236,
+     "denied_rate": 0.05508474576271186,
+     "marginal_cov": 0.9449152542372882,
+     "marginal_size": 1.0042372881355932,
+     "mondrian_cov": 0.961864406779661,
+     "mondrian_size": 11.80084745762712
+    },
+    "other": {
+     "n": 3783,
+     "denied_rate": 0.08828971715569654,
+     "marginal_cov": 0.9021940259053661,
+     "marginal_size": 0.9981496167063177,
+     "mondrian_cov": 0.908802537668517,
+     "mondrian_size": 12.29156753899022
+    }
+   }
+  }
+ ]
+}

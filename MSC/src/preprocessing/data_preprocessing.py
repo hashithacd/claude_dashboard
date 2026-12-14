@@ -228,9 +228,11 @@ class DataPreprocessor:
                     # Transform only
                     if col in self.label_encoders:
                         le = self.label_encoders[col]
-                        # Handle unseen labels
-                        df_encoded[f'{col}_encoded'] = df_encoded[col].apply(
-                            lambda x: le.transform([str(x)])[0] if str(x) in le.classes_ else -1
+                        # Handle unseen labels (dictionary lookup; same codes as
+                        # le.transform for known labels, -1 for unseen ones)
+                        lookup = {c: i for i, c in enumerate(le.classes_)}
+                        df_encoded[f'{col}_encoded'] = (
+                            df_encoded[col].astype(str).map(lookup).fillna(-1).astype(int)
                         )
                     else:
                         logger.warning(f"No encoder found for {col}")

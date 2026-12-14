@@ -181,6 +181,39 @@ Centralised (all counts pooled) & 0.260 & 0.435 & 0.684 & 0.395 & 0.209 & 0.414 
 
 Four further points. First, suppressing small counts removes most of the federated gain: with counts below 5 suppressed the small-carrier hit@3 falls from 0.413 to 0.384, and with counts below 20 suppressed to 0.369, close to the local 0.363. The small counts are exactly the information that helps small carriers, so protecting them costs the benefit. Second, adding Laplace noise to the observed cells did not reduce the scores. This should not be read as a privacy result. The noise is small relative to most counts, and it does not hide which cells are non-zero. Third, the carrier similarity gives a small gain on its own (small-carrier hit@3 from 0.363 to 0.374 with 30 neighbours) and none beyond the federated counts (0.405 against 0.413), so I regard it as optional. Fourth, the centralised arm has the best result on rare reasons (0.209) and the best action hit@3 (0.845), and the lowest overall reason hit@3 (0.435), because pooling the diagnosis and provider context of hospitals that differ lets the other hospitals' behaviour overwhelm the local one for common reasons. Sharing only carrier-level counts keeps the common reasons and captures part of the benefit for the rare ones.
 
+\section{Conformal sets for the graph}
+\label{sec:res-kg-conformal}
+
+Section~\ref{sec:design-conformal} describes conformal sets as a way to output a set of reason codes. I evaluated them for the local graph and for the graph with the shared counts. The validation window of each hospital is split in two chronological halves. The first half tunes the smoothing $m$, and the second half, with between 1{,}236 and 5{,}278 claims, is used only to calibrate the threshold $\hat{q}$ for a target coverage of 0.90. The score is one minus the probability of the true label. A label never seen in training gets probability zero and so score one, and it can never be output, so claims with such a label can never be covered.
+
+Table~\ref{tab:res-kg-conf} gives the means over the five hospitals. The coverage on the test window is below the target for every arm and task: 0.84 for reasons and 0.86 for actions, in each hospital between 0.83 and 0.88. The shortfall has two likely causes that I did not separate. The first is the unseen labels, which are part of the test claims and are never covered. The second is the shift in time, since the threshold is calibrated on the window before the test window and the exchangeability that the guarantee needs does not hold. The sets are also large for reasons. The average set has 20 of the codes, about the same with and without the shared counts (19.3 against 20.3), where the best single suggestion is right on 25\% of the claims (Table~\ref{tab:res-fed}), so a set that has to reach 0.90 is not a short list that a person can read. For actions the average set has three of the categories, which is usable.
+
+\begin{table}[!htb]
+\caption[Conformal sets for the graph]{Conformal sets for the graph with a target coverage of 0.90. Mean over the five hospitals. Coverage by carrier size is for the reason task and the local graph, with the share of test claims in each group.}
+\label{tab:res-kg-conf}
+\centering
+\small
+\begin{tabular}{l l r r}
+\hline
+Task and graph & Group & Coverage & Average set size \\
+\hline
+Reason, local & All claims & 0.843 & 20.3 \\
+Reason, federated & All claims & 0.845 & 19.3 \\
+Action, local & All claims & 0.858 & 3.0 \\
+Action, federated & All claims & 0.861 & 3.0 \\
+\hline
+Reason, local & Carrier unseen (1.8\%) & 0.749 & 42.8 \\
+ & 1 to 9 training claims (5.5\%) & 0.807 & 37.1 \\
+ & 10 to 99 training claims (16.2\%) & 0.831 & 22.5 \\
+ & 100 to 999 training claims (35.6\%) & 0.860 & 18.6 \\
+ & 1000 or more training claims (40.9\%) & 0.842 & 19.3 \\
+\hline
+\end{tabular}
+\uomnote{Source: conformal runs on the graph. One run per hospital and arm.}
+\end{table}
+
+By carrier size the pattern is the one the graph itself shows. Coverage is lowest where the carrier has few or no training claims (0.75 for unseen carriers and 0.81 for carriers with 1 to 9 claims), and for those claims the sets are also the largest (43 and 37 codes), so the sets are wide exactly where the information is scarce. The shared counts move the unseen and the smallest groups up by 0.01 to 0.03 and shrink their sets, which is the effect of Section~\ref{sec:res-federated} seen through the sets. I conclude that conformal sets for the graph give honest sets for actions and for common carriers, that they do not reach their coverage target on a later window, and that I would not quote 0.90 for them. A calibration that recalibrates on a window closer to the test window, or by carrier-size group, would be the next step and I have not tried it.
+
 \section{Examples of the evidence a suggestion carries}
 \label{sec:res-examples}
 

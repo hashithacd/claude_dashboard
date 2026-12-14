@@ -26,6 +26,26 @@ from federation.privacy import privatize_delta
 logger = logging.getLogger(__name__)
 
 
+def _validation_metrics(network, encoded_val, y_val) -> Dict:
+    """Cross-entropy loss and accuracy of the client's embedding network on its validation split."""
+    import tensorflow as tf
+    probs = network.model(encoded_val, training=False).numpy()
+    y = np.asarray(y_val).astype(int)
+    loss = float(tf.keras.losses.SparseCategoricalCrossentropy()(y, probs))
+    pred = probs.argmax(axis=1)
+    from sklearn.metrics import f1_score
+    return {
+        'val_loss': loss,
+        'val_accuracy': float((pred == y).mean()),
+        'val_macro_f1': float(f1_score(y, pred, average='macro', zero_division=0)),
+    }
+
+
+# Preprocessed splits per client. The data does not change between rounds, and the
+# categorical encoding of a client's frame is the slowest step, so it is done once per process.
+_DATA_CACHE: Dict[str, tuple] = {}
+
+
 def _local_training_round(
     client_id: str,
     global_trunk_weights: Optional[List],
@@ -75,25 +95,29 @@ def _local_training_round(
     # 1. Load client data
     # ------------------------------------------------------------------
     try:
-        from preprocessing.data_preprocessing import DataPreprocessor
+        if client_id in _DATA_CACHE:
+            df_processed, X_train, X_val, y_train, y_val = _DATA_CACHE[client_id]
+        else:
+            from preprocessing.data_preprocessing import DataPreprocessor
 
-        preprocessor = DataPreprocessor(client_id=client_id)
-        df_raw = preprocessor.load_data_from_database()
+            preprocessor = DataPreprocessor(client_id=client_id)
+            df_raw = preprocessor.load_data_from_database()
 
-        if len(df_raw) == 0:
-            logger.warning(f"[FL Client {client_id}] No data in database — skipping round")
-            return None
+            if len(df_raw) == 0:
+                logger.warning(f"[FL Client {client_id}] No data in database — skipping round")
+                return None
 
-        # Reuse the scaler/encoders fitted during local training
-        try:
-            preprocessor.load_preprocessor()
-            fit_preproc = False
-        except FileNotFoundError:
-            fit_preproc = True
-        df_processed = preprocessor.preprocess_pipeline(df_raw, fit=fit_preproc)
-        X_train, X_val, _, y_train, y_val, _ = preprocessor.prepare_training_data(
-            df_processed
-        )
+            # Reuse the scaler/encoders fitted during local training
+            try:
+                preprocessor.load_preprocessor()
+                fit_preproc = False
+            except FileNotFoundError:
+                fit_preproc = True
+            df_processed = preprocessor.preprocess_pipeline(df_raw, fit=fit_preproc)
+            X_train, X_val, _, y_train, y_val, _ = preprocessor.prepare_training_data(
+                df_processed
+            )
+            _DATA_CACHE[client_id] = (df_processed, X_train, X_val, y_train, y_val)
         n_samples = len(X_train)
         logger.info(f"[FL Client {client_id}] Loaded {n_samples} training samples")
 
@@ -147,6 +171,13 @@ def _local_training_round(
         df_processed.loc[X_val.index]
     )
 
+    # Validation of the model as received (global trunk injected, local embeddings and head)
+    val_before = _validation_metrics(ep.embedding_network, encoded_val, y_val)
+    logger.info(
+        f"[FL Client {client_id}] Validation before local training: "
+        f"loss={val_before['val_loss']:.4f} acc={val_before['val_accuracy']:.4f}"
+    )
+
     # ------------------------------------------------------------------
     # 5. FedProx local training
     # ------------------------------------------------------------------
@@ -159,6 +190,12 @@ def _local_training_round(
         global_trunk_weights=global_trunk_weights,   # None on first round → no proximal term
         n_epochs=n_local_epochs,
         mu=mu,
+    )
+
+    val_after = _validation_metrics(ep.embedding_network, encoded_val, y_val)
+    logger.info(
+        f"[FL Client {client_id}] Validation after local training: "
+        f"loss={val_after['val_loss']:.4f} acc={val_after['val_accuracy']:.4f}"
     )
 
     # Persist updated model back to client's local storage
@@ -198,6 +235,9 @@ def _local_training_round(
         'client_id': client_id,
         'weight_delta': delta,
         'n_samples': n_samples,
+        'val_before': val_before,
+        'val_after': val_after,
+        'delta_norm': float(delta_norm),
     }
 
 

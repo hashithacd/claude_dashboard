@@ -255,8 +255,23 @@ class FederationServer:
             'n_successful': n_success,
             'clients': selected,
             'global_trunk_norm': trunk_l2_norm(self.global_trunk_weights),
+            'mu': self.mu,
+            'dp_enabled': self.dp_enabled,
+            'dp_epsilon': self.dp_epsilon if self.dp_enabled else None,
+            'client_metrics': {
+                r['client_id']: {
+                    'n_samples': r['n_samples'],
+                    'delta_norm': r.get('delta_norm'),
+                    'val_before': r.get('val_before'),
+                    'val_after': r.get('val_after'),
+                }
+                for r in client_results if r is not None
+            },
         }
         self.round_history.append(round_metrics)
+        # Keep the history on disk after every round so an interrupted run still leaves a log
+        with open(self.global_model_dir / 'federation_history.pkl', 'wb') as f:
+            pickle.dump(self.round_history, f)
 
         logger.info(
             f"Round {round_num} done — "

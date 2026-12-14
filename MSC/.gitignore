@@ -1,12 +1,49 @@
+# Environments / caches / IDE
 .venv/
-src/.venv/
+**/.venv/
 __pycache__/
 *.pyc
-src/data/
+.idea/
+.vscode/
+.env
+.env.*
+
+# Data, models, logs (kept local)
+src/data/*
+!src/data/input/
+src/data/input/*
+!src/data/input/claims_input.csv
 src/logs/
-thesis_template/.git/
-*.aux
+*.db
+*.pkl
+*.keras
+*.h5
+*.csv
+!src/data/input/claims_input.csv
 *.log
+
+# LaTeX build files
+*.aux
 *.out
 *.toc
+*.bbl
+*.blg
+
+# Thesis, proposal and documents (kept local)
+thesis/
 thesis_template/
+tools/
+/*.pdf
+/*.pptx
+/*.docx
+/*.zip
+/*.tex
+/*.bib
+*.md
+!README.md
+
+# Scratch / debug scripts
+debug_*.py
+check_*.py
+regress_*.py
+simple_*test*.py

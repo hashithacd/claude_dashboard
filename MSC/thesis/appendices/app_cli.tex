@@ -18,9 +18,12 @@ Sub-command & Purpose and options \\
 \texttt{list-clients} & List the clients that have trained models. \\
 \texttt{federated-train} & Run federated rounds across clients. Options: \texttt{--clients} (comma-separated, required), \texttt{--rounds}, \texttt{--local-epochs}, \texttt{--client-fraction}, \texttt{--fedprox-mu}, \texttt{--epsilon} (switches the noise option on), \texttt{--delta}, \texttt{--dp-max-norm}, \texttt{--retrain-classifiers}. \\
 \texttt{fl-experiment} & Compare isolated baselines with federated training. Options: \texttt{--clients} (required), \texttt{--rounds} (default 10), \texttt{--local-epochs} (default 5), \texttt{--ablation} (sweep over $\mu$ and $\varepsilon$), \texttt{--output-dir} (default: the folder for experiment outputs). \\
+\texttt{kg-evaluate} & Knowledge graph: chronological evaluation of the drill-down paths for each hospital (Chapter~\ref{ch:results}). Options: \texttt{--client-id}, \texttt{--top-states} (default 5, the number of subscriber states used as hospitals), \texttt{--out}. \\
+\texttt{kg-federated} & Knowledge graph: local, similar-carrier, federated and centralised graphs compared (Section~\ref{sec:res-federated}). Same options as \texttt{kg-evaluate}. \\
+\texttt{kg-conformal} & Knowledge graph: conformal sets with coverage by carrier size (Section~\ref{sec:res-kg-conformal}). Options: \texttt{--client-id}, \texttt{--top-states}. \\
 \hline
 \end{tabularx}
-\uomnote{Source: the argument parser of the program. The common option \texttt{--log-file} names the log file. \texttt{fl-experiment} was not run for this dissertation.}
+\uomnote{Source: the argument parser of the program. The common option \texttt{--log-file} names the log file. The \texttt{kg-} commands run the evaluations of the final method. \texttt{fl-experiment} was not run for this dissertation; the federated runs of Section~\ref{sec:fl-rerun} used a script that does the same steps with validation logging.}
 \end{table}
 
 \begin{table}[!htb]

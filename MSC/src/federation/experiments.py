@@ -44,6 +44,7 @@ def evaluate_client_test_set(client_id: str) -> Dict:
             logger.warning(f"[Eval {client_id}] No data in database")
             return None
 
+        preprocessor.load_preprocessor()          # fitted scaler and encoders of the client
         df_proc = preprocessor.preprocess_pipeline(df, fit=False)
         X_train, X_val, X_test, y_train, y_val, y_test = \
             preprocessor.prepare_training_data(df_proc)
