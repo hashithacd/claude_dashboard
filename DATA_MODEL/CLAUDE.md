@@ -49,6 +49,7 @@ analysis/
 7. **Data window:** every Parquet dataset holds the last 3 months (`backfill_days: 92` in `analysis/datasets.json`); state the actual available range when it is shorter.
 9. **S3 pages and Textract (approved 2026-11-09):** split page PDFs are patient documents. `analysis/textract/` reads them from S3 read-only (credentials only in `config/env.prod`, placeholders `AWS_*` / `S3_BUCKET_NAME`, never printed), stores them in git-ignored `analysis/data/s3_pages/`, and reports only presence flags, counts and confidences. Never print or summarise page content or extracted text in the conversation (on request, `run_textract.py --extract` writes the exact extracted data to git-ignored `analysis/data/textract_extract/` for the user to open, 2026-11-09); Textract calls cost money, so run only with `--yes` and a stated page limit.
 8. **Mark certainty.** Table access or relationships inferred from names or heuristics are labelled *inferred* or *unverified*.
+10. **Project scope (git):** the git root is `TEST_ALL`, shared with unrelated projects (`CLAIM_VIEWER`, `HL7`, `HTRx`, `TEST ALL`, ...). Work only inside `DATA_MODEL/`. Never stage, commit, push, edit or read anything outside it. Stage by explicit path under `DATA_MODEL/` (never `git add -A`, `.` from the root or `commit -a`), run `git diff --cached --name-only` before every commit, and unstage anything outside `DATA_MODEL/` first. Never touch other projects' staged files, secrets or configs.
 
 ## Standard workflows (use the commands)
 | Need | Command |
