@@ -69,7 +69,7 @@ streamlit --version
 
 ```bash
 # From the src directory
-cd C:\Users\chathurangad\SGH_ALL_PROJECTS\TEST_ALL\MSC\src
+cd MSC/src
 
 # Run Streamlit
 streamlit run streamlit_app.py

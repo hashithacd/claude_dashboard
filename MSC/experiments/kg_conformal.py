@@ -81,6 +81,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--client', default='default')
     ap.add_argument('--top-states', type=int, default=5)
+    ap.add_argument('--out', default=None, help='JSON output (default: results_kg_conformal.json beside this script)')
     a = ap.parse_args()
     df = load_denied(a.client, None, top_states=a.top_states)
     frames = {s: d.sort_values('service_date', kind='stable').reset_index(drop=True) for s, d in df.groupby('subscriber_state')}
@@ -89,7 +90,7 @@ def main():
         out['runs'] += run_hospital(frames, s)
         r = [x for x in out['runs'] if x['hospital'] == s]
         print(s, ' | '.join(f"{x['arm'][:3]} {x['task'][:3]} cov {x['coverage']:.3f} size {x['set_size']:.1f}" for x in r), flush=True)
-    (Path(__file__).resolve().parent / 'results_kg_conformal.json').write_text(json.dumps(out, default=float))
+    Path(a.out or Path(__file__).resolve().parent / 'results_kg_conformal.json').write_text(json.dumps(out, default=float))
 
 
 if __name__ == '__main__':

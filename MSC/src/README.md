@@ -67,14 +67,18 @@ pip install -r requirements.txt
 ```
 
 1. Put your claims into `data/input/claims_input.csv`. The header row is already there; add one row per claim. Required columns: `claim_id, subscriber_id, payer_id, carrier_name, provider_id, procedure_code, diagnosis_code, claim_amount, service_date, submission_date, denial_status`. Optional columns: `allowed_amount, paid_amount, processed_date, place_of_service, subscriber_gender, subscriber_age, subscriber_state, service_duration, units, days_to_process, denial_category, denial_reason`.
+Instead of the template you can drop the raw extract (`.xlsx` or `.csv`) into `data/input/` with its own column names; they are mapped on load. See the README in the project folder for the details.
+
 2. Run:
 
 ```bash
 python run.py check     # packages and input file
-python run.py load      # load the CSV into the local database
-python run.py train     # train the models
+python run.py load      # load the input file into the local database
+python run.py kg        # knowledge-graph evaluations (the final method)
+python run.py train     # train the earlier carrier-clustered models
+python run.py test      # unit tests of the knowledge-graph package
 python run.py app       # open the Streamlit app
-python run.py all       # check, load and train
+python run.py all       # check, load, kg and train
 ```
 
 Use `--client-id <name>` to keep several data sets apart. The database, models and results are created under `data/` on first run and are not part of the repository.

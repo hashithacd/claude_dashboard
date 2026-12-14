@@ -495,8 +495,7 @@ Examples:
         _p = subparsers.add_parser(_name, help=_help)
         _p.add_argument('--client-id', type=str, default='default', help='Client whose denied claims are used')
         _p.add_argument('--top-states', type=int, default=5, help='Number of subscriber states used as hospitals')
-        if _name != 'kg-conformal':
-            _p.add_argument('--out', type=str, default=None, help='Write the results to this JSON file')
+        _p.add_argument('--out', type=str, default=None, help='Write the results to this JSON file')
 
     subparsers.add_parser('list-clients', help='List all clients with trained models')
 
@@ -656,7 +655,6 @@ Examples:
             if getattr(args, 'out', None):
                 forwarded += ['--out', args.out]
             if args.command == 'kg-conformal':
-                forwarded = ['--client', args.client_id, '--top-states', str(args.top_states)]
                 sys.argv = ['kg_conformal.py'] + forwarded
                 runpy.run_path(str(Path(__file__).resolve().parent.parent / 'experiments' / 'kg_conformal.py'), run_name='__main__')
             else:

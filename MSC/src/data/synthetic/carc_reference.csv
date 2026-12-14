@@ -1,0 +1,27 @@
+reason,group,code,x12_description
+CO16,CO,16,Claim/service lacks information or has submission/billing error(s)
+CO197,CO,197,Precertification/authorization/notification/pre-treatment absent
+CO50,CO,50,Non-covered: not deemed a medical necessity by the payer
+CO97,CO,97,Benefit included in payment/allowance for another service already adjudicated
+CO22,CO,22,May be covered by another payer per coordination of benefits
+CO18,CO,18,Exact duplicate claim/service
+CO109,CO,109,Claim/service not covered by this payer; must be billed to the correct payer
+CO29,CO,29,The time limit for filing has expired
+CO27,CO,27,Expenses incurred after coverage terminated
+CO31,CO,31,Patient cannot be identified as our insured
+CO204,CO,204,Service/equipment/drug not covered under the patient current benefit plan
+CO11,CO,11,The diagnosis is inconsistent with the procedure
+CO45,CO,45,Charge exceeds fee schedule/maximum allowable or contracted/legislated fee arrangement
+CO4,CO,4,Procedure code inconsistent with the modifier used or a required modifier is missing
+CO151,CO,151,Payment adjusted: information submitted does not support this many/frequency of services
+CO252,CO,252,An attachment/other documentation is required to adjudicate this claim/service
+CO242,CO,242,Services not provided by network/primary care providers
+CO96,CO,96,Non-covered charge(s)
+PR1,PR,1,Deductible amount
+CO5,CO,5,Procedure code/bill type inconsistent with the place of service
+CO167,CO,167,This (these) diagnosis(es) is (are) not covered
+CO119,CO,119,Benefit maximum for this time period or occurrence has been reached
+OA18,OA,18,Exact duplicate claim/service (other adjustment)
+PR204,PR,204,Service not covered under current benefit plan (patient responsibility)
+PR27,PR,27,Expenses incurred after coverage terminated (patient responsibility)
+CO24,CO,24,Charges covered under a capitation agreement/managed care plan

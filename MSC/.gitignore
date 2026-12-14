@@ -21,6 +21,13 @@ src/logs/
 *.csv
 !src/data/input/claims_input.csv
 *.log
+*.out
+!src/data/synthetic/
+src/data/synthetic/*
+!src/data/synthetic/carc_reference.csv
+experiments/results_*.bak.json
+experiments/results_*_seed3.json
+experiments/results_*_partial*.json
 
 # LaTeX build files
 *.aux
