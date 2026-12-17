@@ -698,7 +698,7 @@
  "fedprox_mu0.1": {
   "mu": 0.1,
   "epsilon_per_round": null,
-  "rounds_done": 4,
+  "rounds_done": 5,
   "history": [
    {
     "round": 1,
@@ -709,49 +709,49 @@
      "hospital_b",
      "hospital_a"
     ],
-    "global_trunk_norm": 24.714740753173828,
+    "global_trunk_norm": 24.718454360961914,
     "mu": 0.1,
     "dp_enabled": false,
     "dp_epsilon": null,
     "client_metrics": {
      "hospital_c": {
       "n_samples": 35000,
-      "delta_norm": 0.29663971066474915,
+      "delta_norm": 0.20777764916419983,
       "val_before": {
        "val_loss": 0.5042461156845093,
        "val_accuracy": 0.91,
        "val_macro_f1": 0.05955497382198953
       },
       "val_after": {
-       "val_loss": 0.5061806440353394,
+       "val_loss": 0.5040299892425537,
        "val_accuracy": 0.91,
        "val_macro_f1": 0.05955497382198953
       }
      },
      "hospital_b": {
       "n_samples": 56000,
-      "delta_norm": 0.3605367839336395,
+      "delta_norm": 0.2921508550643921,
       "val_before": {
-       "val_loss": 0.6550743579864502,
+       "val_loss": 0.6550742387771606,
        "val_accuracy": 0.87275,
        "val_macro_f1": 0.05825323721799493
       },
       "val_after": {
-       "val_loss": 0.6522596478462219,
+       "val_loss": 0.6581341624259949,
        "val_accuracy": 0.87275,
        "val_macro_f1": 0.05825323721799493
       }
      },
      "hospital_a": {
       "n_samples": 84000,
-      "delta_norm": 0.3472045063972473,
+      "delta_norm": 0.2766828238964081,
       "val_before": {
        "val_loss": 0.612011730670929,
        "val_accuracy": 0.8831666666666667,
        "val_macro_f1": 0.05862244446411187
       },
       "val_after": {
-       "val_loss": 0.614711582660675,
+       "val_loss": 0.6166531443595886,
        "val_accuracy": 0.8831666666666667,
        "val_macro_f1": 0.05862244446411187
       }
@@ -767,49 +767,49 @@
      "hospital_a",
      "hospital_b"
     ],
-    "global_trunk_norm": 24.728275299072266,
+    "global_trunk_norm": 24.734928131103516,
     "mu": 0.1,
     "dp_enabled": false,
     "dp_epsilon": null,
     "client_metrics": {
      "hospital_c": {
       "n_samples": 35000,
-      "delta_norm": 0.2903056740760803,
+      "delta_norm": 0.21872766315937042,
       "val_before": {
-       "val_loss": 0.5038674473762512,
+       "val_loss": 0.5055967569351196,
        "val_accuracy": 0.91,
        "val_macro_f1": 0.05955497382198953
       },
       "val_after": {
-       "val_loss": 0.5127624273300171,
+       "val_loss": 0.5124189257621765,
        "val_accuracy": 0.91,
        "val_macro_f1": 0.05955497382198953
       }
      },
      "hospital_a": {
       "n_samples": 84000,
-      "delta_norm": 0.40262097120285034,
+      "delta_norm": 0.3290987014770508,
       "val_before": {
-       "val_loss": 0.6149755716323853,
+       "val_loss": 0.6159382462501526,
        "val_accuracy": 0.8831666666666667,
        "val_macro_f1": 0.05862244446411187
       },
       "val_after": {
-       "val_loss": 0.6318666338920593,
+       "val_loss": 0.6371471881866455,
        "val_accuracy": 0.8831666666666667,
        "val_macro_f1": 0.05862244446411187
       }
      },
      "hospital_b": {
       "n_samples": 56000,
-      "delta_norm": 0.381327360868454,
+      "delta_norm": 0.3264654874801636,
       "val_before": {
-       "val_loss": 0.6503872275352478,
+       "val_loss": 0.6523171663284302,
        "val_accuracy": 0.87275,
        "val_macro_f1": 0.05825323721799493
       },
       "val_after": {
-       "val_loss": 0.6615244150161743,
+       "val_loss": 0.6683629155158997,
        "val_accuracy": 0.87275,
        "val_macro_f1": 0.05825323721799493
       }
@@ -825,49 +825,49 @@
      "hospital_b",
      "hospital_c"
     ],
-    "global_trunk_norm": 24.735124588012695,
+    "global_trunk_norm": 24.744644165039062,
     "mu": 0.1,
     "dp_enabled": false,
     "dp_epsilon": null,
     "client_metrics": {
      "hospital_a": {
       "n_samples": 84000,
-      "delta_norm": 0.3841988444328308,
+      "delta_norm": 0.3161185383796692,
       "val_before": {
-       "val_loss": 0.6286890506744385,
+       "val_loss": 0.6357794404029846,
        "val_accuracy": 0.8831666666666667,
        "val_macro_f1": 0.05862244446411187
       },
       "val_after": {
-       "val_loss": 0.64705890417099,
+       "val_loss": 0.6480017900466919,
        "val_accuracy": 0.8831666666666667,
        "val_macro_f1": 0.05862244446411187
       }
      },
      "hospital_b": {
       "n_samples": 56000,
-      "delta_norm": 0.35428038239479065,
+      "delta_norm": 0.269429475069046,
       "val_before": {
-       "val_loss": 0.6600857377052307,
+       "val_loss": 0.6637048721313477,
        "val_accuracy": 0.87275,
        "val_macro_f1": 0.05825323721799493
       },
       "val_after": {
-       "val_loss": 0.6759669184684753,
+       "val_loss": 0.6837888360023499,
        "val_accuracy": 0.87275,
        "val_macro_f1": 0.05825323721799493
       }
      },
      "hospital_c": {
       "n_samples": 35000,
-      "delta_norm": 0.31252753734588623,
+      "delta_norm": 0.24913182854652405,
       "val_before": {
-       "val_loss": 0.5121926665306091,
+       "val_loss": 0.5165873169898987,
        "val_accuracy": 0.91,
        "val_macro_f1": 0.05955497382198953
       },
       "val_after": {
-       "val_loss": 0.5232915282249451,
+       "val_loss": 0.5255946516990662,
        "val_accuracy": 0.91,
        "val_macro_f1": 0.05955497382198953
       }
@@ -883,49 +883,107 @@
      "hospital_b",
      "hospital_a"
     ],
-    "global_trunk_norm": 24.738569259643555,
+    "global_trunk_norm": 24.752424240112305,
     "mu": 0.1,
     "dp_enabled": false,
     "dp_epsilon": null,
     "client_metrics": {
      "hospital_c": {
       "n_samples": 35000,
-      "delta_norm": 0.3269619941711426,
+      "delta_norm": 0.2398311346769333,
       "val_before": {
-       "val_loss": 0.5212992429733276,
+       "val_loss": 0.5231659412384033,
        "val_accuracy": 0.91,
        "val_macro_f1": 0.05955497382198953
       },
       "val_after": {
-       "val_loss": 0.5350664854049683,
+       "val_loss": 0.5334657430648804,
        "val_accuracy": 0.91,
        "val_macro_f1": 0.05955497382198953
       }
      },
      "hospital_b": {
       "n_samples": 56000,
-      "delta_norm": 0.3476893901824951,
+      "delta_norm": 0.3063616454601288,
       "val_before": {
-       "val_loss": 0.6722245812416077,
+       "val_loss": 0.6757307648658752,
        "val_accuracy": 0.87275,
        "val_macro_f1": 0.05825323721799493
       },
       "val_after": {
-       "val_loss": 0.6842086315155029,
+       "val_loss": 0.6861252188682556,
        "val_accuracy": 0.87275,
        "val_macro_f1": 0.05825323721799493
       }
      },
      "hospital_a": {
       "n_samples": 84000,
-      "delta_norm": 0.3755793571472168,
+      "delta_norm": 0.36870527267456055,
       "val_before": {
-       "val_loss": 0.646639347076416,
+       "val_loss": 0.6504876017570496,
        "val_accuracy": 0.8831666666666667,
        "val_macro_f1": 0.05862244446411187
       },
       "val_after": {
-       "val_loss": 0.6610625982284546,
+       "val_loss": 0.6677798628807068,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      }
+     }
+    }
+   },
+   {
+    "round": 5,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_c",
+     "hospital_b",
+     "hospital_a"
+    ],
+    "global_trunk_norm": 24.76129913330078,
+    "mu": 0.1,
+    "dp_enabled": false,
+    "dp_epsilon": null,
+    "client_metrics": {
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 0.28143084049224854,
+      "val_before": {
+       "val_loss": 0.5324363112449646,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      },
+      "val_after": {
+       "val_loss": 0.5426169037818909,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 0.3278985619544983,
+      "val_before": {
+       "val_loss": 0.6857764720916748,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      },
+      "val_after": {
+       "val_loss": 0.6956427693367004,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      }
+     },
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 0.4022178053855896,
+      "val_before": {
+       "val_loss": 0.6662358641624451,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      },
+      "val_after": {
+       "val_loss": 0.6801276206970215,
        "val_accuracy": 0.8831666666666667,
        "val_macro_f1": 0.05862244446411187
       }
@@ -933,6 +991,1488 @@
     }
    }
   ],
-  "finished": false
+  "finished": true,
+  "seconds": 185.99599480628967
+ },
+ "fedprox_mu0.01_eps1000.0": {
+  "mu": 0.01,
+  "epsilon_per_round": 1000.0,
+  "rounds_done": 5,
+  "history": [
+   {
+    "round": 1,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_c",
+     "hospital_b",
+     "hospital_a"
+    ],
+    "global_trunk_norm": 24.75168228149414,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 1000.0,
+    "client_metrics": {
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 0.8209479451179504,
+      "val_before": {
+       "val_loss": 0.5042461156845093,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      },
+      "val_after": {
+       "val_loss": 0.505963921546936,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 0.9148970246315002,
+      "val_before": {
+       "val_loss": 0.6550742387771606,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      },
+      "val_after": {
+       "val_loss": 0.660789430141449,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      }
+     },
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 0.9402161836624146,
+      "val_before": {
+       "val_loss": 0.612011730670929,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      },
+      "val_after": {
+       "val_loss": 0.6283429265022278,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      }
+     }
+    }
+   },
+   {
+    "round": 2,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_c",
+     "hospital_a",
+     "hospital_b"
+    ],
+    "global_trunk_norm": 24.821205139160156,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 1000.0,
+    "client_metrics": {
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 0.796369731426239,
+      "val_before": {
+       "val_loss": 0.5055227279663086,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      },
+      "val_after": {
+       "val_loss": 0.5240297913551331,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      }
+     },
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 0.9150434732437134,
+      "val_before": {
+       "val_loss": 0.6204586029052734,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      },
+      "val_after": {
+       "val_loss": 0.6444383263587952,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 0.824769914150238,
+      "val_before": {
+       "val_loss": 0.6568394303321838,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      },
+      "val_after": {
+       "val_loss": 0.6738896369934082,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      }
+     }
+    }
+   },
+   {
+    "round": 3,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_a",
+     "hospital_b",
+     "hospital_c"
+    ],
+    "global_trunk_norm": 24.92129135131836,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 1000.0,
+    "client_metrics": {
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 1.3400777578353882,
+      "val_before": {
+       "val_loss": 0.645763099193573,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      },
+      "val_after": {
+       "val_loss": 0.6716493964195251,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 0.9283697009086609,
+      "val_before": {
+       "val_loss": 0.6733068227767944,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      },
+      "val_after": {
+       "val_loss": 0.6905582547187805,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      }
+     },
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 0.6897032260894775,
+      "val_before": {
+       "val_loss": 0.5166619420051575,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      },
+      "val_after": {
+       "val_loss": 0.5368796586990356,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      }
+     }
+    }
+   },
+   {
+    "round": 4,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_c",
+     "hospital_b",
+     "hospital_a"
+    ],
+    "global_trunk_norm": 25.045494079589844,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 1000.0,
+    "client_metrics": {
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 0.8668911457061768,
+      "val_before": {
+       "val_loss": 0.528742790222168,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      },
+      "val_after": {
+       "val_loss": 0.5581482648849487,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 1.2127324342727661,
+      "val_before": {
+       "val_loss": 0.6867089867591858,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      },
+      "val_after": {
+       "val_loss": 0.7152684926986694,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      }
+     },
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 1.42641019821167,
+      "val_before": {
+       "val_loss": 0.6735183000564575,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      },
+      "val_after": {
+       "val_loss": 0.6873129606246948,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      }
+     }
+    }
+   },
+   {
+    "round": 5,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_c",
+     "hospital_b",
+     "hospital_a"
+    ],
+    "global_trunk_norm": 25.194005966186523,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 1000.0,
+    "client_metrics": {
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 1.017648696899414,
+      "val_before": {
+       "val_loss": 0.5379478931427002,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      },
+      "val_after": {
+       "val_loss": 0.5559536814689636,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 1.2341158390045166,
+      "val_before": {
+       "val_loss": 0.7025041580200195,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      },
+      "val_after": {
+       "val_loss": 0.7231408357620239,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      }
+     },
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 1.4919867515563965,
+      "val_before": {
+       "val_loss": 0.6992040872573853,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      },
+      "val_after": {
+       "val_loss": 0.7228547930717468,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      }
+     }
+    }
+   }
+  ],
+  "finished": true,
+  "seconds": 211.2116162776947,
+  "privacy_cost": {
+   "epsilon_per_round": 1000.0,
+   "n_rounds": 5,
+   "epsilon_total_basic": 5000.0,
+   "epsilon_total_advanced": 10729.830131446735,
+   "delta_dp": 1e-05,
+   "note": "Use advanced composition for tighter accounting"
+  }
+ },
+ "fedprox_mu0.01_eps100.0": {
+  "mu": 0.01,
+  "epsilon_per_round": 100.0,
+  "rounds_done": 5,
+  "history": [
+   {
+    "round": 1,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_c",
+     "hospital_b",
+     "hospital_a"
+    ],
+    "global_trunk_norm": 27.349990844726562,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 100.0,
+    "client_metrics": {
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 0.8209479451179504,
+      "val_before": {
+       "val_loss": 0.5042461156845093,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      },
+      "val_after": {
+       "val_loss": 0.505963921546936,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 0.9148970246315002,
+      "val_before": {
+       "val_loss": 0.6550742387771606,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      },
+      "val_after": {
+       "val_loss": 0.660789430141449,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      }
+     },
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 0.9402161836624146,
+      "val_before": {
+       "val_loss": 0.612011730670929,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      },
+      "val_after": {
+       "val_loss": 0.6283429265022278,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      }
+     }
+    }
+   },
+   {
+    "round": 2,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_c",
+     "hospital_a",
+     "hospital_b"
+    ],
+    "global_trunk_norm": 29.838726043701172,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 100.0,
+    "client_metrics": {
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 0.8185014128684998,
+      "val_before": {
+       "val_loss": 0.5059559345245361,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      },
+      "val_after": {
+       "val_loss": 0.5237622261047363,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      }
+     },
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 0.9622988104820251,
+      "val_before": {
+       "val_loss": 0.619551420211792,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      },
+      "val_after": {
+       "val_loss": 0.6445472240447998,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 0.8469229936599731,
+      "val_before": {
+       "val_loss": 0.6567933559417725,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      },
+      "val_after": {
+       "val_loss": 0.6731733679771423,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      }
+     }
+    }
+   },
+   {
+    "round": 3,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_a",
+     "hospital_b",
+     "hospital_c"
+    ],
+    "global_trunk_norm": 32.09142303466797,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 100.0,
+    "client_metrics": {
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 1.420835256576538,
+      "val_before": {
+       "val_loss": 0.6465006470680237,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      },
+      "val_after": {
+       "val_loss": 0.6725284457206726,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 1.0315186977386475,
+      "val_before": {
+       "val_loss": 0.6732751727104187,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      },
+      "val_after": {
+       "val_loss": 0.6920141577720642,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      }
+     },
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 0.7500205636024475,
+      "val_before": {
+       "val_loss": 0.517576277256012,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      },
+      "val_after": {
+       "val_loss": 0.5365350842475891,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      }
+     }
+    }
+   },
+   {
+    "round": 4,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_c",
+     "hospital_b",
+     "hospital_a"
+    ],
+    "global_trunk_norm": 34.215572357177734,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 100.0,
+    "client_metrics": {
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 0.9948729276657104,
+      "val_before": {
+       "val_loss": 0.5290984511375427,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      },
+      "val_after": {
+       "val_loss": 0.5592477321624756,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 1.2974861860275269,
+      "val_before": {
+       "val_loss": 0.6853492259979248,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      },
+      "val_after": {
+       "val_loss": 0.7165014743804932,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      }
+     },
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 1.5173020362854004,
+      "val_before": {
+       "val_loss": 0.6706441044807434,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      },
+      "val_after": {
+       "val_loss": 0.6901870369911194,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      }
+     }
+    }
+   },
+   {
+    "round": 5,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_c",
+     "hospital_b",
+     "hospital_a"
+    ],
+    "global_trunk_norm": 36.288814544677734,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 100.0,
+    "client_metrics": {
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 1.134391188621521,
+      "val_before": {
+       "val_loss": 0.5438524484634399,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      },
+      "val_after": {
+       "val_loss": 0.5597847700119019,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 1.3541384935379028,
+      "val_before": {
+       "val_loss": 0.7093332409858704,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      },
+      "val_after": {
+       "val_loss": 0.7263847589492798,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      }
+     },
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 1.6205449104309082,
+      "val_before": {
+       "val_loss": 0.705400288105011,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      },
+      "val_after": {
+       "val_loss": 0.728361964225769,
+       "val_accuracy": 0.8830833333333333,
+       "val_macro_f1": 0.05861950701420542
+      }
+     }
+    }
+   }
+  ],
+  "finished": true,
+  "seconds": 181.07187294960022,
+  "privacy_cost": {
+   "epsilon_per_round": 100.0,
+   "n_rounds": 5,
+   "epsilon_total_basic": 500.0,
+   "epsilon_total_advanced": 1072.9830131446736,
+   "delta_dp": 1e-05,
+   "note": "Use advanced composition for tighter accounting"
+  }
+ },
+ "fedprox_mu0.01_eps10.0": {
+  "mu": 0.01,
+  "epsilon_per_round": 10.0,
+  "rounds_done": 5,
+  "history": [
+   {
+    "round": 1,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_c",
+     "hospital_b",
+     "hospital_a"
+    ],
+    "global_trunk_norm": 119.92774963378906,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 10.0,
+    "client_metrics": {
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 0.8209479451179504,
+      "val_before": {
+       "val_loss": 0.5042461156845093,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      },
+      "val_after": {
+       "val_loss": 0.505963921546936,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 0.9148970246315002,
+      "val_before": {
+       "val_loss": 0.6550742387771606,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      },
+      "val_after": {
+       "val_loss": 0.660789430141449,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      }
+     },
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 0.9402161836624146,
+      "val_before": {
+       "val_loss": 0.612011730670929,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      },
+      "val_after": {
+       "val_loss": 0.6283429265022278,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      }
+     }
+    }
+   },
+   {
+    "round": 2,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_c",
+     "hospital_a",
+     "hospital_b"
+    ],
+    "global_trunk_norm": 168.06527709960938,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 10.0,
+    "client_metrics": {
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 1.5328022241592407,
+      "val_before": {
+       "val_loss": 1.2301609516143799,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      },
+      "val_after": {
+       "val_loss": 0.5559231638908386,
+       "val_accuracy": 0.9102,
+       "val_macro_f1": 0.06338563091792765
+      }
+     },
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 1.7167543172836304,
+      "val_before": {
+       "val_loss": 1.5545681715011597,
+       "val_accuracy": 0.8830833333333333,
+       "val_macro_f1": 0.05861950701420542
+      },
+      "val_after": {
+       "val_loss": 0.7006316184997559,
+       "val_accuracy": 0.88275,
+       "val_macro_f1": 0.05965466104467753
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 1.706808090209961,
+      "val_before": {
+       "val_loss": 1.6898305416107178,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      },
+      "val_after": {
+       "val_loss": 0.7243837118148804,
+       "val_accuracy": 0.87125,
+       "val_macro_f1": 0.060086199251668436
+      }
+     }
+    }
+   },
+   {
+    "round": 3,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_a",
+     "hospital_b",
+     "hospital_c"
+    ],
+    "global_trunk_norm": 204.70037841796875,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 10.0,
+    "client_metrics": {
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 2.017245054244995,
+      "val_before": {
+       "val_loss": 1.8016259670257568,
+       "val_accuracy": 0.8829166666666667,
+       "val_macro_f1": 0.05861363133436601
+      },
+      "val_after": {
+       "val_loss": 0.7683152556419373,
+       "val_accuracy": 0.8804166666666666,
+       "val_macro_f1": 0.05855651132886977
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 2.0549674034118652,
+      "val_before": {
+       "val_loss": 1.9796464443206787,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      },
+      "val_after": {
+       "val_loss": 0.7954566478729248,
+       "val_accuracy": 0.87125,
+       "val_macro_f1": 0.05821917808219178
+      }
+     },
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 1.8675295114517212,
+      "val_before": {
+       "val_loss": 1.389572262763977,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      },
+      "val_after": {
+       "val_loss": 0.6070883274078369,
+       "val_accuracy": 0.9084,
+       "val_macro_f1": 0.06141837311877161
+      }
+     }
+    }
+   },
+   {
+    "round": 4,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_c",
+     "hospital_b",
+     "hospital_a"
+    ],
+    "global_trunk_norm": 235.69586181640625,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 10.0,
+    "client_metrics": {
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 2.154581308364868,
+      "val_before": {
+       "val_loss": 1.3207589387893677,
+       "val_accuracy": 0.8846,
+       "val_macro_f1": 0.06392436828616614
+      },
+      "val_after": {
+       "val_loss": 0.6577557325363159,
+       "val_accuracy": 0.9054,
+       "val_macro_f1": 0.06473860710318301
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 2.2777352333068848,
+      "val_before": {
+       "val_loss": 1.7977570295333862,
+       "val_accuracy": 0.842625,
+       "val_macro_f1": 0.06026449882743762
+      },
+      "val_after": {
+       "val_loss": 0.8185832500457764,
+       "val_accuracy": 0.867375,
+       "val_macro_f1": 0.05864946324737836
+      }
+     },
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 2.178417682647705,
+      "val_before": {
+       "val_loss": 1.5838429927825928,
+       "val_accuracy": 0.82475,
+       "val_macro_f1": 0.05956905861126248
+      },
+      "val_after": {
+       "val_loss": 0.7904438376426697,
+       "val_accuracy": 0.878,
+       "val_macro_f1": 0.060559315438440196
+      }
+     }
+    }
+   },
+   {
+    "round": 5,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_c",
+     "hospital_b",
+     "hospital_a"
+    ],
+    "global_trunk_norm": 263.41986083984375,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 10.0,
+    "client_metrics": {
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 2.2570605278015137,
+      "val_before": {
+       "val_loss": 1.7652007341384888,
+       "val_accuracy": 0.7888,
+       "val_macro_f1": 0.05796647719787135
+      },
+      "val_after": {
+       "val_loss": 0.7359318137168884,
+       "val_accuracy": 0.901,
+       "val_macro_f1": 0.06194165687474389
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 2.247952938079834,
+      "val_before": {
+       "val_loss": 2.146390914916992,
+       "val_accuracy": 0.732625,
+       "val_macro_f1": 0.06079525023637593
+      },
+      "val_after": {
+       "val_loss": 0.8894402980804443,
+       "val_accuracy": 0.86275,
+       "val_macro_f1": 0.06115466677009452
+      }
+     },
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 2.218557119369507,
+      "val_before": {
+       "val_loss": 2.018958568572998,
+       "val_accuracy": 0.7669166666666667,
+       "val_macro_f1": 0.058202564560116556
+      },
+      "val_after": {
+       "val_loss": 0.8620942234992981,
+       "val_accuracy": 0.87875,
+       "val_macro_f1": 0.061751900331404125
+      }
+     }
+    }
+   }
+  ],
+  "finished": true,
+  "seconds": 180.9518609046936,
+  "privacy_cost": {
+   "epsilon_per_round": 10.0,
+   "n_rounds": 5,
+   "epsilon_total_basic": 50.0,
+   "epsilon_total_advanced": 107.29830131446735,
+   "delta_dp": 1e-05,
+   "note": "Use advanced composition for tighter accounting"
+  }
+ },
+ "fedprox_mu0.01_eps1.0": {
+  "mu": 0.01,
+  "epsilon_per_round": 1.0,
+  "rounds_done": 5,
+  "history": [
+   {
+    "round": 1,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_c",
+     "hospital_b",
+     "hospital_a"
+    ],
+    "global_trunk_norm": 1174.23046875,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 1.0,
+    "client_metrics": {
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 0.8209479451179504,
+      "val_before": {
+       "val_loss": 0.5042461156845093,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      },
+      "val_after": {
+       "val_loss": 0.505963921546936,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 0.9148970246315002,
+      "val_before": {
+       "val_loss": 0.6550742387771606,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      },
+      "val_after": {
+       "val_loss": 0.660789430141449,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      }
+     },
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 0.9402161836624146,
+      "val_before": {
+       "val_loss": 0.612011730670929,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      },
+      "val_after": {
+       "val_loss": 0.6283429265022278,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      }
+     }
+    }
+   },
+   {
+    "round": 2,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_c",
+     "hospital_a",
+     "hospital_b"
+    ],
+    "global_trunk_norm": 1662.443359375,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 1.0,
+    "client_metrics": {
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 7.722425937652588,
+      "val_before": {
+       "val_loss": 10.99361515045166,
+       "val_accuracy": 0.3162,
+       "val_macro_f1": 0.033979061294821124
+      },
+      "val_after": {
+       "val_loss": 2.721012592315674,
+       "val_accuracy": 0.8262,
+       "val_macro_f1": 0.062314753565483987
+      }
+     },
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 13.33317756652832,
+      "val_before": {
+       "val_loss": 9.013526916503906,
+       "val_accuracy": 0.43925,
+       "val_macro_f1": 0.04311357613165967
+      },
+      "val_after": {
+       "val_loss": 3.3720462322235107,
+       "val_accuracy": 0.7510833333333333,
+       "val_macro_f1": 0.0630974810756098
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 10.1483736038208,
+      "val_before": {
+       "val_loss": 10.606989860534668,
+       "val_accuracy": 0.339375,
+       "val_macro_f1": 0.037252391622260975
+      },
+      "val_after": {
+       "val_loss": 3.822629928588867,
+       "val_accuracy": 0.75425,
+       "val_macro_f1": 0.06563616888211243
+      }
+     }
+    }
+   },
+   {
+    "round": 3,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_a",
+     "hospital_b",
+     "hospital_c"
+    ],
+    "global_trunk_norm": 2032.45703125,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 1.0,
+    "client_metrics": {
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 11.71246337890625,
+      "val_before": {
+       "val_loss": 1.8965898752212524,
+       "val_accuracy": 0.8823333333333333,
+       "val_macro_f1": 0.059075337782280135
+      },
+      "val_after": {
+       "val_loss": 3.1971373558044434,
+       "val_accuracy": 0.71125,
+       "val_macro_f1": 0.05701479021061202
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 10.237203598022461,
+      "val_before": {
+       "val_loss": 2.111471176147461,
+       "val_accuracy": 0.869,
+       "val_macro_f1": 0.05815431974837717
+      },
+      "val_after": {
+       "val_loss": 3.503283739089966,
+       "val_accuracy": 0.77,
+       "val_macro_f1": 0.061873688141128945
+      }
+     },
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 7.885178565979004,
+      "val_before": {
+       "val_loss": 3.4767942428588867,
+       "val_accuracy": 0.7836,
+       "val_macro_f1": 0.055533507200362854
+      },
+      "val_after": {
+       "val_loss": 2.3600358963012695,
+       "val_accuracy": 0.8514,
+       "val_macro_f1": 0.0604805132013243
+      }
+     }
+    }
+   },
+   {
+    "round": 4,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_c",
+     "hospital_b",
+     "hospital_a"
+    ],
+    "global_trunk_norm": 2344.8046875,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 1.0,
+    "client_metrics": {
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 7.685112476348877,
+      "val_before": {
+       "val_loss": 2.047473907470703,
+       "val_accuracy": 0.8726,
+       "val_macro_f1": 0.059521665013813806
+      },
+      "val_after": {
+       "val_loss": 2.819539785385132,
+       "val_accuracy": 0.8236,
+       "val_macro_f1": 0.06860869661219789
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 9.599994659423828,
+      "val_before": {
+       "val_loss": 7.322112560272217,
+       "val_accuracy": 0.545,
+       "val_macro_f1": 0.05147877696973985
+      },
+      "val_after": {
+       "val_loss": 4.234808444976807,
+       "val_accuracy": 0.7275,
+       "val_macro_f1": 0.06738854893702693
+      }
+     },
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 11.393972396850586,
+      "val_before": {
+       "val_loss": 3.0428502559661865,
+       "val_accuracy": 0.8109166666666666,
+       "val_macro_f1": 0.06066849841907956
+      },
+      "val_after": {
+       "val_loss": 3.787555456161499,
+       "val_accuracy": 0.47991666666666666,
+       "val_macro_f1": 0.04845827977356829
+      }
+     }
+    }
+   },
+   {
+    "round": 5,
+    "n_selected": 3,
+    "n_successful": 3,
+    "clients": [
+     "hospital_c",
+     "hospital_b",
+     "hospital_a"
+    ],
+    "global_trunk_norm": 2623.195556640625,
+    "mu": 0.01,
+    "dp_enabled": true,
+    "dp_epsilon": 1.0,
+    "client_metrics": {
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 6.650545120239258,
+      "val_before": {
+       "val_loss": 15.232093811035156,
+       "val_accuracy": 0.0548,
+       "val_macro_f1": 0.010945758014105834
+      },
+      "val_after": {
+       "val_loss": 2.5341312885284424,
+       "val_accuracy": 0.8418,
+       "val_macro_f1": 0.06425490667668635
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 8.403631210327148,
+      "val_before": {
+       "val_loss": 13.524423599243164,
+       "val_accuracy": 0.16075,
+       "val_macro_f1": 0.023090040455436427
+      },
+      "val_after": {
+       "val_loss": 2.5266923904418945,
+       "val_accuracy": 0.84175,
+       "val_macro_f1": 0.06326054005839743
+      }
+     },
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 10.046092987060547,
+      "val_before": {
+       "val_loss": 11.67973804473877,
+       "val_accuracy": 0.2745,
+       "val_macro_f1": 0.031899920154819135
+      },
+      "val_after": {
+       "val_loss": 2.2981650829315186,
+       "val_accuracy": 0.8541666666666666,
+       "val_macro_f1": 0.060221963147643116
+      }
+     }
+    }
+   }
+  ],
+  "finished": true,
+  "seconds": 181.54854893684387,
+  "privacy_cost": {
+   "epsilon_per_round": 1.0,
+   "n_rounds": 5,
+   "epsilon_total_basic": 5.0,
+   "epsilon_total_advanced": 10.729830131446736,
+   "delta_dp": 1e-05,
+   "note": "Use advanced composition for tighter accounting"
+  }
+ },
+ "local_only": {
+  "mu": 0.0,
+  "epsilon_per_round": null,
+  "rounds_done": 5,
+  "history": [
+   {
+    "round": 1,
+    "global_trunk_norm": null,
+    "mu": 0.0,
+    "client_metrics": {
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 7.595830917358398,
+      "val_before": {
+       "val_loss": 0.612011730670929,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      },
+      "val_after": {
+       "val_loss": 0.6366807222366333,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 6.369027614593506,
+      "val_before": {
+       "val_loss": 0.6535327434539795,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      },
+      "val_after": {
+       "val_loss": 0.663800060749054,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      }
+     },
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 4.612490177154541,
+      "val_before": {
+       "val_loss": 0.5028074383735657,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      },
+      "val_after": {
+       "val_loss": 0.5146318078041077,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      }
+     }
+    }
+   },
+   {
+    "round": 2,
+    "global_trunk_norm": null,
+    "mu": 0.0,
+    "client_metrics": {
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 9.506909370422363,
+      "val_before": {
+       "val_loss": 0.6366807222366333,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      },
+      "val_after": {
+       "val_loss": 0.708137035369873,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 6.930988311767578,
+      "val_before": {
+       "val_loss": 0.663800060749054,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      },
+      "val_after": {
+       "val_loss": 0.7057725191116333,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      }
+     },
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 5.064589023590088,
+      "val_before": {
+       "val_loss": 0.5146318078041077,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      },
+      "val_after": {
+       "val_loss": 0.5480514764785767,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      }
+     }
+    }
+   },
+   {
+    "round": 3,
+    "global_trunk_norm": null,
+    "mu": 0.0,
+    "client_metrics": {
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 7.993901252746582,
+      "val_before": {
+       "val_loss": 0.708137035369873,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      },
+      "val_after": {
+       "val_loss": 0.7973971962928772,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 6.717541217803955,
+      "val_before": {
+       "val_loss": 0.7057725191116333,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825323721799493
+      },
+      "val_after": {
+       "val_loss": 0.7654454112052917,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825712569254389
+      }
+     },
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 4.979349136352539,
+      "val_before": {
+       "val_loss": 0.5480514764785767,
+       "val_accuracy": 0.91,
+       "val_macro_f1": 0.05955497382198953
+      },
+      "val_after": {
+       "val_loss": 0.5717020630836487,
+       "val_accuracy": 0.9104,
+       "val_macro_f1": 0.06319687647534775
+      }
+     }
+    }
+   },
+   {
+    "round": 4,
+    "global_trunk_norm": null,
+    "mu": 0.0,
+    "client_metrics": {
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 8.18291187286377,
+      "val_before": {
+       "val_loss": 0.7973971962928772,
+       "val_accuracy": 0.8831666666666667,
+       "val_macro_f1": 0.05862244446411187
+      },
+      "val_after": {
+       "val_loss": 0.8808295726776123,
+       "val_accuracy": 0.8800833333333333,
+       "val_macro_f1": 0.05998343496180866
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 6.49343204498291,
+      "val_before": {
+       "val_loss": 0.7654454112052917,
+       "val_accuracy": 0.87275,
+       "val_macro_f1": 0.05825712569254389
+      },
+      "val_after": {
+       "val_loss": 0.8112419247627258,
+       "val_accuracy": 0.872125,
+       "val_macro_f1": 0.05824262054227328
+      }
+     },
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 5.125987529754639,
+      "val_before": {
+       "val_loss": 0.5717020630836487,
+       "val_accuracy": 0.9104,
+       "val_macro_f1": 0.06319687647534775
+      },
+      "val_after": {
+       "val_loss": 0.6094945073127747,
+       "val_accuracy": 0.9102,
+       "val_macro_f1": 0.06508334741415393
+      }
+     }
+    }
+   },
+   {
+    "round": 5,
+    "global_trunk_norm": null,
+    "mu": 0.0,
+    "client_metrics": {
+     "hospital_a": {
+      "n_samples": 84000,
+      "delta_norm": 7.999225616455078,
+      "val_before": {
+       "val_loss": 0.8808295726776123,
+       "val_accuracy": 0.8800833333333333,
+       "val_macro_f1": 0.05998343496180866
+      },
+      "val_after": {
+       "val_loss": 0.9906219840049744,
+       "val_accuracy": 0.8710833333333333,
+       "val_macro_f1": 0.06049865730484053
+      }
+     },
+     "hospital_b": {
+      "n_samples": 56000,
+      "delta_norm": 6.492550373077393,
+      "val_before": {
+       "val_loss": 0.8112419247627258,
+       "val_accuracy": 0.872125,
+       "val_macro_f1": 0.05824262054227328
+      },
+      "val_after": {
+       "val_loss": 0.8831479549407959,
+       "val_accuracy": 0.8695,
+       "val_macro_f1": 0.06369760978212738
+      }
+     },
+     "hospital_c": {
+      "n_samples": 35000,
+      "delta_norm": 4.892489910125732,
+      "val_before": {
+       "val_loss": 0.6094945073127747,
+       "val_accuracy": 0.9102,
+       "val_macro_f1": 0.06508334741415393
+      },
+      "val_after": {
+       "val_loss": 0.6270900368690491,
+       "val_accuracy": 0.9098,
+       "val_macro_f1": 0.06317631078635033
+      }
+     }
+    }
+   }
+  ],
+  "finished": true
  }
 }

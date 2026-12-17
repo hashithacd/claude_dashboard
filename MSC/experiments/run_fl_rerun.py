@@ -11,7 +11,9 @@ Stages
   sweep     mu in {0, 0.1} without noise, and noise levels at mu=0.01
   control   the same local epochs per round with no global trunk (isolated training continued)
 
-Usage (from src/):  python ../experiments/run_fl_rerun.py [--stages prepare,main,post,sweep]
+Usage (from src/):  python ../experiments/run_fl_rerun.py [--stages prepare,main,post,sweep,control]
+
+An arm that stopped part-way (finished: false) is run again from the isolated start.
 """
 import argparse
 import json
@@ -130,7 +132,7 @@ def stage_prepare(res):
 
 def run_arm(name, mu, eps, res):
     """One federated run from the isolated start; returns after saving per-round logs."""
-    if name in res:
+    if res.get(name, {}).get('finished'):
         log.info(f'{name}: already done')
         return
     from federation.server import FederationServer
@@ -194,7 +196,7 @@ def stage_sweep(res):
 
 def stage_control(res):
     """Control arm: each client keeps training alone for the same epochs per round, without any global trunk."""
-    if 'local_only' in res:
+    if res.get('local_only', {}).get('finished'):
         return
     from federation.client import local_training_round
     restore_all('isolated')
