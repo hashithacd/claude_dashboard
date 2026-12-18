@@ -892,17 +892,17 @@
 
 \newenvironment{LoF}[1][]{
 \unNumChapter{List of Figures}
-\textbf{Figure}\hspace{1.3cm}\textbf{Description}\hspace{9.7cm}\textbf{Page}\\
+\noindent\textbf{Figure}\hspace{1.3cm}\textbf{Description}\hfill\textbf{Page}\par
 }{}
 
 \newenvironment{LoT}[1][]{
 \unNumChapter{List of Tables}
-\textbf{Table}\hspace{1.5cm}\textbf{Description}\hspace{9.75cm}\textbf{Page}\\
+\noindent\textbf{Table}\hspace{1.5cm}\textbf{Description}\hfill\textbf{Page}\par
 }{}
 
 \newenvironment{LoAp}[1][]{
 \unNumChapter{List of Appendices}
-\textbf{Appendix}\hspace{1.5cm}\textbf{Description}\hspace{8.7cm}\textbf{Page}\\
+\noindent\textbf{Appendix}\hspace{1.5cm}\textbf{Description}\hfill\textbf{Page}\par
 }{}
 
 
