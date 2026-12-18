@@ -63,9 +63,10 @@ To study several providers without inventing data, I treat the denied claims of 
 \caption[Hospitals derived from the real extract]{The five hospitals derived from the denied claims of the real extract, with chronological splits.}
 \label{tab:hospitals}
 \centering
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l r r r r r l}
 \hline
-Hospital (state) & Denied claims & Training & Validation & Test & Carriers & Test window starts \\
+\makecell{Hospital\\(state)} & \makecell{Denied\\claims} & Training & Validation & Test & Carriers & \makecell{Test window\\starts} \\
 \hline
 CA & 105,559 & 73,891 & 10,556 & 21,112 & 1,046 & 12 Dec 2021 \\
 IL & 58,394 & 40,875 & 5,840 & 11,679 & 582 & 8 Dec 2021 \\
@@ -74,6 +75,7 @@ NY & 36,574 & 25,601 & 3,658 & 7,315 & 518 & 6 Dec 2021 \\
 TX & 24,713 & 17,299 & 2,471 & 4,943 & 658 & 27 Dec 2021 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: queries on the claims database of the study; the split is a chronological 70/10/20 division of each hospital's claims by service date. Service dates run from June 2019 to 16 March 2022.}
 \end{table}
 

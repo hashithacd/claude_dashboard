@@ -6,7 +6,7 @@ This chapter describes the federated neural component that I built and ran early
 \section{Why federate}
 \label{sec:fl-why}
 
-Claims contain \abbr{Protected Health Information}{PHI}, and the proposal's idea of grouping carriers already assumes that providers and payers behave differently. A small hospital sees few claims from each payer, and the obvious remedy of pooling claims from several hospitals is the step that data-sharing rules and hospital policy make difficult. The official guidance on research use of health information is the reason I treat sharing of raw claims as a constraint~\citep{HHSResearchGuidance}. Federated learning offers a way to learn from several hospitals without moving the claims, and the literature gives the setting and its limits~\citep{Kairouz2021Advances,Rieke2020DigitalHealth}. I do not claim that federation makes the system compliant with any regulation. Whether a given deployment would need ethics or legal approval is a separate question for which I have no evidence. Any real multi-hospital deployment would need its own ethics and legal review, which is outside the scope of this study.
+Claims contain protected health information (\acs{PHI}), and the proposal's idea of grouping carriers already assumes that providers and payers behave differently. A small hospital sees few claims from each payer, and the obvious remedy of pooling claims from several hospitals is the step that data-sharing rules and hospital policy make difficult. The official guidance on research use of health information is the reason I treat sharing of raw claims as a constraint~\citep{HHSResearchGuidance}. Federated learning offers a way to learn from several hospitals without moving the claims, and the literature gives the setting and its limits~\citep{Kairouz2021Advances,Rieke2020DigitalHealth}. I do not claim that federation makes the system compliant with any regulation. Whether a given deployment would need ethics or legal approval is a separate question for which I have no evidence. Any real multi-hospital deployment would need its own ethics and legal review, which is outside the scope of this study.
 
 \section{What is shared and what stays local}
 \label{sec:fl-split}
@@ -88,9 +88,10 @@ Table~\ref{tab:fl-rounds} gives the quantities the logs provide. The per-client 
 \caption[Update norms per federation round]{L2 norm of the trunk update of each client and of the global trunk after aggregation, per round. Rounds S1 and S2 are the smoke-test rounds, rounds 1 to 4 are from the full run.}
 \label{tab:fl-rounds}
 \centering
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l c c c c}
 \hline
-Round & \texttt{hospital\_a} & \texttt{hospital\_b} & \texttt{hospital\_c} & Global trunk \\
+Round & \texttt{hospital\_a} & \texttt{hospital\_b} & \texttt{hospital\_c} & \makecell{Global\\trunk} \\
 \hline
 S1 & 1.1200 & 1.4322 & 1.1792 & 24.7337 \\
 S2 & 1.1310 & 1.3277 & 1.0630 & 24.7660 \\
@@ -101,6 +102,7 @@ S2 & 1.1310 & 1.3277 & 1.0630 & 24.7660 \\
 5 (not completed) & not logged & 1.6750 & 1.2381 & not aggregated \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: logs of the smoke run and the full run. Training samples per round: 84{,}000 (\texttt{hospital\_a}), 56{,}000 (\texttt{hospital\_b}), 35{,}000 (\texttt{hospital\_c}), 175{,}000 in total.}
 \end{table}
 
@@ -118,6 +120,7 @@ Table~\ref{tab:fl-val} gives the validation results. Two things are clear. First
 \label{tab:fl-val}
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l c c c c c c c}
 \hline
  & \multicolumn{2}{c}{\texttt{hospital\_a}} & \multicolumn{2}{c}{\texttt{hospital\_b}} & \multicolumn{2}{c}{\texttt{hospital\_c}} & Global \\
@@ -131,6 +134,7 @@ Isolated & \multicolumn{2}{c}{0.6120} & \multicolumn{2}{c}{0.6535} & \multicolum
 5 & 0.6781 & 0.6940 & 0.6961 & 0.7071 & 0.5452 & 0.5486 & 24.9022 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: second federation run. Validation accuracy is constant (0.8832, 0.8728 and 0.9100) and macro-F1 is 0.0586, 0.0583 and 0.0596 in all rounds. One seed.}
 \end{table}
 
@@ -153,6 +157,7 @@ The noise sweep repeats the arm with $\mu=0.01$ with the noise of Section~\ref{s
 \label{tab:fl-noise}
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l c c c c c c c}
 \hline
  & \multicolumn{3}{c}{Validation loss} & \multicolumn{3}{c}{Validation accuracy} & Global \\
@@ -167,6 +172,7 @@ $\varepsilon = 1^{*}$ & 2.2982 & 2.5267 & 2.5341 & 0.8542 & 0.8417 & 0.8418 & 26
 Control$^{*}$ & 0.9906 & 0.8831 & 0.6271 & 0.8711 & 0.8695 & 0.9098 & \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: second federation run. Clipping norm 1, $\delta = 10^{-5}$, five rounds, two local epochs, one seed. The values of $\varepsilon$ are per round and are not accounted budgets (Section~\ref{sec:fl-dp}).}
 \end{table}
 

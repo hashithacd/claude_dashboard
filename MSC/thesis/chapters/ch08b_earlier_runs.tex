@@ -22,9 +22,10 @@ Denial is generated claim by claim. The probability of denial is a base rate for
 \caption[Clients used in the experiments]{Clients used in the experiments, counted in the database.}
 \label{tab:res-clients}
 \centering
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l r r r r r}
 \hline
-Client & Claims & Denied & Denial rate (\%) & Carriers & Largest payer share (\%) \\
+Client & Claims & Denied & \makecell{Denial\\rate (\%)} & Carriers & \makecell{Largest payer\\share (\%)} \\
 \hline
 \texttt{default} (real, de-identified) & 619,560 & 593,832 & 95.85 & 2,898 & not computed \\
 \texttt{hospital\_a} (synthetic) & 120,000 & 14,017 & 11.68 & 585 & 8.65 \\
@@ -32,6 +33,7 @@ Client & Claims & Denied & Denial rate (\%) & Carriers & Largest payer share (\%
 \texttt{hospital\_c} (synthetic) & 50,000 & 4,496 & 8.99 & 562 & 6.29 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: queries on the claims database. The largest payer is a Medicare contractor for \texttt{hospital\_a} and \texttt{hospital\_b}, and Ohio Medicaid for \texttt{hospital\_c}. Synthetic service dates run from 1 January 2023 to 30 June 2025.}
 \end{table}
 
@@ -79,6 +81,7 @@ Table~\ref{tab:res-overall} gives the test results of the runs made after federa
 \caption[Test results after federation]{Test results of the stacked cluster ensemble per client, with embeddings taken after the federated rounds.}
 \label{tab:res-overall}
 \centering
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l r r r r r r r}
 \hline
 Client & Test claims & Majority rate & Accuracy & Macro-P & Macro-R & Macro-F1 \\
@@ -88,6 +91,7 @@ Client & Test claims & Majority rate & Accuracy & Macro-P & Macro-R & Macro-F1 \
 \texttt{hospital\_c} & 10,000 & 0.910 & 0.9293 & 0.1209 & 0.1331 & 0.1169 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: logs of the post-federation retraining runs, test-set results; majority rate computed from the supports in the classification report. P: precision; R: recall. Macro averages are over the classes present in the test set (16 for each client).}
 \end{table}
 
@@ -101,6 +105,7 @@ The macro scores are low because most of the 16 classes are never predicted corr
 \label{tab:res-f1}
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l r r r r r r}
 \hline
  & \multicolumn{2}{c}{\texttt{hospital\_a}} & \multicolumn{2}{c}{\texttt{hospital\_b}} & \multicolumn{2}{c}{\texttt{hospital\_c}} \\
@@ -124,6 +129,7 @@ SECONDARY\_BILLED & 0.00 & 149 & 0.00 & 100 & 0.00 & 52 \\
 WRITE\_OFF & 0.25 & 495 & 0.23 & 330 & 0.37 & 202 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: classification reports in the logs of the post-federation retraining runs.}
 \end{table}
 
@@ -132,6 +138,7 @@ WRITE\_OFF & 0.25 & 495 & 0.23 & 330 & 0.37 & 202 \\
 \label{tab:res-pr}
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l r r r r r r}
 \hline
  & \multicolumn{2}{c}{\texttt{hospital\_a}} & \multicolumn{2}{c}{\texttt{hospital\_b}} & \multicolumn{2}{c}{\texttt{hospital\_c}} \\
@@ -146,6 +153,7 @@ RECORD\_SUBMISSION & 0.12 & 0.01 & 0.00 & 0.00 & 0.00 & 0.00 \\
 WRITE\_OFF & 0.20 & 0.35 & 0.20 & 0.26 & 0.25 & 0.68 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: as for Table~\ref{tab:res-f1}.}
 \end{table}
 
@@ -159,9 +167,10 @@ Table~\ref{tab:res-cluster} gives the test accuracy of the three base classifier
 \label{tab:res-cluster}
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l c r r r r}
 \hline
-Client & Cluster & Training claims & RF & GB & NN \\
+Client & Cluster & \makecell{Training\\claims} & RF & GB & NN \\
 \hline
 \texttt{hospital\_a} & 0 & 37,429 & 0.9168 & 0.9056 & 0.9123 \\
  & 1 & 7,276 & 0.9524 & 0.9474 & 0.9449 \\
@@ -180,6 +189,7 @@ Client & Cluster & Training claims & RF & GB & NN \\
  & 4 & 9,674 & 0.9312 & 0.9199 & 0.9283 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: the per-cluster lines of the logs of the post-federation retraining runs.}
 \end{table}
 
@@ -198,6 +208,7 @@ The comparison I can make uses two sets of logs with the same split and seed and
 \label{tab:res-fl}
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l l r r r r}
 \hline
 Client & Embedding & Accuracy & Macro-F1 & Coverage & Set size \\
@@ -210,6 +221,7 @@ Client & Embedding & Accuracy & Macro-F1 & Coverage & Set size \\
  & federated trunk & 0.9293 & 0.1169 & 0.8993 & 0.90 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: logs of the local-only training runs and of the post-federation retraining runs (federated trunk). One run each.}
 \end{table}
 
@@ -241,9 +253,10 @@ Table~\ref{tab:res-seeds} gives the results. Three observations follow from it.
 \label{tab:res-seeds}
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l r r r r}
 \hline
-Model & Accuracy & Macro-F1 & Macro-F1, denial categories & AUC (denied) \\
+Model & Accuracy & Macro-F1 & \makecell{Macro-F1, denial\\categories} & \makecell{AUC\\(denied)} \\
 \hline
 Gradient boosting, local & 0.873 $\pm$ 0.002 & 0.072 $\pm$ 0.002 & 0.014 $\pm$ 0.002 & 0.640 $\pm$ 0.003 \\
 Gradient boosting, local, with post-adjudication inputs & 0.909 $\pm$ 0.000 & 0.134 $\pm$ 0.002 & 0.076 $\pm$ 0.002 & 1.000 $\pm$ 0.000 \\
@@ -256,6 +269,7 @@ FedProx with noise, $\varepsilon = 4$ ($z = 5.8$) & 0.061 $\pm$ 0.013 & 0.018 $\
 FedProx with noise, $\varepsilon = 1$ ($z = 21.9$) & 0.059 $\pm$ 0.012 & 0.018 $\pm$ 0.002 & 0.012 $\pm$ 0.001 & 0.499 $\pm$ 0.007 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: repeated runs of the leak-free script. The noise rows clip each client update to an L2 norm of 1 and add Gaussian noise to the sum of the three updates. The budget is for one client's update over 20 rounds with full participation and without subsampling, and is computed with a R\'enyi accountant. Majority-category accuracy: 0.889 on average.}
 \end{table}
 
@@ -270,9 +284,10 @@ Third, noise on the updates destroys the model at the three budgets of the first
 \label{tab:res-noise}
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{r r r r r}
 \hline
-$\varepsilon$ & Noise multiplier & Accuracy & Macro-F1 & AUC (denied) \\
+$\varepsilon$ & \makecell{Noise\\multiplier} & Accuracy & Macro-F1 & \makecell{AUC\\(denied)} \\
 \hline
 32 & 0.99 & 0.063 $\pm$ 0.047 & 0.019 $\pm$ 0.006 & 0.508 $\pm$ 0.023 \\
 128 & 0.41 & 0.068 $\pm$ 0.054 & 0.020 $\pm$ 0.007 & 0.527 $\pm$ 0.028 \\
@@ -281,6 +296,7 @@ $\varepsilon$ & Noise multiplier & Accuracy & Macro-F1 & AUC (denied) \\
 no noise & 0 & 0.872 $\pm$ 0.011 & 0.075 $\pm$ 0.004 & 0.658 $\pm$ 0.003 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: noise sweep of the leak-free script. Same clipping, rounds and accountant as Table~\ref{tab:res-seeds}.}
 \end{table}
 
@@ -298,9 +314,10 @@ The comparison that Section~\ref{sec:res-cluster} lacked is made in a third set 
 \label{tab:res-gc}
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l r r r r}
 \hline
-Model & Accuracy & Macro-F1 & AUC (denied) & Macro-F1 minus global \\
+Model & Accuracy & Macro-F1 & \makecell{AUC\\(denied)} & \makecell{Macro-F1\\minus global} \\
 \hline
 Global & 0.872 $\pm$ 0.002 & 0.072 $\pm$ 0.003 & 0.640 $\pm$ 0.004 & \\
 Global with cluster identifier & 0.872 $\pm$ 0.002 & 0.071 $\pm$ 0.001 & 0.646 $\pm$ 0.009 & $-0.0011 \pm 0.0027$ \\
@@ -308,6 +325,7 @@ Cluster models & 0.874 $\pm$ 0.002 & 0.071 $\pm$ 0.003 & 0.641 $\pm$ 0.007 & $-0
 Blend of cluster and global & 0.879 $\pm$ 0.001 & 0.071 $\pm$ 0.003 & 0.646 $\pm$ 0.002 & $-0.0013 \pm 0.0005$ \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: carrier-segmented runs on the time split, with the payer identifier as the clustering key. Three seeds.}
 \end{table}
 
@@ -323,9 +341,10 @@ The conformal sets of Section~\ref{sec:res-conformal} were calibrated on claims 
 \label{tab:res-conf}
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l l r r r r}
 \hline
-Client & Sets & Coverage & Set size & Coverage, denied claims & Coverage, paid claims \\
+Client & Sets & Coverage & Set size & \makecell{Coverage,\\denied claims} & \makecell{Coverage,\\paid claims} \\
 \hline
 \texttt{hospital\_a} & Marginal & 0.907 & 1.76 & 0.195 & 1.000 \\
  & Class-conditional & 0.892 & 13.83 & 0.923 & 0.888 \\
@@ -335,6 +354,7 @@ Client & Sets & Coverage & Set size & Coverage, denied claims & Coverage, paid c
  & Class-conditional & 0.899 & 12.79 & 0.917 & 0.897 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: conformal runs on the time split. The sets are over 16 categories.}
 \end{table}
 
@@ -351,15 +371,17 @@ Section~\ref{sec:fl-rerun} reports the validation loss of this run. Here I give 
 \centering
 \caption{Test results of the classifiers on isolated and federated embeddings (one seed).}
 \label{tab:fl-test}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lrrrr}
 \hline
-Client & Accuracy (isolated) & Accuracy (federated) & Macro-F1 (isolated) & Macro-F1 (federated) \\
+Client & \makecell{Accuracy\\(isolated)} & \makecell{Accuracy\\(federated)} & \makecell{Macro-F1\\(isolated)} & \makecell{Macro-F1\\(federated)} \\
 \hline
 \texttt{hospital\_a} & 0.9062 & 0.9053 & 0.1192 & 0.1169 \\
 \texttt{hospital\_b} & 0.8952 & 0.8959 & 0.1109 & 0.1217 \\
 \texttt{hospital\_c} & 0.9282 & 0.9259 & 0.1166 & 0.1094 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: second federation run, test stage. One seed, no confidence intervals.}
 \end{table}
 
@@ -375,6 +397,7 @@ Because the minority classes score so poorly, I tried class-weighted training on
 \label{tab:res-pilot}
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l r r r r}
 \hline
 Weighting & Accuracy & Macro-F1 & Coverage & Set size \\
@@ -384,6 +407,7 @@ square root & 0.9304 & 0.1155 & 0.9123 & 0.91 \\
 balanced & 0.9297 & 0.1106 & 0.9117 & 0.91 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: logs of the two pilot runs and of the unweighted run.}
 \end{table}
 

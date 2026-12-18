@@ -7,6 +7,8 @@
 \usepackage[T1]{fontenc}
 \usepackage{graphicx}
 \usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
 \usepackage{tabularx}
 %\renewcommand\tabularxcolumn[1]{m{#1}}% for vertical centering text in X column
 \newcolumntype{Y}{>{\centering\arraybackslash}X} % centred tabularx column; add custom column types here
@@ -17,6 +19,10 @@
 % \usetikzlibrary{fadings} % uncomment if you need TikZ fading effects
 \usepackage[linesnumbered,ruled,vlined]{algorithm2e}
 \usepackage{makecell}
+\usepackage{adjustbox}
+% Let long identifiers such as hospital_a break after an underscore, and give TeX room to avoid overfull lines.
+\renewcommand{\_}{\textunderscore\allowbreak}
+\setlength{\emergencystretch}{2em}
 \usepackage{placeins}
 \usepackage{xcolor}
 
@@ -45,7 +51,7 @@
 
 
 \unNumChapter{Acknowledgement}
-I would like to thank my supervisor, Dr Buddhika Karunarathne, for guidance throughout and for patience as the scope of this study changed. I also thank the academic staff of the Department of Computer Science \& Engineering of the University of Moratuwa for the course that led to this work, and my colleagues, who helped me understand how denied claims are worked in practice. Finally, I thank my family for their support throughout the programme. \redtext{[Check and adjust: names and any help with data access or funding.]}
+I would like to thank my supervisor, Dr Buddhika Karunarathne, for guidance throughout and for patience as the scope of this study changed. I also thank the academic staff of the Department of Computer Science \& Engineering of the University of Moratuwa for the course that led to this work, and my colleagues, who helped me understand how denied claims are worked in practice. Finally, I thank my family for their support throughout the programme.
 
 
 \begin{abstractpage}

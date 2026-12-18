@@ -17,6 +17,7 @@ Table~\ref{tab:res-base} gives the two simplest rankings. Ranking by the hospita
 \caption[Baseline rankings]{Baseline rankings over the full label space, mean over the five hospitals.}
 \label{tab:res-base}
 \centering
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l l r r r r}
 \hline
 Target & Ranking & Hit@1 & Hit@3 & Hit@10 & MRR \\
@@ -27,6 +28,7 @@ Action & Hospital majority & 0.459 & 0.692 & 0.999 & 0.617 \\
 Action & Carrier counts only & 0.424 & 0.726 & 0.998 & 0.616 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: graph runs. Carrier counts only is the carrier node with almost no smoothing ($m = 0.01$); a carrier never seen in training falls back to the hospital prior.}
 \end{table}
 
@@ -39,6 +41,7 @@ Table~\ref{tab:res-paths} adds the diagnosis and the provider to the carrier, on
 \caption[Drilling down from the carrier]{Ranking over the full label space when the carrier is refined by the diagnosis and the provider, mean over the five hospitals.}
 \label{tab:res-paths}
 \centering
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l l r r r r r}
 \hline
 Target & Path & Hit@1 & Hit@3 & Hit@5 & Hit@10 & MRR \\
@@ -55,6 +58,7 @@ Action & Carrier & 0.422 & 0.735 & 0.928 & 0.998 & 0.618 \\
  & Product of experts & 0.490 & 0.835 & 0.949 & 0.998 & 0.678 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: graph runs. The smoothing strength is tuned per hospital on the validation window.}
 \end{table}
 
@@ -69,9 +73,10 @@ The four ways to rank the action (Section~\ref{sec:method-label}) give the resul
 \caption[Ranking the action through the reason]{Ranking the action with the product-of-experts graph, mean over the five hospitals.}
 \label{tab:res-modes}
 \centering
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l r r r r r}
 \hline
-Action ranked & Hit@1 & Hit@3 & Hit@5 & Hit@10 & MRR \\
+\makecell{Action\\ranked} & Hit@1 & Hit@3 & Hit@5 & Hit@10 & MRR \\
 \hline
 Directly from the claim & 0.490 & 0.835 & 0.949 & 0.998 & 0.678 \\
 Through the predicted reason & 0.443 & 0.804 & 0.932 & 0.998 & 0.636 \\
@@ -79,6 +84,7 @@ Both combined & 0.454 & 0.753 & 0.941 & 0.998 & 0.637 \\
 Given the true reason (upper bound) & 0.538 & 0.825 & 0.969 & 0.999 & 0.702 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: graph runs.}
 \end{table}
 
@@ -91,9 +97,10 @@ Because the label space is long-tailed, Table~\ref{tab:res-support} breaks the r
 \caption[Reason hit@3 by training frequency of the true reason]{Reason hit@3 by the number of training claims of the true reason in the hospital, mean over the five hospitals.}
 \label{tab:res-support}
 \centering
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l r r r r r}
 \hline
-Training claims of the true reason & Share of test claims & Majority & Carrier only & Product of experts & Centralised \\
+\makecell{Training claims of\\the true reason} & \makecell{Share of\\test claims} & Majority & \makecell{Carrier\\only} & \makecell{Product of\\experts} & Centralised \\
 \hline
 0 (unseen) & 0.006 & 0.000 & 0.000 & 0.000 & 0.011 \\
 1 to 9 & 0.030 & 0.000 & 0.012 & 0.059 & 0.136 \\
@@ -102,6 +109,7 @@ Training claims of the true reason & Share of test claims & Majority & Carrier o
 1000 or more & 0.319 & 0.567 & 0.621 & 0.634 & 0.584 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: graph runs. Shares are of test claims, averaged over hospitals. Centralised pools the counts of all hospitals at all levels, using only claims dated before the hospital's test window.}
 \end{table}
 
@@ -117,6 +125,7 @@ Table~\ref{tab:res-class} puts the graph and the classifiers on the grouped labe
 \label{tab:res-class}
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l l r r r}
 \hline
 Target & Method & Accuracy & Top-3 & Macro-F1 \\
@@ -141,6 +150,7 @@ Action & Hospital majority (prior ranking) & 0.459 & 0.692 & 0.062 \\
  & Graph, centralised (all hospitals' counts) & 0.488 & 0.845 & 0.254 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: classifier runs (mean of 15 runs) and graph runs (graph and baselines, mean of 5 hospitals). The classifier output also holds majority and carrier-lookup rows, but they are one-hot predictions with no ranking, so I take those two baselines from the graph runs, where top-3 is computed from a ranking. The graph's probabilities are collapsed to the same classes by adding the probabilities of the reasons outside the 20 kept.}
 \end{table}
 
@@ -159,10 +169,11 @@ Table~\ref{tab:res-fed} gives the comparison of Section~\ref{sec:design-counts}.
 \label{tab:res-fed}
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l r r r r r r r r}
 \hline
  & \multicolumn{6}{c}{Reason} & \multicolumn{2}{c}{Action hit@3} \\
-Arm & Hit@1 & Hit@3 & Hit@10 & MRR & Rare & Small carriers & All & Small carriers \\
+Arm & Hit@1 & Hit@3 & Hit@10 & MRR & Rare & \makecell{Small\\carriers} & All & \makecell{Small\\carriers} \\
 \hline
 Local & 0.252 & 0.442 & 0.677 & 0.389 & 0.155 & 0.363 & 0.835 & 0.709 \\
 Local + 10 similar carriers & 0.256 & 0.444 & 0.676 & 0.391 & 0.159 & 0.371 & 0.831 & 0.721 \\
@@ -176,6 +187,7 @@ Federated + 30 similar carriers & 0.256 & 0.449 & 0.682 & 0.393 & 0.163 & 0.405 
 Centralised (all counts pooled) & 0.260 & 0.435 & 0.684 & 0.395 & 0.209 & 0.414 & 0.845 & 0.748 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: federated runs. Noise is Laplace noise on the observed cells of the shared counts only, and is not a differential-privacy guarantee. Centralised pools the claims of all hospitals, with the same date restriction, and shares everything including diagnosis and provider context; it is an upper reference that a federation could not provide.}
 \end{table}
 
@@ -193,9 +205,10 @@ Table~\ref{tab:res-kg-conf} gives the means over the five hospitals. The coverag
 \label{tab:res-kg-conf}
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{l l r r}
 \hline
-Task and graph & Group & Coverage & Average set size \\
+\makecell{Task and\\graph} & Group & Coverage & \makecell{Average\\set size} \\
 \hline
 Reason, local & All claims & 0.843 & 20.3 \\
 Reason, federated & All claims & 0.845 & 19.3 \\
@@ -209,6 +222,7 @@ Reason, local & Carrier unseen (1.8\%) & 0.749 & 42.8 \\
  & 1000 or more training claims (40.9\%) & 0.842 & 19.3 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \uomnote{Source: conformal runs on the graph. One run per hospital and arm.}
 \end{table}
 
@@ -224,19 +238,22 @@ Table~\ref{tab:res-examples} shows six test claims of the CA hospital, drawn at 
 \label{tab:res-examples}
 \centering
 \small
-\begin{tabularx}{\textwidth}{l r r r Y l l}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l r r r l l c}
 \hline
-Carrier & At carrier & With diagnosis & With provider & Top 3 reasons (probability) & True reason & Rank \\
+ & \multicolumn{3}{c}{Training claims} & & & \\
+Carrier & \makecell{At\\carrier} & \makecell{With\\diagnosis} & \makecell{With\\provider} & \makecell[l]{Top 3 reasons\\(probability)} & \makecell[l]{True\\reason} & \makecell{Rank of\\true reason} \\
 \hline
-\texttt{Insurance\_15116} & 8,103 & 1,031 & 4,704 & CO109 (0.175), CR45 (0.172), CO29 (0.086) & PR27 & $>3$ \\
-\texttt{Insurance\_11606} & 60 & 25 & 57 & Custom3 (0.887), CO16 (0.067), CO251 (0.013) & CO16 & 2 \\
-\texttt{Insurance\_18951} & 244 & 18 & 77 & CO45 (0.422), COB11 (0.210), CO109 (0.102) & CO109 & 3 \\
-\texttt{Insurance\_10817} & 484 & 41 & 60 & COB11 (0.312), CO109 (0.199), CO29 (0.189) & CO16 & $>3$ \\
-\texttt{Insurance\_14449} & 283 & 33 & 90 & CO24 (0.535), CO16 (0.183), CO29 (0.101) & CO24 & 1 \\
-\texttt{Insurance\_19538} & 582 & 83 & 179 & OA18 (0.741), COB11 (0.146), CO109 (0.051) & OA18 & 1 \\
+\texttt{Ins.\_15116} & 8,103 & 1,031 & 4,704 & \makecell[l]{CO109 (0.175)\\CR45 (0.172)\\CO29 (0.086)} & PR27 & $>3$ \\[3pt]
+\texttt{Ins.\_11606} & 60 & 25 & 57 & \makecell[l]{Custom3 (0.887)\\CO16 (0.067)\\CO251 (0.013)} & CO16 & 2 \\[3pt]
+\texttt{Ins.\_18951} & 244 & 18 & 77 & \makecell[l]{CO45 (0.422)\\COB11 (0.210)\\CO109 (0.102)} & CO109 & 3 \\[3pt]
+\texttt{Ins.\_10817} & 484 & 41 & 60 & \makecell[l]{COB11 (0.312)\\CO109 (0.199)\\CO29 (0.189)} & CO16 & $>3$ \\[3pt]
+\texttt{Ins.\_14449} & 283 & 33 & 90 & \makecell[l]{CO24 (0.535)\\CO16 (0.183)\\CO29 (0.101)} & CO24 & 1 \\[3pt]
+\texttt{Ins.\_19538} & 582 & 83 & 179 & \makecell[l]{OA18 (0.741)\\COB11 (0.146)\\CO109 (0.051)} & OA18 & 1 \\
 \hline
-\end{tabularx}
-\uomnote{Source: graph runs (examples), pooled graph, product of experts, $m = 10$. All six claims have the diagnosis code Z102.32, the most frequent in the extract. The counts are of training claims.}
+\end{tabular}
+\end{adjustbox}
+\uomnote{Source: graph runs (examples), pooled graph, product of experts, $m = 10$. All six claims have the diagnosis code Z102.32, the most frequent in the extract. The counts are of training claims. Carrier names are shortened: \texttt{Ins.\_15116} is \texttt{Insurance\_15116}.}
 \end{table}
 
 \section{What these results do not show}

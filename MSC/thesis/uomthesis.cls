@@ -230,7 +230,7 @@
 % If the user wants single spacing, set baselinestretch=1.
 
 \usepackage{setspace}
-\usepackage[a4paper,total={170mm,257mm},top=25mm,right=25mm,left=40mm,bottom=25mm]{geometry}
+\usepackage[a4paper,top=25mm,right=25mm,left=40mm,bottom=25mm]{geometry}
 %\usepackage[a4paper,total={210mm,297mm},top=15mm,includeheadfoot,right=25mm,left=40mm,bottom=40mm,headsep=5.5mm,footskip=10mm]{geometry}
  
 
@@ -691,10 +691,9 @@
 \renewcommand*{\acronymname}{List of Abbreviations} % rename title
 \renewcommand*{\glspostdescription}{} % remove dot at the end of description
 \renewcommand*{\glsclearpage}{} % Remove the clear page
-\setglossarystyle{long3colheader}
+\setglossarystyle{longheader}
 \renewcommand*{\entryname}{Abbreviation}
 %\renewcommand*{\descriptionname}{Description}
-\renewcommand*{\pagelistname}{\newline}
 \makeglossaries
 
 \newcounter{abbrCount}
