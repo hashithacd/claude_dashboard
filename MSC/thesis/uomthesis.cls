@@ -346,6 +346,7 @@
 }
 \hypersetup{
     colorlinks   = true,
+    linkcolor    = black,
     citecolor    = blue,
     urlcolor    =  blue
 }

@@ -179,6 +179,8 @@ where $d$ is the diagnosis and $v$ the provider. Chapter~\ref{ch:results} compar
 
 Each ranked label is returned with $n_c(y)$, the number of training claims behind it at the carrier node, with the same count in the full context, and with $n_c$ itself. A suggestion is flagged as weak when $n_c$ is below a threshold, which I set to 20 claims, and the flag says so when the carrier was never seen. The threshold of 20 claims was chosen by judgement. I have not checked it against how often weak suggestions are wrong. The group edge gives the option to estimate the carrier distribution over groups first and distribute it over the reasons of each group according to the hospital prior. I tried it and it changed the reason hit@3 by 0.001, so I do not use it in the main results.
 
+The graph is a form of association mining~\citep{Agrawal1993AssociationRules}. Each edge from a carrier, or from a carrier with a diagnosis, a provider or both, to a reason or an action is a rule of the form $c, k \Rightarrow y$. Its count $n_{c,k}(y)$ is the support of the rule, and $n_{c,k}(y)/n_{c,k}$ is its confidence. Rule mining usually discards rules below a minimum support. Here no rule is discarded: Equations~\eqref{eq:backoff-carrier} and~\eqref{eq:backoff-context} shrink the confidence of a rule with little support towards that of its more general parent, and Equation~\eqref{eq:poe} combines the rules that apply to one claim. Ranking the labels of a claim is therefore ranking the rules that fire for it, with their support shown as evidence. The graph mines all rules up to the full context in one pass over the training claims, so no candidate search such as that of Apriori is needed.
+
 \subsection{Optional carrier similarity}
 \label{sec:design-similar}
 
